@@ -1,0 +1,49 @@
+/* Entegrasyonlar ve Güven sayfaları (trust-sections.tsx, status, yapay zekâ şeffaflığı): ana sayfa / Qualytiq AI dili.
+   Renkli kartlar GradientCard'dır; burada yalnız yerleşim ve beyaz kart yüzeyleri vardır. */
+
+.window { padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.whiteCard { display: grid; align-content: start; gap: 16px; height: 100%; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); box-sizing: border-box; }
+.testCard { display: flex; flex-direction: column; }
+.testCard > ul { gap: 18px; }
+.testKinds { display: grid; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.testKinds b { color: var(--ink); font: var(--at-row); }
+.testKinds ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.testKinds li { padding: 6px 12px; border: 1px solid var(--tone-violet-line); border-radius: 999px; background: var(--tone-violet-soft); color: var(--tone-violet-ink); font: var(--at-meta-strong); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.pair > * { min-width: 0; }
+.note { margin: 20px 0 0; color: var(--muted); font: var(--at-meta); }
+.cardLink { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; width: fit-content; border-radius: 8px; color: var(--st-on-dark, #fff); font: var(--at-control); text-decoration: none; }
+.cardLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cardLink:focus-visible { outline: 2px solid var(--st-surface, #fff); outline-offset: 2px; }
+
+/* ---------- Entegrasyon kuralı (sekme gövdesi) */
+
+/* ---------- Güvenceler (renkli kart ızgarası: 2+1 / 1+1+1 / 1+2 / 1+1+1) */
+.bento, .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.bento > li, .states > li { display: grid; min-width: 0; }
+.wide { grid-column: span 2; }
+.states code { font: inherit; letter-spacing: 0.02em; }
+
+/* ---------- Standart bölümleri */
+.codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.codes li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.codes b { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: var(--radius-control, 12px); background: var(--tone-violet-soft); color: var(--tone-violet-ink); font: var(--at-control); }
+.codes span { display: grid; gap: 2px; }
+.codes strong { color: var(--ink); font: var(--at-row); }
+.codes small { color: var(--ink-soft); font: var(--st-body-sm); }
+
+/* ---------- Sistem durumu */
+.meta { margin: 0; color: var(--muted); font: var(--at-meta); }
+
+/* ---------- Yasal belge (yapay zekâ şeffaflığı) */
+
+@media (max-width: 1000px) {
+  .bento, .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide { grid-column: auto; }
+}
+@media (max-width: 900px) {
+  .pair, .codes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .bento, .states { grid-template-columns: minmax(0, 1fr); }
+}

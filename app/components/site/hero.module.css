@@ -1,0 +1,115 @@
+/* Ana sayfa hero'su (home-hero.tsx): panelin açık kanvası, derinlikte beyaz yorum kartları; panel/ürün maketi yok.
+   Panel dili: gölgesiz/çok hafif gölgeli beyaz yüzey, 1 px çizgi, mürekkep metin; parıltı, gradyan halka ve sonsuz döngü yok. */
+
+.hero { position: relative; height: 100svh; min-height: 640px; overflow: clip; border-radius: 0 0 var(--radius-window, 32px) var(--radius-window, 32px); background: var(--canvas, #f5f5f6); color: var(--ink, #16172b); isolation: isolate; }
+.stage { position: relative; height: 100%; overflow: hidden; }
+
+/* Arka plan: üstten inen ışık konisi, perspektif ızgara zemin ve ufuk çizgisi. */
+.backdrop { position: absolute; z-index: -1; inset: 0; }
+.floor {
+  position: absolute; right: -40%; bottom: -6%; left: -40%; height: 58%; transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
+  background-image: linear-gradient(rgb(20 20 50 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(20 20 50 / 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 85%); mask-image: linear-gradient(0deg, #000 10%, transparent 85%);
+}
+
+/* Kart alanı: perspektif ve imleçle dönen 3B düzlem. */
+.field { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 46%; pointer-events: none; }
+.rig { position: absolute; inset: 0; transform-style: preserve-3d; }
+.card { position: absolute; top: 50%; left: 50%; width: 248px; margin: -62px 0 0 -124px; will-change: transform, opacity; }
+.cardInner {
+  display: grid; gap: 7px; padding: 14px 15px 15px; border: 1px solid var(--line, #e4e4ea); border-radius: var(--radius-inner, 14px); background: var(--st-surface, #fff); color: var(--ink); text-align: left;
+  box-shadow: 0 1px 2px rgb(20 20 60 / 0.05);
+}
+.cardHead { display: flex; align-items: center; gap: 9px; }
+.cardHead b { overflow: hidden; flex: 1; font: var(--at-row); text-overflow: ellipsis; white-space: nowrap; }
+.cardHead small { color: var(--muted); font: var(--at-meta); }
+.cardInner p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--ink-soft); font: var(--st-body-sm); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+/* Başlık bloğu (ortada). */
+.copy { position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; width: min(980px, 100% - 48px); justify-items: center; gap: 26px; text-align: center; translate: -50% -46%; }
+.copy::before {
+  position: absolute; z-index: -1; inset: -18% -14%; content: ""; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(245 245 246 / 0.97), rgb(245 245 246 / 0.9) 60%, rgb(245 245 246 / 0.4) 82%, transparent);
+}
+.title { margin: 0; color: var(--ink, #16172b); font: var(--st-hero); letter-spacing: -0.045em; text-wrap: balance; }
+.line { display: block; }
+/* Dönen kelime satırı kırmaz: 760 px üstünde iki satır da tek satırdır (başlık en uzun varyasyon "değerlerinizle" kabın içine
+   sığacak boyuttadır); dar ekranda kelime her zaman kendi satırındadır, varyasyon değişince satır düzeni oynamaz. */
+.voiceBreak { display: none; }
+@media (min-width: 761px) { .title { font-size: clamp(40px, 4.9vw, 76px); } .line { white-space: nowrap; } }
+/* Almanca satırlar Türkçeden ~%10 uzun ("im Sinne Ihrer Marke."); tek satırda ve ortada kalsın diye punto biraz küçülür. */
+@media (min-width: 761px) { .title:lang(de) { font-size: clamp(38px, 4.3vw, 66px); } }
+@media (max-width: 760px) { .voiceBreak { display: block; } }
+/* Dönen son kelime (VoiceWord): genişlik ölçülen kelimeye geçer, satır ortada kalır; açılışta diğer kelimelerle birlikte gelir. */
+/* clip-path: çıkan kelime üst satıra taşmaz (yalnız kutunun üstü kırpılır; alt uzantılar, yanlar ve ışıma serbest). */
+.voice { position: relative; display: inline-block; white-space: nowrap; text-align: left; clip-path: inset(-0.08em -0.6em -0.5em -0.6em); transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1); animation: voiceIn 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+.voiceWord { display: inline-block; }
+.voiceSizer { position: absolute; top: 0; left: 0; display: grid; justify-items: start; visibility: hidden; pointer-events: none; }
+.voiceSizer > span { width: max-content; }
+@keyframes voiceIn { from { opacity: 0; transform: translateY(0.35em); } }
+@media (prefers-reduced-motion: reduce) { .voice { transition: none; animation: none; } }
+.lead { max-width: 60ch; margin: 0; color: var(--ink-soft, #45465e); font: var(--st-lead); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.actions :global(a) { min-height: 48px; padding-inline: 22px; font: var(--st-cta); }
+.primary { box-shadow: none !important; }
+.primary::after { display: none; }
+.secondary { background: var(--st-surface, #fff); }
+.notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 0; padding: 0; color: var(--muted, #6e6f86); font: var(--at-meta); list-style: none; }
+.notes li { display: inline-flex; align-items: center; gap: 6px; }
+.notes svg { color: var(--tone-teal-ink); }
+.intro { animation: heroIntro 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+@keyframes heroIntro { from { opacity: 0; transform: translateY(10px); } }
+
+/* 900–1199 px: dört köşe kartı biraz daha dar. */
+@media (min-width: 900px) and (max-width: 1199px) { .card { width: 216px; margin: -56px 0 0 -108px; } }
+
+/* Kaydırma ipucu. */
+.hint { position: absolute; z-index: 2; bottom: 40px; left: 50%; display: grid; justify-items: center; gap: 10px; color: var(--muted, #6e6f86); font: var(--at-meta-strong); translate: -50% 0; }
+.hint span { position: relative; width: 1px; height: 40px; overflow: hidden; background: var(--line, #e4e4ea); }
+.hint span::after { position: absolute; top: -40%; left: 0; width: 1px; height: 40%; background: var(--ink, #16172b); content: ""; animation: drip 1.8s var(--hx-ease) infinite; }
+@keyframes drip { to { top: 100%; } }
+
+/* İş ortakları bandı: hero'nun alttan yuvarlanan kanvası ile pencerenin üstten yuvarlanan kanvası arasındaki mürekkep
+   boşlukta durur (iki köşe birbirinin aynası). Alt dolgu, pencerenin -32 px bindirmesini karşılar. */
+.band { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: clamp(20px, 2.2vw, 30px) 0 calc(clamp(20px, 2.2vw, 30px) + 32px); background: transparent; }
+.bandLabel { max-width: none; margin: 0; color: rgb(255 255 255 / 0.72); font: var(--at-control); letter-spacing: 0.01em; text-align: center; }
+.bandViewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.bandTrack { display: flex; width: max-content; animation: marquee 50s linear infinite; }
+.bandViewport:hover .bandTrack { animation-play-state: paused; }
+.bandGroup { display: flex; gap: 16px; margin: 0; padding: 6px 8px; list-style: none; }
+/* İş ortağı kartı: beyaz yüzeyde markanın orijinal logosu, altında platform adı. */
+.bandGroup li { display: grid; width: 188px; justify-items: center; gap: 10px; padding: 18px 20px 14px; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 14px; background: var(--st-surface, #fff); color: var(--st-ink-soft, #5c5c70); font: var(--at-control); white-space: nowrap; transition: transform 300ms var(--hx-ease), border-color 240ms ease; }
+.bandLogo { display: grid; width: 100%; height: 30px; place-items: center; }
+.bandLogo img { display: block; max-width: 132px; max-height: 26px; object-fit: contain; }
+.bandGroup li:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / 0.4); }
+@media (prefers-reduced-motion: reduce) { .bandGroup li { transition: none; } .bandGroup li:hover { transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Masaüstü dışı: kartlar gizli, başlık bloğu akışta. */
+@media (max-width: 899px) {
+  .hero { height: auto; min-height: 0; }
+  .intro { animation: none; }
+  .stage { display: grid; height: auto; padding: calc(var(--hx-hdr) + 48px) 0 64px; }
+  .field, .hint { display: none; }
+  .copy { position: relative; top: auto; left: auto; width: auto; padding-inline: 20px; translate: none; }
+  .copy::before { display: none; }
+  .floor { height: 40%; }
+}
+/* Kısa masaüstü ekranında başlık sıkışmasın. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .title { font-size: clamp(40px, 4.6vw, 72px); }
+  .copy { gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; min-height: 0; }
+  .intro { animation: none; }
+  .stage { display: grid; height: auto; padding: calc(var(--hx-hdr) + 64px) 0 72px; }
+  .field, .hint { display: none; }
+  .copy { position: relative; top: auto; left: auto; margin-inline: auto; translate: none; }
+  .copy::before { display: none; }
+  .floor, .cardInner, .bandTrack, .hint span::after { animation: none; }
+  .bandViewport { overflow-x: auto; }
+  .bandLogo, .bandGroup li { transition: none; }
+}

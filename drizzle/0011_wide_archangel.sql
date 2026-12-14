@@ -1,0 +1,1 @@
+ALTER TABLE `org_settings` ADD `reply_memory` text;

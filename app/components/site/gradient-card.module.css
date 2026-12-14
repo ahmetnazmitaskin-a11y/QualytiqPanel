@@ -1,0 +1,45 @@
+/*
+ * Panel gradyan kartının site karşılığı. Kontrast (2026-12-06, plan 4.9): başlangıç tonu %14 mürekkeple bir adım koyulaşır
+ * (panel tokenları değişmez) ve beyaz ışık metin alanından uzağa, sağ alta taşındı; gövde metni her tonda ≥ 4,9:1.
+ */
+.card {
+  --g1: var(--tone-violet-1);
+  --g2: var(--tone-ocean-2);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: var(--radius-card, 22px);
+  background:
+    radial-gradient(90% 80% at 100% 100%, rgb(255 255 255 / 0.08), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--g1) 86%, #14142b) 0%, var(--g2) 100%);
+  color: var(--st-on-dark, #fff);
+}
+.card[data-tone="violet"] { --g1: var(--tone-violet-1); --g2: var(--tone-ocean-2); }
+.card[data-tone="ai"] { --g1: var(--tone-violet-1); --g2: color-mix(in srgb, var(--tone-violet-2) 55%, var(--tone-rose-2)); }
+.card[data-tone="ocean"] { --g1: var(--tone-ocean-1); --g2: var(--tone-teal-2); }
+.card[data-tone="teal"] { --g1: var(--tone-teal-1); --g2: var(--tone-ocean-2); }
+.card[data-tone="rose"] { --g1: var(--tone-rose-1); --g2: var(--tone-violet-2); }
+.card[data-tone="amber"] { --g1: var(--tone-amber-1); --g2: color-mix(in srgb, var(--tone-amber-2) 60%, var(--tone-rose-2)); }
+.card[data-tone="slate"] { --g1: var(--tone-slate-1); --g2: var(--tone-violet-2); }
+/* Enterprise: koyu lacivert zemin, sol altta yumuşak mavi ışık (tasarım referansı kartı). Beyaz metin ≥ 15:1. */
+.card[data-tone="midnight"] {
+  border: 1px solid rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(60% 85% at 0% 100%, var(--st-midnight-glow, rgb(64 120 214 / 0.42)), transparent 70%),
+    radial-gradient(40% 50% at 12% 110%, rgb(120 170 255 / 0.18), transparent 70%),
+    linear-gradient(165deg, var(--st-midnight-2, #101f35) 0%, var(--st-midnight, #0b1626) 60%);
+}
+.card[data-tone="midnight"] .eyebrow { border-color: rgb(255 255 255 / 0.16); background: rgb(255 255 255 / 0.06); }
+.card[data-tone="midnight"] .watermark { color: rgb(255 255 255 / 0.05); }
+
+.watermark { position: absolute; z-index: -1; right: -28px; bottom: -36px; color: rgb(255 255 255 / 0.1); transform: rotate(-8deg); pointer-events: none; }
+.watermark svg { width: 150px; height: 150px; stroke-width: 1.1; }
+.eyebrow { display: inline-flex; width: fit-content; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; background: rgb(255 255 255 / 0.12); font: var(--at-meta-strong); }
+.title { margin: 0; color: var(--st-on-dark, #fff); font: var(--st-h3, 600 20px/1.3 var(--at-font)); letter-spacing: -0.02em; }
+.card p { margin: 0; color: rgb(255 255 255 / 0.92); font: var(--st-body-sm); }
+.glass { display: grid; gap: 4px; padding: 10px; border: 1px solid rgb(255 255 255 / 0.22); border-radius: var(--radius-inner, 14px); background: rgb(255 255 255 / 0.1); }

@@ -1,0 +1,66 @@
+/* Ana sayfanın ortak parçaları (home-kit.tsx). Renkler site.module.css › --hx-* mürekkep ve ışık tonlarından gelir. */
+
+/* ---------------------------------------------------------------- Başlıklar */
+
+.head { display: grid; max-width: 780px; gap: 18px; margin-bottom: clamp(40px, 4.4vw, 64px); }
+.headCenter { margin-inline: auto; justify-items: center; text-align: center; }
+.head h2 { margin: 0; color: var(--ink); font: var(--st-h2); letter-spacing: var(--st-h2-tracking); text-wrap: balance; }
+.lead { max-width: 60ch; margin: 0; color: var(--ink-soft); font: var(--st-lead); text-wrap: pretty; }
+.headInk h2 { color: var(--st-on-dark, #fff); }
+.headInk .lead { color: var(--hx-muted); }
+.eyebrow { display: block; width: fit-content; margin: 0; color: var(--primary, #5a5dc4); font: var(--st-eyebrow); letter-spacing: 0; }
+.headInk .eyebrow { color: #b9bbfb; }
+.eyebrowDot { display: none; }
+
+.words { display: inline; }
+.wordMask { display: inline-block; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.wordMask > span { display: inline-block; will-change: transform, opacity; }
+.wordIntro { display: inline-block; animation: wordIntro 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+@keyframes wordIntro { from { opacity: 0; transform: translateY(0.35em); } }
+/* Vurgu: gradyan metin yerine iki tonlu başlık (ikinci cümle ikincil mürekkep). */
+.accent { color: var(--muted, #6e6f86); }
+.headInk .accent { color: var(--hx-muted); }
+
+/* ---------------------------------------------------------- Küçük öğeler */
+
+.stars {
+  /* Tek öğe: yıldız maskesi yatayda 5 kez tekrarlanır, dolu kısmı --v (0–5) gradyanla boyanır; HTML'de yüzlerce SVG yerine tek span. */
+  --s: 12px; display: inline-block; flex: none; width: calc(var(--s) * 5 + 4px); height: var(--s); vertical-align: middle;
+  background: linear-gradient(90deg, #f2b33d calc(var(--v, 0) * (var(--s) + 1px)), var(--line-strong, #d4d4d8) 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z'/%3E%3C/svg%3E") 0 0 / calc(var(--s) + 1px) var(--s) repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z'/%3E%3C/svg%3E") 0 0 / calc(var(--s) + 1px) var(--s) repeat-x;
+}
+.platformMark {
+  display: inline-grid; width: var(--size, 28px); height: var(--size, 28px); flex: none; place-items: center; border-radius: 8px;
+  background: var(--st-surface, #fff); box-shadow: 0 0 0 1px rgb(15 15 40 / 0.08); font-style: normal;
+}
+.avatar {
+  display: inline-grid; width: var(--size, 36px); height: var(--size, 36px); flex: none; place-items: center; border-radius: 999px; color: var(--st-on-dark, #fff);
+  font: 600 max(12px, calc(var(--size, 36px) * 0.34)) / 1 var(--at-font); background: var(--tone-violet-2);
+}
+.avatar[data-tone="rose"] { background: var(--tone-rose-2); }
+.avatar[data-tone="ocean"] { background: var(--tone-ocean-2); }
+.avatar[data-tone="teal"] { background: var(--tone-teal-2); }
+.avatar[data-tone="amber"] { background: var(--tone-amber-2); }
+
+/* ------------------------------------------------------------ Ölçekli sahne */
+
+.scaled { position: relative; width: 100%; }
+.scaledContain { height: 100%; }
+.scaledInner { position: absolute; top: 50%; left: 50%; transform-origin: 50% 50%; }
+
+/* Hareketi azalt: giriş animasyonu çalışmasa da içerik her zaman görünür (motion'un satır içi başlangıç stilini ezer). */
+@media (prefers-reduced-motion: reduce) {
+  .cardIn, .wordMask > span, .head > .eyebrow, .head > .lead { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .wordIntro { animation: none; }
+}
+
+/* Parlayan menekşe vurgu (site geneli tek sınıf): hero'nun değişen kelimesi, "2 ay hediye" ve fiyat altı satırı. Degrade metin
+   yavaşça kayar, hafif menekşe ışıma; hareketi azalt tercihinde kayma durur, renk ve ışıma kalır. */
+.glow {
+  background: linear-gradient(100deg, var(--primary, #5a5dc4) 0%, #8f92f5 35%, #b9a8ff 50%, #8f92f5 65%, var(--primary, #5a5dc4) 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgb(124 127 240 / 0.38)); animation: kit-glow 3.2s linear infinite;
+}
+@keyframes kit-glow { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .glow { animation: none; background-position: 30% 0; } }

@@ -1,0 +1,59 @@
+/* Fiyatlandırma (pricing-sections.tsx): ana sayfa / Qualytiq AI dili. Renkli kartlar GradientCard; burada yerleşim. */
+
+.plansHead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.plansHead > :first-child { flex: 1 1 420px; }
+.plansHead > :last-child { margin-bottom: clamp(24px, 3vw, 40px); }
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cell { display: grid; min-width: 0; }
+.plan { display: grid; grid-template-rows: auto auto auto auto auto 1fr auto auto; align-content: start; gap: 12px; height: 100%; box-sizing: border-box; }
+/* Beyaz kartlarda rozet yeri: renkli karttaki “En kapsamlı” etiketiyle aynı yüksekliği tutar, başlıklar hizalı kalır. */
+.badgeSpace { display: block; height: 22px; }
+.audience { min-height: 3em; margin: 0; color: var(--ink-soft); font: var(--st-body-sm); }
+.price { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 0; color: var(--ink); }
+.price b { font: 600 clamp(30px, 2.6vw, 38px)/1.1 var(--at-font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.price > span { color: var(--muted); font: var(--at-meta-strong); }
+/* İki metin aynı hücrede: görünmeyen yer tutar, dönem değişince satır yüksekliği oynamaz. */
+.sub { display: grid; margin: 0; color: var(--muted); font: var(--at-meta); }
+.sub > span { grid-area: 1 / 1; visibility: hidden; }
+.sub > span[data-on] { visibility: visible; }
+.features { display: grid; align-content: start; gap: 8px; margin: 8px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.features li { display: flex; align-items: flex-start; gap: 8px; color: var(--ink-soft); font: var(--st-body-sm); }
+.features svg { flex: none; margin-top: 2px; color: var(--primary); }
+.support { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font: var(--at-meta); }
+.cta { width: 100%; margin-top: 4px; }
+
+/* Renkli kart (En kapsamlı ve Enterprise) içindeki metinler beyaz */
+.plan[data-tone] .audience, .plan[data-tone] .sub, .plan[data-tone] .support, .plan[data-tone] .price > span { color: rgb(255 255 255 / 0.78); }
+.plan[data-tone] .price { color: var(--st-on-dark, #fff); }
+.plan[data-tone] .features { border-top-color: rgb(255 255 255 / 0.2); }
+.plan[data-tone] .features li { color: rgb(255 255 255 / 0.9); }
+.plan[data-tone] .features svg { color: var(--st-on-dark, #fff); }
+.ctaLight { border-color: transparent !important; background: var(--st-surface, #fff) !important; color: var(--primary) !important; }
+.ctaLight:hover { background: rgb(255 255 255 / 0.9) !important; }
+.ctaLight:focus-visible { outline: 2px solid var(--st-surface, #fff); outline-offset: 2px; }
+.trial { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 20px 0 0; color: var(--muted); font: var(--at-meta); }
+
+.promise { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+/* Ödeme ve fatura: sağda alt alta üç yatay beyaz kart (ikon solda). */
+.billing { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.billing > li { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+.billing > li > span { grid-row: span 2; }
+.billing > li h3 { margin: 0; font: var(--at-row); letter-spacing: 0; }
+.enterprise { gap: 14px; }
+.enterprise > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.enterprise .cta { width: fit-content; }
+/* Lacivert kartta düğme metni lacivert mürekkep: beyaz düğme kartın tek vurgusu kalır. */
+.enterprise .ctaLight { color: var(--st-midnight, #0b1626) !important; }
+
+@media (max-width: 1100px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promise { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .plans, .enterprise > ul { grid-template-columns: minmax(0, 1fr); }
+  .audience { min-height: 0; }
+}
+
+/* Paket kartları kendi gradyanında (2026-12-10): ad beyaz, düğme beyaz ve koyu yazılı. */
+.planName { margin: 0; color: #fff; font: var(--st-h3, 600 22px/1.2 var(--font-ui)); }
+.plan .ctaLight { color: #18181b !important; }

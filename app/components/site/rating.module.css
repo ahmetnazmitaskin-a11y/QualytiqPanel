@@ -1,0 +1,114 @@
+/* "Puanınız neden değişiyor" sahnesi (rating-scene.tsx): açık karo içinde CSS 3B sütun manzarası ve puan şeridi.
+   Yüzler degrade değil düz, yarı saydam renk karışımıdır; ışık üst yüzden gelir (üst açık, güney orta, batı koyu). */
+
+.wrap { display: grid; gap: 8px; }
+
+/* Puan ve şerit */
+.top { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 24px; }
+.value { display: grid; gap: 6px; padding-bottom: 6px; }
+.value b { color: var(--ink); font: var(--st-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.value > span { display: inline-flex; align-items: center; gap: 5px; color: var(--tone-teal-ink); font: var(--at-meta-strong); white-space: nowrap; }
+.chart { position: relative; min-width: 0; }
+.ribbon { display: block; overflow: visible; }
+.grid { stroke: var(--line); stroke-dasharray: 3 5; }
+.axis { fill: var(--muted); font: var(--at-meta); }
+.area { fill: color-mix(in srgb, var(--primary) 9%, transparent); }
+.line { stroke: var(--primary); }
+.dot { fill: var(--paper); stroke: var(--primary); stroke-width: 2; }
+.dot[data-last] { fill: var(--tone-teal-2, #2fb39a); stroke: var(--paper); stroke-width: 2.5; }
+.bubble {
+  position: absolute; padding: 4px 8px; border-radius: 8px; background: var(--ink); color: var(--paper); font: var(--at-meta-strong); font-style: normal;
+  translate: -50% calc(-100% - 12px); white-space: nowrap; pointer-events: none;
+}
+
+/* Gövde: konu listesi + 3B sahne */
+.body { display: grid; grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr); align-items: center; gap: 12px; }
+.legend { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.legend button {
+  display: grid; width: 100%; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 44px; padding: 7px 10px;
+  border: 1px solid transparent; border-radius: 12px; background: transparent; color: inherit; cursor: default; text-align: left;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.legend button:hover, .legend button[data-active] { border-color: var(--line); background: var(--paper); }
+.legend button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; }
+.legend span { display: grid; gap: 1px; }
+.legend b { color: var(--ink); font: var(--at-row); }
+.legend small { color: var(--muted); font: var(--at-meta); }
+.up { color: var(--tone-teal-ink); }
+.down { color: var(--tone-amber-ink); }
+
+.stage { position: relative; display: grid; height: 360px; contain: layout; place-items: center; overflow: visible; perspective: 1500px; perspective-origin: 50% 30%; }
+/* Sahne bento'da fazla yer kaplamasın: masaüstünde %86 ölçek, 360 px yükseklik. */
+.scene { translate: 0 -34px; scale: 0.86; transform-style: preserve-3d; }
+.plane {
+  position: relative; margin-top: 70px; border: 1px solid var(--line); border-radius: var(--radius-control, 12px); transform: rotateX(52deg) rotateZ(-32deg); transform-style: preserve-3d;
+  background-color: color-mix(in srgb, var(--paper) 70%, transparent);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 50px 50px; background-position: -1px -1px;
+}
+/* Eksen yazıları düzlemin dönüşünü tersine çevirir (kameraya döner): eğik değil düz okunur. */
+.rowLabel { position: absolute; right: calc(100% + 12px); color: var(--muted); font: var(--at-meta); font-size: var(--type-13); white-space: nowrap; translate: 0 -50%; transform: rotateZ(32deg) rotateX(-52deg); transform-origin: 100% 50%; transition: color 200ms ease; }
+.bar { position: absolute; width: 32px; height: 32px; transform-style: preserve-3d; }
+.box { position: absolute; inset: 0; transform: scaleZ(0.01); transform-style: preserve-3d; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.wrap[data-shown] .box { transform: scaleZ(calc(var(--h, 1) * 0.8)); }
+.box span { position: absolute; transition: opacity 260ms ease; }
+.faceTop {
+  inset: 0; border-radius: 2px; background: color-mix(in srgb, var(--c) 72%, var(--st-surface, #fff)); transform: translateZ(100px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, var(--st-surface, #fff));
+}
+.faceSouth {
+  top: -68px; left: 0; width: 32px; height: 100px; background: color-mix(in srgb, var(--c) 78%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, var(--st-surface, #fff)); transform: rotateX(-90deg); transform-origin: 50% 100%;
+}
+.faceWest {
+  top: 0; left: 0; width: 100px; height: 32px; background: color-mix(in srgb, color-mix(in srgb, var(--c) 70%, var(--ink)) 82%, transparent);
+  transform: rotateY(-90deg); transform-origin: 0 50%;
+}
+
+/* Konu vurgusu: diğer sıralar söner (opaklık yüzlerde; 3B düzlem düzleşmesin). */
+.scene[data-hl] .bar span { opacity: 0.16; }
+.scene[data-hl="0"] .bar[data-row="0"] span, .scene[data-hl="1"] .bar[data-row="1"] span, .scene[data-hl="2"] .bar[data-row="2"] span,
+.scene[data-hl="3"] .bar[data-row="3"] span, .scene[data-hl="4"] .bar[data-row="4"] span, .scene[data-hl="5"] .bar[data-row="5"] span { opacity: 1; }
+.scene[data-hl="0"] .rowLabel[data-row="0"], .scene[data-hl="1"] .rowLabel[data-row="1"], .scene[data-hl="2"] .rowLabel[data-row="2"],
+.scene[data-hl="3"] .rowLabel[data-row="3"], .scene[data-hl="4"] .rowLabel[data-row="4"], .scene[data-hl="5"] .rowLabel[data-row="5"] { color: var(--ink); font: var(--at-meta-strong); }
+
+/* Okuma satırı: vurgulanan konunun puana etkisi. */
+.readout { position: absolute; top: 0; left: 0; display: flex; min-height: 32px; align-items: center; }
+.readout > span {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--ink-soft); font: var(--at-meta); white-space: nowrap;
+}
+.readout i { width: 8px; height: 8px; border-radius: 2px; }
+.readout b { color: var(--ink); font: var(--at-meta-strong); }
+.readout .readoutHint { border-style: dashed; background: transparent; color: var(--muted); }
+
+.callout {
+  position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid; border-radius: 999px;
+  font: var(--at-meta-strong); white-space: nowrap; pointer-events: none;
+}
+.callout[data-tone="teal"] { border-color: var(--tone-teal-line); background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.callout[data-tone="amber"] { border-color: var(--tone-amber-line); background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+.scale { position: absolute; bottom: 0; left: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font: var(--at-meta); }
+.scale i { width: 10px; height: 10px; margin-left: 6px; border-radius: 2px; background: rgb(242 120 160); }
+.scale i:first-child { margin-left: 0; }
+.scale i[data-tone="mid"] { background: rgb(143 146 245); }
+.scale i[data-tone="pos"] { background: rgb(80 214 186); }
+
+@media (max-width: 960px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .legend small { display: none; }
+}
+@media (max-width: 640px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage { height: 340px; }
+  .scene { scale: 0.68; }
+  .readout { display: none; } /* dar ekranda etkin konu zaten listede işaretli */
+  .callout[data-tone="amber"] { left: auto !important; right: 0; }
+  .callout[data-tone="teal"] { left: auto !important; right: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box, .box span, .legend button, .rowLabel { transition: none; }
+}

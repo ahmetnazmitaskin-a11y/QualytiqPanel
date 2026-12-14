@@ -1,0 +1,82 @@
+/* Qualytiq AI sayfasının sade bölümleri (ai-sections.tsx): beyaz kartlar, panel tipografi rolleri, semantik tonlar. */
+
+/* ---------- Dört yol */
+.paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.path { display: grid; align-content: start; gap: 10px; padding: clamp(20px, 2vw, 26px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.path h3 { margin: 4px 0 0; color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.path p { margin: 0; color: var(--ink-soft); font: var(--st-body-sm); }
+.pathIcon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; }
+.pathWhen { width: fit-content; padding: 3px 10px; border-radius: 999px; font: var(--at-meta-strong) !important; }
+.pathIcon[data-tone="teal"], .pathWhen[data-tone="teal"] { background: var(--tone-teal-soft); color: var(--tone-teal-ink) !important; }
+.pathIcon[data-tone="violet"], .pathWhen[data-tone="violet"] { background: var(--tone-violet-soft); color: var(--tone-violet-ink) !important; }
+.pathIcon[data-tone="rose"], .pathWhen[data-tone="rose"] { background: var(--tone-rose-soft); color: var(--tone-rose-ink) !important; }
+.pathIcon[data-tone="slate"], .pathWhen[data-tone="slate"] { background: var(--tone-slate-soft); color: var(--tone-slate-ink) !important; }
+
+/* ---------- Kalıp ↔ Qualytiq */
+.compare { display: grid; gap: 16px; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.compareReview { display: grid; gap: 6px; margin: 0; color: var(--ink); font: var(--st-lead); }
+.compareReview span { color: var(--muted); font: var(--at-meta-strong); }
+.compareGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.compareCard { display: grid; align-content: start; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); }
+.compareCard[data-kind="template"] { background: var(--surface-subtle, #fafafb); }
+.compareCard[data-kind="template"] > p { color: var(--muted); }
+.compareCard[data-kind="qualytiq"] { border-color: var(--tone-violet-line); background: color-mix(in srgb, var(--tone-violet-soft) 45%, var(--paper)); }
+.compareCard > p { margin: 0; color: var(--ink); font: var(--st-body); }
+.compareLabel { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font: var(--at-control); }
+.compareCard ul { display: grid; gap: 6px; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.compareCard li { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font: var(--st-body-sm); }
+.compareCard li svg { flex: none; padding: 3px; border-radius: 50%; box-sizing: content-box; }
+.compareCard[data-kind="template"] li svg { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.compareCard[data-kind="qualytiq"] li svg { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+
+/* ---------- Gerekçeli karar */
+.reason { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 1.8vw, 24px); padding: clamp(24px, 3.6vw, 56px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.reasonCopy { display: grid; gap: 8px; padding-right: clamp(0px, 2.4vw, 40px); }
+.reasonList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.reasonList li { display: flex; gap: 10px; }
+.reasonList li > svg { flex: none; margin-top: 2px; padding: 4px; border-radius: 50%; background: var(--tone-teal-soft); color: var(--tone-teal-ink); box-sizing: content-box; }
+.reasonList li span { display: grid; gap: 2px; color: var(--ink-soft); font: var(--st-body-sm); }
+.reasonList li b { color: var(--ink); font: var(--at-row); }
+.reasonCard { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface-subtle, #fafafb); }
+.reasonCard header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.reasonCard header small { color: var(--muted); font: var(--at-meta); }
+.locked { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--tone-rose-soft); color: var(--tone-rose-ink); font: var(--at-meta-strong); }
+.reasonQuote { margin: 0; padding: 14px 16px; border-radius: var(--radius-inner, 14px); background: var(--paper); color: var(--ink); font: var(--st-body-sm); }
+.reasonCard dl { display: grid; gap: 10px; margin: 0; }
+.reasonCard dl > div { display: grid; gap: 2px; }
+.reasonCard dt { color: var(--muted); font: var(--at-meta-strong); }
+.reasonCard dd { margin: 0; color: var(--ink); font: var(--st-body-sm); }
+
+
+@media (max-width: 1080px) { .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .reason { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .compareGrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .paths { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Sizin sesiniz (Dört yol ile aynı beyaz kart) */
+.voice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.voiceWide { grid-column: span 2; }
+/* Gerekçe kartının alt satırı: kırmızı çizgiler + iç test. */
+/* Alt kartlar üstteki iki sütunla aynı ızgarada: karar kartı sağdaki kanıt kartıyla aynı genişlikte ve hizada. */
+.reasonFoot { display: contents; }
+.reason > .reasonCard, .reasonFoot > * { align-self: stretch; }
+@media (max-width: 720px) { .voice { grid-template-columns: minmax(0, 1fr); } .voiceWide { grid-column: auto; } }
+
+/* ---------- Kurulum ve AI yanıt hakkı (Dört yol ile aynı beyaz kart) */
+.setup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.setupItem { display: grid; }
+.setupItem > * { height: 100%; }
+.quota { display: grid; gap: 16px; margin-top: 16px; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.quotaHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0; }
+.quotaHead b { color: var(--ink); font: var(--at-row); }
+.quota dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; }
+.quota dl > div { display: grid; gap: 4px; padding: 0 16px; border-left: 1px solid var(--line); }
+.quota dl > div:first-child { padding-left: 0; border-left: 0; }
+.quota dt { color: var(--muted); font: var(--at-meta-strong); }
+.quota dd { margin: 0; color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .setup { grid-template-columns: minmax(0, 1fr); } .quota dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; } .quota dl > div:nth-child(odd) { padding-left: 0; border-left: 0; } }
+
+/* ---------- İhlal ve kaldırma talebi: ihlal türleri gül tonlu hap listesi */
+.removalTypes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.removalTypes li { padding: 6px 12px; border-radius: 999px; background: var(--tone-rose-soft); color: var(--tone-rose-ink); font: var(--at-meta-strong); }
+.compareCard[data-kind="qualytiq"] .compareLabel svg { color: var(--primary); }

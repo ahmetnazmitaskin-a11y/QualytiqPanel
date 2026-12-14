@@ -1,0 +1,153 @@
+/* Rakip İtibar Analizi — Analizler sayfalarının dili: ortak Panel, tablo başlığı 12/700, satır etiketi 13/600,
+   divider'lı satırlar. Renk yalnız anlam taşır: "Siz" satırı marka yumuşak zemini, en iyi değer marka mürekkebi,
+   veri yok gri "—", hata risk tonu. */
+
+/* ------------------------------------------------------------- Google'da arama */
+
+.search { display: grid; gap: 12px; }
+.searchRow { position: relative; display: flex; align-items: center; gap: 8px; }
+.searchRow > svg { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
+.searchRow input { flex: 1; min-width: 0; padding-left: 42px !important; }
+.results { display: grid; margin: 0; padding: 0; list-style: none; }
+.results li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 10px 0; }
+.results li + li { border-top: 1px solid var(--line-soft); }
+.resultText { display: grid; min-width: 0; gap: 2px; }
+.resultText strong, .name strong { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); font: var(--at-row); }
+/* Yerel demo uyarısı: veri gerçek değildir. */
+.demoNote { display: flex; align-items: center; gap: 10px; margin: 0; border: 1px solid var(--warning-border); border-radius: 12px; padding: 10px 12px; background: var(--warning-bg); color: var(--warning-text); font: var(--at-meta); }
+.resultText small { overflow: hidden; color: var(--muted); font: var(--at-meta); text-overflow: ellipsis; white-space: nowrap; }
+.resultMeta { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-soft); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.resultMeta svg { color: var(--warning); fill: var(--warning); }
+
+/* ------------------------------------------------------------- AI önerileri */
+
+.pending { display: flex; align-items: center; gap: 10px; margin: 0; border: 1px dashed var(--line); border-radius: 14px; padding: 14px 16px; color: var(--ink-soft); font: var(--at-body); }
+.pending svg { flex: none; color: var(--primary); }
+.stamp { color: var(--muted); font: var(--at-meta); white-space: nowrap; }
+.stampRow { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.recommendations { display: grid; margin: 0; padding: 0; list-style: none; }
+.recommendations li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+.recommendations li + li { border-top: 1px solid var(--line-soft); }
+.recIndex { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.recHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.recHead strong { color: var(--ink); font: var(--at-row); }
+.recommendations p { margin: 4px 0 0; color: var(--ink-soft); font: var(--at-body); }
+.recommendations small { display: block; margin-top: 4px; color: var(--muted); font: var(--at-meta); }
+.signals { margin-top: 6px; border-top: 1px solid var(--line-soft); padding-top: 14px; }
+.signals h3 { margin: 0 0 8px; color: var(--muted); font: var(--at-table-head); }
+.signals ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.signals li { color: var(--ink-soft); font: var(--at-body); }
+.signals b { margin-right: 6px; color: var(--ink); font-weight: 600; }
+
+/* ------------------------------------------------------------- Karşılaştırma tablosu */
+
+.name { display: grid; min-width: 0; gap: 2px; }
+.name strong { color: var(--ink); font: var(--at-row); }
+.name small { max-width: 34ch; overflow: hidden; color: var(--muted); font: var(--at-meta); text-overflow: ellipsis; white-space: nowrap; }
+.rowError { color: var(--danger-text); }
+td[data-best] .number { color: var(--primary); }
+td[data-best] .bar b { background: var(--primary); }
+.missing { color: var(--muted); font: var(--at-control); }
+.actions { width: 1%; white-space: nowrap; text-align: right !important; }
+
+.sourceNote { display: grid; max-width: none; gap: 6px; margin: 14px 0 0; border-top: 1px solid var(--line-soft); padding-top: 14px; color: var(--muted); font: var(--at-meta); }
+.google { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); font: var(--at-meta-strong); }
+.hint { margin: 0; color: var(--muted); font: var(--at-meta); }
+.quota { margin: 0; color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.citySelect { min-width: 150px; }
+.countdown { display: inline-flex; align-items: center; }
+.suggest { display: grid; gap: 8px; }
+.suggestHead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; color: var(--ink); font: var(--at-meta-strong); }
+.suggestHead svg { color: var(--primary); }
+.suggestHead small { flex-basis: 100%; color: var(--muted); font: var(--at-meta); }
+.error { margin: 0; color: var(--danger-text); font: var(--at-meta-strong); }
+
+@media (max-width: 640px) {
+  .results li { grid-template-columns: minmax(0, 1fr) auto; }
+  .resultMeta { grid-column: 1; grid-row: 2; }
+  .searchRow { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) { .bar b { animation: none; } }
+
+/* CSS modülü animasyon adını yerelleştirir; büyüme kareleri modülde de tanımlı. */
+@keyframes ql-grow-x { from { transform: scaleX(0); } }
+
+/* ------------------------------------------------------------- Rakip listesi (sade satırlar) */
+
+.list { display: grid; margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 40px minmax(160px, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 16px; padding: 14px 0; }
+.row + .row { border-top: 1px solid var(--line-soft); }
+.row[data-you] { margin-inline: -12px; padding-inline: 12px; border-radius: var(--radius-inner, 14px); background: var(--surface-selected); }
+.row[data-you] + .row { border-top-color: transparent; }
+.avatar { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font: var(--at-row); }
+.row[data-you] .avatar { background: var(--primary); color: var(--primary-foreground); }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.metrics > div { display: grid; min-width: 0; gap: 2px; }
+.metrics dt { overflow: hidden; color: var(--muted); font: var(--at-meta); text-overflow: ellipsis; white-space: nowrap; }
+.metrics dd { display: inline-flex; align-items: center; gap: 4px; margin: 0; color: var(--ink); font: var(--at-row); font-variant-numeric: tabular-nums; }
+.metrics dd svg:first-child { color: var(--warning); fill: var(--warning); }
+.metrics > div[data-best] dd { color: var(--primary); }
+.metrics > div[data-best] dd svg[aria-label] { color: var(--primary); }
+@media (max-width: 860px) {
+  .row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .metrics { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------------------------- Giriş onayı: renkli sınır kartları + onaylar
+   Kartlar gölgesiz, palet tonunun yumuşak zemini ve çizgisiyle (--tone-*-soft/-line), ikon ve değer tonun mürekkebiyle. */
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.fact { display: grid; align-content: start; gap: 6px; border: 1px solid var(--fact-line); border-radius: 18px; padding: 20px; background: var(--fact-soft); }
+.factIcon { display: grid; width: 40px; height: 40px; margin-bottom: 8px; place-items: center; border-radius: 12px; background: var(--surface); color: var(--fact-ink); }
+.factLabel { color: var(--ink-soft); font: var(--at-meta-strong); }
+.factValue { color: var(--fact-ink); font: var(--at-metric); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fact p { margin: 2px 0 0; color: var(--ink-soft); font: var(--at-body); }
+.consents { display: grid; gap: 4px; margin: 24px 0 0; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px 12px; }
+.consents legend { display: inline-flex; align-items: center; gap: 8px; padding: 0 6px; color: var(--ink); font: var(--at-section); }
+.consents legend svg { color: var(--primary); }
+.consent { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 14px; padding: 12px 0; color: var(--ink-soft); font: var(--at-body); cursor: pointer; }
+.consent + .consent { border-top: 1px solid var(--line-soft); }
+.consent > button { margin-top: 1px; }
+.consentFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 20px; }
+.consentFoot p { margin: 0; color: var(--muted); font: var(--at-meta); }
+.consentFoot a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.consentFoot a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.consentError { flex-basis: 100%; color: var(--danger-text, var(--danger)) !important; }
+
+/* Rakip analizi bilgi kartları tek nötr tonda (denetim #22): gökkuşağı renkleri kaldırıldı, ikon tema karosunda. */
+.fact { --fact-ink: var(--primary); --fact-soft: var(--primary-soft); --fact-line: var(--line); }
+.fact .factValue { color: var(--ink); }
+
+/* ------------------------------------------------------------- Başlamadan önce (2026-12-11 · 6)
+   Site dilinde ortalanmış adım kartı: üstte menekşe ikon karosu, ortalı başlık ve açıklama,
+   altında beyaz kartta numaralı dikey adımlar (numara halkaları ince bir çizgiyle bağlı). */
+.gate { display: grid; justify-items: center; max-width: 780px; margin: 24px auto 40px; text-align: center; }
+.gateIcon { display: grid; width: 56px; height: 56px; place-items: center; margin-bottom: 20px; border-radius: 16px; background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 62%, white), var(--primary)); color: #fff; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--primary) 70%, transparent); transform: rotate(-6deg); }
+.gate > h2 { margin: 0; color: var(--ink); font: var(--at-title); letter-spacing: -0.02em; }
+.gateLead { max-width: 60ch; margin: 8px 0 28px; color: var(--muted); font: var(--at-body); }
+.gateCard { display: grid; width: 100%; gap: 0; margin: 0; padding: 28px 28px 24px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); list-style: none; text-align: left; }
+.gateStep { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px; padding-bottom: 26px; }
+.gateStep:last-child { padding-bottom: 0; }
+.gateStep:not(:last-child)::before { position: absolute; top: 32px; bottom: 4px; left: 13.5px; width: 1px; background: var(--line); content: ""; }
+.gateNum { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line-strong, var(--line)); border-radius: 50%; background: var(--paper); color: var(--ink); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.gateBody { display: grid; min-width: 0; gap: 12px; padding-top: 3px; }
+.gateBody h3 { margin: 0; color: var(--ink); font: var(--at-section); letter-spacing: -0.02em; }
+.gateBody > p { margin: 0; color: var(--muted); font: var(--at-body); }
+.gateBody > p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.gateFacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; }
+.gateFacts > div { display: grid; gap: 2px; padding: 12px 14px; border-top: 1px solid var(--line-soft, var(--line)); }
+.gateFacts > div:nth-child(-n+2) { border-top: 0; }
+.gateFacts > div:nth-child(even) { border-left: 1px solid var(--line-soft, var(--line)); }
+.gateFacts dt { color: var(--muted); font: var(--at-meta); }
+.gateFacts dd { display: grid; gap: 2px; margin: 0; }
+.gateFacts dd strong { color: var(--ink); font: var(--at-row); font-variant-numeric: tabular-nums; }
+.gateFacts dd small { color: var(--muted); font: var(--at-meta); }
+.gateConsents { margin: 0; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+.gateAction { justify-self: start; }
+@media (max-width: 640px) {
+  .gateCard { padding: 20px 16px; }
+  .gateFacts { grid-template-columns: minmax(0, 1fr); }
+  .gateFacts > div:nth-child(2) { border-top: 1px solid var(--line-soft, var(--line)); }
+  .gateFacts > div:nth-child(even) { border-left: 0; }
+}

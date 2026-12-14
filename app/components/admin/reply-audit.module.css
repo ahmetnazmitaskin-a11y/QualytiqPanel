@@ -1,0 +1,37 @@
+/* /admin → Yanıt denetimi. Gölgesiz yüzey, ince sınır; durum her zaman metinle de yazılır. */
+
+.page { display: grid; gap: 18px; min-width: 0; }
+.toolbar { margin-bottom: 14px; }
+.list { display: grid; gap: 0; }
+
+/* Panel içinde ikinci çerçeve yok: yorumlar ayraçlı satırlardır. */
+.card { display: grid; gap: 10px; min-width: 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.card:first-child { padding-top: 4px; border-top: 0; }
+.cardHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.meta { color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.review { margin: 0; color: var(--ink); font: var(--at-body); overflow-wrap: anywhere; }
+
+.reasons { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font: var(--at-meta); }
+.reasons code { margin-right: 6px; padding: 1px 6px; border-radius: 6px; background: var(--surface-subtle); color: var(--ink); font: var(--at-meta-strong); }
+.why { display: grid; gap: 4px; margin: 0; padding: 0 0 0 16px; color: var(--ink-soft); font: var(--at-meta); }
+.why li::marker { color: var(--muted); }
+
+.reply { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); }
+.reply p { margin: 0; color: var(--ink); font: var(--at-body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.replyLabel { color: var(--muted); font: var(--at-meta-strong); }
+
+.evaluate { display: grid; gap: 10px; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 8px; }
+.issues { display: grid; gap: 8px; padding-top: 4px; }
+.groupLabel { color: var(--ink-soft); font: var(--at-meta-strong); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.saved { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.issue { padding: 1px 8px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-text); font: var(--at-meta-strong); }
+.note { color: var(--ink-soft); font: var(--at-meta); font-style: italic; }
+
+.muted { margin: 0; color: var(--muted); font: var(--at-meta); }
+
+.spin { animation: audit-spin 1s linear infinite; }
+@keyframes audit-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

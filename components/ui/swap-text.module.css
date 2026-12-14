@@ -1,0 +1,8 @@
+/* SwapText: kelimeler satır içi blok; eski metin aynı yerde üstte durur ve çıkar. */
+.root { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+.line i, .ghost i { display: inline-block; max-width: 100%; font-style: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ghost {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}

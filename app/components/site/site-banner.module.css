@@ -1,0 +1,51 @@
+/* Site duyurusu (site-banner.tsx): altta ortalanmış ince kart. Qubi düğmesi sol altta durduğu için dar ekranda onun üstüne çıkar. */
+.banner {
+  position: fixed;
+  z-index: 91;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 18px;
+  border-radius: var(--radius-inner, 14px);
+  background: var(--shell-frame, #121230);
+  box-shadow: 0 12px 32px rgb(18 18 48 / 0.22);
+  color: var(--st-on-dark, #fff);
+  translate: -50% 0;
+}
+.banner[data-tone="promo"] { background: var(--primary, #5b5ee0); }
+.banner[data-tone="warning"] { border: 1px solid var(--tone-amber-line, #f0dcc4); background: var(--tone-amber-soft, #fbf3ea); box-shadow: 0 12px 32px rgb(18 18 48 / 0.12); color: var(--tone-amber-ink, #95581a); }
+
+/* Önizleme (admin): akışta, gölgesiz. */
+.banner.inline { position: static; width: fit-content; max-width: 100%; box-shadow: none; translate: none; }
+.close:disabled { cursor: default; }
+
+.text { min-width: 0; margin: 0; font: var(--at-body); }
+.link { display: inline-flex; min-height: 36px; flex: none; align-items: center; gap: 4px; padding-inline: 10px; border-radius: var(--radius-control, 12px); background: rgb(255 255 255 / 0.14); color: inherit; font: var(--at-control); text-decoration: none; white-space: nowrap; }
+.banner[data-tone="warning"] .link { background: rgb(149 88 26 / 0.1); }
+.close { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border: 0; border-radius: var(--radius-control, 12px); background: transparent; color: inherit; cursor: pointer; opacity: 0.78; }
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { background: rgb(255 255 255 / 0.22); }
+  .banner[data-tone="warning"] .link:hover { background: rgb(149 88 26 / 0.16); }
+  .close:hover { background: rgb(255 255 255 / 0.12); opacity: 1; }
+  .banner[data-tone="warning"] .close:hover { background: rgb(149 88 26 / 0.1); }
+}
+.link:focus-visible, .close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Menü açıkken duyuru da gizlenir (Qubi düğmesiyle aynı kural). */
+:global(html[data-site-menu]) .banner { visibility: hidden; }
+
+@media (max-width: 980px) {
+  .banner { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 520px) {
+  .banner { width: calc(100vw - 32px); flex-wrap: wrap; padding: 12px 8px 8px 16px; }
+  .text { flex: 1 1 calc(100% - 48px); }
+}
+
+/* Çerez bandı açıkken dar ekranda duyuru gizlenir (ikisi aynı alt şeritte üst üste binmesin). */
+@media (max-width: 760px) { :global(html[data-consent-open]) .banner:not(.inline) { display: none; } }

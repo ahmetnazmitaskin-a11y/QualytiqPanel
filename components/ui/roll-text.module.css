@@ -1,0 +1,4 @@
+/* RollText: eski ve yeni yazı aynı hücrede üst üste; taşan hareket kırpılır. */
+.roll { display: inline-grid; max-width: 100%; overflow: hidden; vertical-align: bottom; }
+.text { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wrap .text { white-space: normal; overflow-wrap: anywhere; }

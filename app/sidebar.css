@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Kenar çubuğu — sade, nötr menü.
+   İkonlar animasyonsuz lucide çizimleridir ve renk taşımaz: boşta gri (--muted),
+   üzerine gelince ve seçiliyken mürekkep (koyu temada beyaz). İkonun arkasında
+   kutu/karo yoktur. Seçili öge beyaz kapsülle ayrılır; kapsül menüler arasında
+   kaymaz, seçim anında değişir. Alt sayfalar ince bir ağaç çizgisine bağlanır.
+   Genişlik 256 px; hedefler 44 px; odak halkası korunur. En son yüklenir.
+   ========================================================================== */
+
+:root :is(.sidebar, .ql-sidebar-drawer) [data-tone="violet"], :root .ql-nav-help { --nt-1: var(--tone-violet-1); --nt-2: var(--tone-violet-2); --nt-ink: var(--tone-violet-ink); --nt-soft: var(--tone-violet-soft); }
+:root :is(.sidebar, .ql-sidebar-drawer) [data-tone="ocean"] { --nt-1: var(--tone-ocean-1); --nt-2: var(--tone-ocean-2); --nt-ink: var(--tone-ocean-ink); --nt-soft: var(--tone-ocean-soft); }
+:root :is(.sidebar, .ql-sidebar-drawer) [data-tone="teal"] { --nt-1: var(--tone-teal-1); --nt-2: var(--tone-teal-2); --nt-ink: var(--tone-teal-ink); --nt-soft: var(--tone-teal-soft); }
+:root :is(.sidebar, .ql-sidebar-drawer) [data-tone="rose"] { --nt-1: var(--tone-rose-1); --nt-2: var(--tone-rose-2); --nt-ink: var(--tone-rose-ink); --nt-soft: var(--tone-rose-soft); }
+:root :is(.sidebar, .ql-sidebar-drawer) [data-tone="slate"] { --nt-1: var(--tone-slate-1); --nt-2: var(--tone-slate-2); --nt-ink: var(--tone-slate-ink); --nt-soft: var(--tone-slate-soft); }
+:root :is(.sidebar, .ql-sidebar-drawer) [data-tone="amber"] { --nt-1: var(--tone-amber-1); --nt-2: var(--tone-amber-2); --nt-ink: var(--tone-amber-ink); --nt-soft: var(--tone-amber-soft); }
+
+/* ------------------------------------------------------------- Kategori başlıkları */
+
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-navigation { padding: 12px 12px 16px; /* üst ve yan boşluk eşit (12 px) */ }
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-category + .sidebar-category { margin-top: 18px; }
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-category > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 6px 6px;
+  color: var(--muted);
+  font: var(--at-meta-strong);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-category > p::after { height: 1px; flex: 1; background: color-mix(in srgb, var(--line) 80%, transparent); content: ""; }
+
+/* ------------------------------------------------------------- Öge */
+
+:root :is(.sidebar, .ql-sidebar-drawer) :is(.sidebar-navigation, .sidebar-bottom) .ql-nav-button > a,
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-navigation .ql-nav-button,
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-bottom .ql-nav-button {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 0 10px 0 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  box-shadow: none;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-navigation .ql-nav-button:is(.is-active, .has-active-child),
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-navigation .ql-nav-button:is(.is-active, .has-active-child):hover { background: transparent; color: var(--ink); box-shadow: none; }
+:root :is(.sidebar, .ql-sidebar-drawer) :is(.sidebar-navigation, .sidebar-bottom) .ql-nav-button:not(.is-active):hover { background: color-mix(in srgb, var(--paper) 55%, transparent); color: var(--ink); }
+
+/* Seçili öge kapsülü (sabit; animasyonla kaymaz) */
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-active-bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+/* İkon yuvası: zemin yok, renk nötr. */
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-tile.ql-nav-tile {
+  display: grid;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 0;
+  background: none !important;
+  color: var(--muted);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-tile svg { color: inherit !important; }
+:root :is(.sidebar, .ql-sidebar-drawer) :is(.ql-nav-button:hover, .ql-nav-button:focus-visible, .ql-nav-button.is-active, .ql-nav-button.has-active-child) .ql-nav-tile { color: var(--ink); }
+
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-label { display: grid; flex: 1; min-width: 0; text-align: left; }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-button:is(.is-active, .has-active-child) .ql-nav-label { font: var(--at-control); }
+
+/* Sayaç: menünün tonunda yumuşak kapsül */
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-button b {
+  min-width: 22px;
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink-soft);
+  font: var(--at-meta-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-lock { color: var(--muted); }
+
+/* Kilitli menü: paket adı satır içinde, üzerine gelince veya klavye odağında belirir (dışarı taşan ipucu kenar çubuğunda kesilir). */
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-lock-wrap { display: inline-flex; flex: none; align-items: center; gap: 6px; margin-left: auto; }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-lock-wrap .ql-nav-lock { margin-left: 0; }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-lock-plan {
+  overflow: hidden;
+  max-width: 0;
+  color: var(--ink-soft);
+  font: var(--at-meta-strong);
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 180ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) a:is(:hover, :focus-visible) .ql-nav-lock-plan { max-width: 96px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-lock-plan { transition: none; }
+}
+
+/* ------------------------------------------------------------- Alt sayfalar: ağaç çizgisi */
+
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 6px 21px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children > :is(a, button) {
+  position: relative;
+  isolation: isolate;
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  box-shadow: none;
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children > :is(a, button) > a { gap: 8px; }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children > :is(a, button):not(.is-active):hover { background: color-mix(in srgb, var(--paper) 55%, transparent); color: var(--ink); }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children > :is(a, button).is-active,
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children > :is(a, button).is-active:hover { background: transparent; color: var(--ink); box-shadow: none; font: var(--at-control); }
+/* Seçili alt sayfa, çizgi üzerinde tonlu bir nokta taşır. */
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-children > .is-active::before {
+  position: absolute;
+  top: 50%;
+  left: -16px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--shell-side, var(--canvas));
+  content: "";
+  transform: translateY(-50%);
+}
+
+/* ------------------------------------------------------------- Yardım kartı */
+
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-bottom { padding: 10px 12px 12px; border-top: 0; }
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-bottom .ql-nav-button.ql-nav-help {
+  min-height: 56px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 8px 10px 8px 8px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-bottom .ql-nav-help .ql-nav-tile { color: var(--ink-soft); }
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-bottom .ql-nav-help .ql-nav-label { font: var(--at-row); color: var(--ink); }
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-bottom .ql-nav-help small { color: var(--muted); font: var(--at-meta); }
+
+/* ------------------------------------------------------------- Odak ve hareket */
+
+:root :is(.sidebar, .ql-sidebar-drawer) :is(.ql-nav-button, .ql-nav-children > :is(a, button)):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.sidebar, .ql-sidebar-drawer) .ql-nav-button { transition: none; }
+}

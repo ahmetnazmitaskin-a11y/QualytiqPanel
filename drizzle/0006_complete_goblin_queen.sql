@@ -1,0 +1,1 @@
+ALTER TABLE `platform_users` ADD `branch_scope` text;

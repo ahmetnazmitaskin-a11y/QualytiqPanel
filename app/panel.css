@@ -1,0 +1,10 @@
+/*
+ * Panel stilleri (2026-12-06). Kök layout yalnız `site-base.css` + `palette.css` yükler; panel rotaları (dashboard,
+ * account, admin) bu dosyayı kendi layout'larında yükler. Sıra eski kök layout'la birebir aynıdır, böylece panel kaskadı
+ * değişmez: globals → palette → theme-alignment → shell-frame → sidebar.
+ */
+@import "./globals.css";
+@import "./palette.css";
+@import "./theme-alignment.css";
+@import "./shell-frame.css";
+@import "./sidebar.css";

@@ -1,0 +1,37 @@
+/* Qualytiq AI hero çizimi (reply-mark.tsx): düz menekşe balon, beyaz satırlar, deniz yeşili onay; 6,4 sn'lik kesintisiz döngü. */
+.mark { display: block; width: min(100%, 320px); height: auto; justify-self: center; overflow: visible; }
+.bubble { fill: var(--primary, #5b5ee0); }
+.check { transform-box: fill-box; transform-origin: center; animation: approve 6.4s ease-in-out infinite both; }
+.check circle { fill: var(--hx-teal, #66d8c1); stroke: var(--canvas, #f5f5f6); stroke-width: 8; }
+.check path { fill: none; stroke: #062a23; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tek döngü (6,4 sn): düşünüyor noktaları (0–24 %) → satırlar soldan yazılır (23–33 %, her satır 0,35 sn gecikmeli) →
+   onay (44–52 %) → bekleyiş → satırlar ve onay birlikte söner (84–94 %) → baştan. Her geçiş ease-in-out, sıçrama yok. */
+@keyframes think { 0%, 24%, 100% { opacity: 0; } 4%, 13%, 21% { opacity: 1; } 8.5%, 17% { opacity: 0.4; } }
+@keyframes write { 0%, 23% { opacity: 1; transform: scaleX(0); } 33%, 84% { opacity: 1; transform: scaleX(1); } 93% { opacity: 0; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+@keyframes approve { 0%, 44% { opacity: 0; transform: scale(0.7); } 52%, 84% { opacity: 1; transform: scale(1); } 93%, 100% { opacity: 0; transform: scale(0.85); } }
+
+/* QueueMark ve TrendMark (aynı döngü): satırlar/sütunlar sırayla gelir, bekler, birlikte söner. */
+.rows g { opacity: 0; animation: row-in 6.4s cubic-bezier(0.45, 0, 0.25, 1) infinite both; }
+.rows rect:first-child { fill: rgb(255 255 255 / 0.16); }
+.rows circle, .rows rect + circle + rect { fill: var(--st-on-dark, #fff); }
+.rows g:nth-child(n + 3) circle, .rows g:nth-child(n + 3) rect:last-child { fill: rgb(255 255 255 / 0.7); }
+.flag { fill: #f39aa9; opacity: 0; animation: flag 6.4s ease-in-out infinite both; }
+@keyframes row-in { 0%, 4% { opacity: 0; transform: translateY(10px); } 16%, 84% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: none; } }
+@keyframes flag { 0%, 30% { opacity: 0; } 36%, 84% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@keyframes bar-up { 0%, 4% { opacity: 1; transform: scaleY(0); } 20%, 84% { opacity: 1; transform: scaleY(1); } 93% { opacity: 0; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(0); } }
+@keyframes draw { 0%, 26% { stroke-dashoffset: 1; opacity: 1; } 42%, 84% { stroke-dashoffset: 0; opacity: 1; } 93%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* PlugMark: bağlantı çizgileri beyaz, merkez ve kuyruk çubuğu beyaz. */
+.flag[data-hub] { fill: var(--st-on-dark, #fff); }
+.rows rect[data-chip] { fill: rgb(255 255 255 / 0.9); }
+.rows rect[data-line] { fill: rgb(255 255 255 / 0.7); }
+
+@media (max-width: 900px) { .mark { width: min(56vw, 220px); justify-self: start; } }
+/* Oynatma başlamadan bitmiş hâl (art-play.tsx: ekrana girdikten 2 sn sonra data-play). */
+.mark:not([data-play]) :is(.check, .rows g, .flag) { animation: none; }
+.mark:not([data-play]) :is(.rows g, .flag) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .check, .rows g, .flag { animation: none; }
+  .rows g, .flag { opacity: 1; }
+}

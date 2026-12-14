@@ -1,0 +1,32 @@
+/* Hareketli kelime işareti (logo-mark.tsx). SVG içindeki CSS dönüşümleri viewBox birimiyle çalışır. */
+
+.mark { display: block; width: auto; height: 30px; overflow: visible; }
+
+.letter {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  /* Açılış: q yerine dönerken harfler soldan sağa belirir. */
+  transition:
+    opacity 260ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) calc(150ms + var(--i) * 45ms),
+    transform 420ms cubic-bezier(0.23, 1, 0.32, 1) calc(150ms + var(--i) * 45ms),
+    filter 260ms ease calc(150ms + var(--i) * 45ms);
+}
+.smallQ { transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1); }
+.bigQ { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1); }
+
+/* Kapanış: harfler q'ya en yakından başlayarak (sağdan sola) söner, q sola kayar. */
+.mark[data-compact] .letter {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(46px) scale(0.55);
+  transition:
+    opacity 200ms ease calc((5 - var(--i)) * 34ms),
+    transform 320ms cubic-bezier(0.4, 0, 1, 1) calc((5 - var(--i)) * 34ms),
+    filter 200ms ease calc((5 - var(--i)) * 34ms);
+}
+.mark[data-compact] .smallQ { transform: translateX(var(--q-shift)); transition-delay: 70ms; }
+.mark[data-compact] .bigQ { transform: rotate(-8deg); transition-delay: 70ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .letter, .smallQ, .bigQ, .mark[data-compact] .letter, .mark[data-compact] .smallQ, .mark[data-compact] .bigQ { transition: none; }
+}

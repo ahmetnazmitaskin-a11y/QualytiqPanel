@@ -1,0 +1,80 @@
+/* /admin → AI test laboratuvarı › Karar hattı. Minimal metro hattı: geçilen yol kalın --primary, gerisi ince kesikli; gölge yok. */
+
+.wrap { display: grid; gap: 14px; min-width: 0; }
+
+.summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.summary strong { color: var(--ink); font: var(--at-meta-strong); }
+
+.rail { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.station { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); }
+.track { position: relative; display: grid; justify-items: center; }
+
+/* Hat parçası: durağın altından bir sonraki durağa uzanır. */
+.segment { position: absolute; top: 18px; bottom: -18px; left: 50%; width: 0; transform: translateX(-50%); border-left: 1px dashed var(--line-strong); }
+.segment-on { border-left: 3px solid var(--primary); }
+.segment-live { border-left: 3px solid color-mix(in srgb, var(--primary) 35%, var(--line)); }
+
+/* Duraklar */
+.dot { position: relative; z-index: 1; display: grid; width: 18px; height: 18px; margin-top: 9px; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); color: var(--surface); }
+.dot-taken { border-color: var(--primary); background: var(--primary); }
+.dot-running { border-color: var(--primary); background: var(--surface); color: var(--primary); outline: 4px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+.dot-error { border-color: var(--danger); background: var(--danger); }
+.dot-pending { border-style: solid; }
+.dot-skipped { width: 10px; height: 10px; margin-top: 13px; border-width: 1px; border-color: var(--line-strong); background: var(--surface-subtle); }
+.dot-AUTO, .dot-DRAFT_ONLY, .dot-BLOCKED, .dot-NO_ACTION { width: 22px; height: 22px; margin-top: 7px; border-width: 0; }
+.dot-AUTO { background: var(--success); }
+.dot-DRAFT_ONLY { background: var(--warning); }
+.dot-BLOCKED { background: var(--danger); }
+.dot-NO_ACTION { background: var(--muted); }
+
+/* Atlanan durak hattın yanına kısa kesikli bir dalla ayrılır; ana hat kesintisiz devam eder. */
+.side .dot { margin-left: 30px; }
+.elbow { position: absolute; top: 17px; left: 50%; width: 22px; border-top: 1px dashed var(--line-strong); }
+.side .body { padding-left: 22px; }
+
+.body { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 20px; min-width: 0; margin: 2px 0 6px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; text-align: left; }
+button.body { cursor: pointer; }
+button.body:hover { background: var(--surface-subtle); }
+button.body:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.selected .body { background: var(--primary-soft); }
+
+.main { display: grid; flex: 1 1 320px; gap: 3px; min-width: 0; }
+.title { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--ink); font: var(--at-row); }
+.detail { color: var(--ink-soft); font: var(--at-meta); overflow-wrap: anywhere; }
+.state { color: var(--muted); font: var(--at-meta); }
+.state-taken { color: var(--primary); }
+.state-running { color: var(--primary); }
+.state-error { color: var(--danger-text); }
+
+.station-skipped .title, .station-pending .title { color: var(--muted); font-weight: 500; }
+.station-skipped .detail, .station-pending .detail { color: var(--muted); }
+.station-skipped .main { opacity: 0.85; }
+
+/* Dallanma seçenekleri: seçilen dolu, seçilmeyen üstü çizili. */
+
+.codes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.codes code { padding: 1px 6px; border-radius: 6px; background: var(--surface-subtle); color: var(--ink); font: var(--at-meta-strong); }
+
+/* Ölçüler: sağda, tek satır; kuralda sade etiket. */
+.metrics { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 12px; color: var(--ink-soft); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.metrics strong { color: var(--ink); font: var(--at-meta-strong); }
+.metricsPlanned { color: var(--muted); }
+.tag { padding: 0 6px; border-radius: 5px; background: var(--surface-subtle); color: var(--ink-soft); font: var(--at-meta-strong); box-shadow: inset 0 0 0 1px var(--line); }
+.tagModel { background: var(--info-bg); color: var(--info-text); box-shadow: none; }
+
+/* Sonuç durağı */
+.end .title { font: var(--at-section); letter-spacing: var(--at-section-tracking, -0.02em); }
+.end.station-taken .title { color: var(--ink); }
+
+.spin { animation: rail-spin 1s linear infinite; }
+@keyframes rail-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+@media (max-width: 600px) {
+  .body { flex-direction: column; }
+  /* Sütun yönünde 320px esnek taban yüksekliğe dönüşüp her durağı ~340px uzatıyordu. */
+  .main { flex: 0 0 auto; width: 100%; }
+  .metrics { justify-content: flex-start; }
+  .side .dot { margin-left: 22px; }
+}

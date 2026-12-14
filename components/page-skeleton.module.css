@@ -1,0 +1,723 @@
+/* Renkler semantik tokenlardan türetilir; koyu tema kendi --canvas/--paper/--line karşılıklarını getirir.
+   Yedek değerler yalnız tokenlar yüklenmeden önceki ilk kare içindir (açık #f5f5f6, koyu #121212). */
+.root {
+  --skeleton-canvas: var(--canvas, #f5f5f6);
+  --skeleton-surface: var(--paper, #fff);
+  --skeleton-line: var(--line, #e4e4e7);
+  --skeleton-base: color-mix(in srgb, var(--skeleton-line) 70%, var(--skeleton-canvas));
+  --skeleton-highlight: color-mix(in srgb, var(--skeleton-surface) 60%, var(--skeleton-base));
+  width: 100%;
+  color: transparent;
+}
+
+:global(html[data-theme="dark"]) .root,
+:global(html.dark) .root,
+:global(.theme-dark) .root {
+  --skeleton-canvas: var(--canvas, #121212);
+  --skeleton-surface: var(--paper, #1c1c1c);
+  --skeleton-line: var(--line, #2e2e2e);
+}
+
+.block {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--skeleton-base);
+}
+
+.block::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    var(--skeleton-highlight) 42%,
+    transparent 64%
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.25s linear infinite;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dashboard {
+  width: min(100%, var(--dashboard-max-width, 1680px));
+  margin-inline: auto;
+  min-height: calc(100dvh - var(--ql-header-height, 72px));
+  padding: 30px var(--dashboard-gutter, clamp(22px, 2.4vw, 40px)) 56px;
+  background: var(--skeleton-canvas);
+}
+
+.dashboardInner {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dashboardHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.dashboardHeadingCopy {
+  display: grid;
+  width: min(440px, 60%);
+  gap: 10px;
+}
+
+.dashboardHeadingCopy > :first-child {
+  width: min(230px, 64%);
+  height: 32px;
+}
+
+.dashboardHeadingCopy > :last-child {
+  width: min(410px, 94%);
+  height: 18px;
+}
+
+.dashboardHeadingAction {
+  width: 132px;
+  height: 44px;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metricSkeleton {
+  min-height: 118px;
+  padding: 18px;
+  border: 1px solid var(--skeleton-line);
+  border-radius: var(--radius-card, 22px);
+  background: var(--skeleton-surface);
+}
+
+.metricSkeleton > :first-child {
+  width: 54%;
+  height: 16px;
+  margin-bottom: 18px;
+}
+
+.metricSkeleton > :last-child {
+  width: 34%;
+  height: 34px;
+}
+
+.workspace {
+  overflow: hidden;
+  border: 1px solid var(--skeleton-line);
+  border-radius: var(--radius-card, 22px);
+  background: var(--skeleton-surface);
+}
+
+.workspaceToolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--skeleton-line);
+}
+
+.workspaceToolbar > :first-child {
+  width: min(520px, 58%);
+  height: 44px;
+}
+
+.workspaceToolbar > :nth-child(2),
+.workspaceToolbar > :nth-child(3) {
+  width: 120px;
+  height: 44px;
+}
+
+.workspaceRows {
+  display: grid;
+}
+
+.workspaceRow {
+  display: grid;
+  min-height: 104px;
+  grid-template-columns: 44px minmax(150px, 0.85fr) minmax(240px, 1.8fr) minmax(92px, 0.55fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--skeleton-line);
+}
+
+.workspaceRow:last-child {
+  border-bottom: 0;
+}
+
+.workspaceAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+}
+
+.workspaceCell {
+  display: grid;
+  gap: 9px;
+}
+
+.workspaceCell > :first-child {
+  width: 62%;
+  height: 15px;
+}
+
+.workspaceCell > :last-child {
+  width: 84%;
+  height: 13px;
+}
+
+.workspaceCopy {
+  display: grid;
+  gap: 8px;
+}
+
+.workspaceCopy > span {
+  height: 13px;
+}
+
+.workspaceCopy > :first-child {
+  width: 94%;
+}
+
+.workspaceCopy > :last-child {
+  width: 72%;
+}
+
+.workspaceState {
+  width: 86px;
+  height: 30px;
+  justify-self: end;
+  border-radius: 999px;
+}
+
+/* Özet bandı + panel düzeni (AI Merkezi, Analizler, Raporlar, Organizasyon, Abonelik). */
+.bandSkeleton {
+  display: grid;
+  min-height: 188px;
+  align-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 28px;
+  border-radius: var(--radius-card, 22px);
+  background: color-mix(in srgb, var(--skeleton-line) 55%, var(--skeleton-canvas));
+}
+.bandSkeleton > :first-child { width: min(320px, 60%); height: 28px; }
+.bandSkeleton > :last-child { width: min(460px, 80%); height: 16px; }
+
+.panelGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+.panelSkeleton {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 260px;
+  padding: 22px;
+  border: 1px solid var(--skeleton-line);
+  border-radius: var(--radius-card, 22px);
+  background: var(--skeleton-surface);
+}
+.panelSkeleton > :first-child { width: 42%; height: 20px; }
+.panelSkeleton > :not(:first-child) { height: 44px; }
+
+/* Ayarlar: bölüm menüsü + form kartı. */
+.settingsSkeleton { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+.settingsMenu { display: grid; gap: 8px; }
+.settingsMenu > span { height: 40px; }
+
+.standalone,
+.auth,
+.help,
+.legal {
+  min-height: 100dvh;
+  background: var(--skeleton-canvas);
+}
+
+.standaloneHeader,
+.authHeader {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(20px, 4vw, 64px);
+  border-bottom: 1px solid var(--skeleton-line);
+  background: var(--skeleton-surface);
+}
+
+.standaloneHeader > :first-child,
+.authHeader > :first-child {
+  width: 144px;
+  height: 30px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+}
+
+.headerActions > span {
+  width: 118px;
+  height: 44px;
+}
+
+.standaloneMain {
+  display: grid;
+  width: min(100% - 40px, 1280px);
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 28px;
+  margin: 38px auto 64px;
+}
+
+.standaloneNav,
+.standalonePanel {
+  border: 1px solid var(--skeleton-line);
+  border-radius: 14px;
+  background: var(--skeleton-surface);
+}
+
+.standaloneNav {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+}
+
+.standaloneNav > span {
+  height: 40px;
+}
+
+.standalonePanel {
+  padding: 26px;
+}
+
+.standalonePanelHeader {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--skeleton-line);
+}
+
+.standalonePanelHeader > :first-child {
+  width: 220px;
+  height: 30px;
+}
+
+.standalonePanelHeader > :last-child {
+  width: min(480px, 72%);
+  height: 16px;
+}
+
+.standaloneRows {
+  display: grid;
+}
+
+.standaloneRow {
+  display: grid;
+  min-height: 72px;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(180px, 1fr) 36px;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--skeleton-line);
+}
+
+.standaloneRow > :first-child {
+  width: 56%;
+  height: 14px;
+}
+
+.standaloneRow > :nth-child(2) {
+  width: 68%;
+  height: 14px;
+}
+
+.standaloneRow > :last-child {
+  width: 34px;
+  height: 34px;
+  justify-self: end;
+  border-radius: 999px;
+}
+
+.authMain {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 16px;
+}
+
+.authLogo {
+  width: 132px;
+  height: 30px;
+}
+
+.authForm {
+  display: grid;
+  width: 100%;
+  max-width: 440px;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--skeleton-line);
+  border-radius: 22px;
+  background: var(--skeleton-surface);
+}
+
+.authForm > :first-child {
+  width: 62%;
+  justify-self: center;
+  height: 32px;
+}
+
+.authForm > :nth-child(2) {
+  width: 86%;
+  justify-self: center;
+  height: 16px;
+}
+
+.authInput {
+  width: 100%;
+  height: 48px;
+}
+
+.authSubmit {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+}
+
+.publicHeader {
+  display: flex;
+  width: min(100% - 40px, 1200px);
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.publicHeaderBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.publicHeaderBrand > :first-child {
+  width: 132px;
+  height: 30px;
+}
+
+.publicHeaderBrand > :last-child {
+  width: 56px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.publicMain {
+  display: grid;
+  width: min(100% - 40px, 1200px);
+  gap: 24px;
+  margin: 0 auto;
+  padding: 8px 0 96px;
+}
+
+/* Gradyan bant iskeleti: bandın tonunu düşük yoğunlukta taşır, içindeki bloklar yarı saydam beyazdır. */
+.helpBand {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  border-radius: var(--radius-card, 22px);
+  padding: clamp(36px, 6vw, 64px) 20px clamp(32px, 5vw, 48px);
+  background: linear-gradient(135deg, var(--tone-violet-1, var(--primary)), var(--tone-ocean-2, var(--primary)));
+}
+
+.helpBand > span {
+  background-color: rgb(255 255 255 / 0.22);
+}
+
+.helpBand > :first-child {
+  width: min(380px, 80%);
+  height: 32px;
+}
+
+.helpBand > :nth-child(2) {
+  width: min(260px, 60%);
+  height: 16px;
+}
+
+.helpBand > .helpSearch {
+  width: min(100%, 640px);
+  height: 58px;
+  margin-top: 8px;
+  border-radius: 16px;
+  background-color: var(--skeleton-surface);
+}
+
+.helpTopics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.helpTopic,
+.legalCard {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  border: 1px solid var(--skeleton-line);
+  border-radius: var(--radius-card, 22px);
+  padding: 20px;
+  background: var(--skeleton-surface);
+}
+
+.helpTopicHead {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  min-height: 48px;
+  align-items: start;
+  gap: 12px;
+}
+
+.helpTopicHead > :first-child {
+  width: 40px;
+  height: 40px;
+}
+
+.helpTopicHead > :last-child {
+  width: 62%;
+  height: 18px;
+  margin-top: 4px;
+}
+
+.helpTopic > span {
+  width: 84%;
+  height: 14px;
+  margin-block: 15px;
+}
+
+.legalIntro {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.legalIntro > :first-child {
+  width: 220px;
+  height: 30px;
+}
+
+.legalIntro > :nth-child(2) {
+  width: min(520px, 86%);
+  height: 16px;
+}
+
+.legalIntro > :last-child {
+  width: 100%;
+  height: 38px;
+  margin-top: 8px;
+}
+
+.legalCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.legalCard {
+  gap: 10px;
+  border-radius: var(--radius-inner, 14px);
+  padding: 18px;
+}
+
+.legalCard > :first-child {
+  width: 18px;
+  height: 18px;
+}
+
+.legalCard > :nth-child(2) {
+  width: 70%;
+  height: 16px;
+}
+
+.legalCard > :last-child {
+  width: 92%;
+  height: 12px;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 980px) {
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspaceRow {
+    grid-template-columns: 44px minmax(150px, 0.8fr) minmax(220px, 1.5fr);
+  }
+
+  .workspaceState {
+    display: none;
+  }
+
+  .standaloneMain {
+    grid-template-columns: 1fr;
+  }
+
+  .standaloneNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .helpTopics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panelGrid,
+  .settingsSkeleton {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settingsMenu {
+    display: none;
+  }
+
+}
+
+@media (max-width: 680px) {
+  .dashboard {
+    padding: 24px var(--dashboard-gutter, 16px) 48px;
+  }
+
+  .dashboardHeadingAction {
+    display: none;
+  }
+
+  .dashboardHeadingCopy {
+    width: 100%;
+  }
+
+  .metricGrid {
+    gap: 10px;
+  }
+
+  .metricSkeleton {
+    min-height: 102px;
+    padding: 14px;
+  }
+
+  .workspaceToolbar {
+    padding: 14px;
+  }
+
+  .workspaceToolbar > :first-child {
+    width: 100%;
+  }
+
+  .workspaceToolbar > :not(:first-child) {
+    display: none;
+  }
+
+  .workspaceRow {
+    min-height: 120px;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .workspaceCopy {
+    grid-column: 1 / -1;
+  }
+
+  .standaloneHeader,
+  .authHeader {
+    min-height: 64px;
+    padding: 0 16px;
+  }
+
+  .headerActions > :first-child {
+    display: none;
+  }
+
+  .headerActions > span {
+    width: 92px;
+    height: 44px;
+  }
+
+  .standaloneMain {
+    width: calc(100% - 32px);
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .standaloneNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+
+  .standalonePanel {
+    padding: 18px;
+  }
+
+  .standaloneRow {
+    grid-template-columns: 1fr 34px;
+  }
+
+  .standaloneRow > :nth-child(2) {
+    display: none;
+  }
+
+  .authMain {
+    width: calc(100% - 32px);
+    min-height: calc(100dvh - 64px);
+    padding: 32px 0;
+  }
+
+  .authForm {
+    padding: 22px;
+  }
+
+  .publicHeader,
+  .publicMain {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .publicHeaderBrand > :last-child {
+    display: none;
+  }
+
+  .publicMain {
+    gap: 16px;
+  }
+
+  .helpTopics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block::after {
+    display: none;
+    animation: none;
+  }
+}

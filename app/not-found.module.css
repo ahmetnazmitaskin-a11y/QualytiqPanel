@@ -1,0 +1,65 @@
+/* 404 — panelin çerçeveli kabuğu (app/shell-frame.css) ile aynı dil: menekşe-mürekkep üst bar, içinde
+   8 px boşluk ve 20 px köşeyle kanvas penceresi. İçerik ortada, gölgesiz; kısayollar palet tonlarında. */
+
+.frame { display: flex; min-height: 100dvh; flex-direction: column; background: var(--shell-frame, #121230); }
+
+.bar { display: flex; min-height: var(--ql-header-height, 64px); align-items: center; padding: 0 20px; }
+.brand { display: inline-flex; min-height: 44px; align-items: center; border-radius: 10px; }
+.logo { position: relative; display: block; width: 132px; height: 32px; overflow: hidden; }
+.logo img { position: absolute; top: -84px; left: -34px; display: block; width: 200px; height: 200px; max-width: none; }
+.brand:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.window {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  margin: 0 var(--shell-gap, 8px) var(--shell-gap, 8px);
+  border-radius: var(--shell-radius, 20px);
+  padding: clamp(32px, 7vh, 72px) 16px;
+  background: var(--canvas);
+}
+
+.content { display: grid; width: min(100%, 520px); justify-items: center; text-align: center; }
+
+.code {
+  margin: 0 0 8px;
+  background: linear-gradient(140deg, var(--tone-violet-1), var(--tone-ocean-1));
+  background-clip: text;
+  color: transparent;
+  font: var(--at-title);
+  font-size: clamp(72px, 12vw, 120px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.content h1 { margin: 0; color: var(--ink); font: var(--at-title); letter-spacing: -0.02em; }
+.lead { max-width: 44ch; margin: 8px 0 0; color: var(--muted); font: var(--at-body); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+
+.shortcuts { width: 100%; margin-top: 32px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); padding: 8px; background: var(--paper); text-align: left; }
+.shortcuts ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.shortcuts a { display: grid; min-height: 52px; grid-template-columns: 32px minmax(0, 1fr) 16px; align-items: center; gap: 12px; border-radius: 14px; padding: 8px 12px 8px 8px; color: var(--ink); text-decoration: none; transition: background-color 160ms var(--ease-out); }
+.shortcuts a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--paper)); }
+.shortcuts a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.text { display: grid; min-width: 0; }
+.text b { font: var(--at-row); }
+.text small { color: var(--muted); font: var(--at-meta); }
+.arrow { color: var(--muted); transition: transform 200ms var(--ease-out), color 160ms var(--ease-out); }
+.shortcuts a:hover .arrow { color: var(--primary); transform: translateX(2px); }
+
+.tile { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--tone-slate-line); border-radius: 10px; background: var(--tone-slate-soft); color: var(--tone-slate-ink); }
+.tile[data-tone="violet"] { border-color: var(--tone-violet-line); background: var(--tone-violet-soft); color: var(--tone-violet-ink); }
+.tile[data-tone="ocean"] { border-color: var(--tone-ocean-line); background: var(--tone-ocean-soft); color: var(--tone-ocean-ink); }
+.tile[data-tone="teal"] { border-color: var(--tone-teal-line); background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shortcuts a, .arrow { transition: none; }
+  .shortcuts a:hover .arrow { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .window { margin: 0; border-radius: var(--shell-radius, 20px) var(--shell-radius, 20px) 0 0; }
+  .bar { padding-inline: 16px; }
+}

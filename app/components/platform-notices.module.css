@@ -1,0 +1,16 @@
+/* Platform bildirim şeridi: gölgesiz, ince çizgili iç yüzey; anlam ikon + metin + semantik ton. */
+.stack { display: grid; gap: 8px; margin: 0 0 16px; }
+.stack:empty { display: none; }
+.notice > a, .notice > button:not(.close) { align-self: center; }
+.notice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; font: var(--at-body); color: var(--ink); }
+.notice > svg { margin-top: 2px; }
+.notice span { display: grid; gap: 2px; min-width: 0; }
+.notice strong { font: var(--at-row); color: var(--ink); }
+.notice a:not([data-slot="button"]) { color: var(--primary); font-weight: 600; }
+.info { background: var(--info-bg); border-color: var(--info-border); }
+.info > svg { color: var(--info-text); }
+.warning { background: var(--warning-bg); border-color: var(--warning-border); }
+.warning > svg { color: var(--warning-text); }
+.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+.danger > svg { color: var(--danger-text); }
+.close { margin: -10px -10px -10px 0; }

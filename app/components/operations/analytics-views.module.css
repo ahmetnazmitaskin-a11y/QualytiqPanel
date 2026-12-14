@@ -1,0 +1,62 @@
+/* Analizler alt sayfaları (Platformlar, Şubeler, Konular) — palette.css tonlarıyla grafik ve çipler.
+   Özet bandı ve ortak ton sınıfları ../analytics.module.css içindedir. */
+
+.sentimentBar { display: flex; height: 8px; gap: 2px; overflow: hidden; border-radius: 999px; transform-origin: left; animation: ql-grow-x 700ms var(--ease-out) both; }
+.sentimentBar i { display: block; min-width: 4px; }
+.sentimentBar i:nth-child(1) { background: var(--tone-teal-ink); }
+.sentimentBar i:nth-child(2) { background: var(--tone-amber-ink); }
+.sentimentBar i:nth-child(3) { background: var(--tone-rose-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font: var(--at-meta); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; }
+.dotPositive { background: var(--tone-teal-ink); }
+.dotNeutral { background: var(--tone-amber-ink); }
+.dotNegative { background: var(--tone-rose-ink); }
+
+.praise, .complaint, .keyword {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: var(--at-meta-strong);
+}
+.praise { border-color: var(--tone-teal-line); background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.complaint { border-color: var(--tone-rose-line); background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.chipLegend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+
+/* Anahtar kelimeler: sıklık sırası; seçili duygudakiler kendi tonunda, diğerleri nötr. */
+.keywords { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.keyword { border-color: var(--line); padding: 6px 12px; background: var(--surface-subtle); color: var(--muted); font: var(--at-row); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.keyword[data-active="true"][data-sentiment="positive"] { border-color: var(--tone-teal-line); background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.keyword[data-active="true"][data-sentiment="neutral"] { border-color: var(--tone-amber-line); background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+.keyword[data-active="true"][data-sentiment="negative"] { border-color: var(--tone-rose-line); background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+
+.quotes.quotes li { border-left-color: var(--tone-ocean-line); color: var(--tone-ocean-ink); }
+
+.heatCell.heatCell { background: color-mix(in srgb, var(--tone-rose-ink) calc(var(--heat) * 48%), var(--surface-subtle)); }
+
+.best.best { color: var(--tone-teal-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .keyword { transition: none; }
+}
+
+/* Platformlara göre öne çıkanlar: övülen ve şikâyet ayrı satırda, etiket solda. */
+.topicLines { display: grid; min-width: 0; gap: 8px; }
+.topicLine { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 10px; }
+.topicLine > small { color: var(--muted); font: var(--at-meta-strong); }
+.none { color: var(--muted); font: var(--at-meta); font-style: normal; }
+
+/* Şube performansı: seçili ölçüt sütunu ve sıra numarası. */
+.rank { display: inline-grid; width: 24px; height: 24px; place-items: center; border-radius: 8px; background: var(--surface-subtle); color: var(--muted); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.rank[data-top] { background: var(--tone-slate-soft); color: var(--tone-slate-ink); }
+.metricHeadOn { color: var(--ink); }
+.metricHeadOn::after { display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 999px; background: var(--primary); content: ""; vertical-align: middle; }
+.metricOn, .metricOn strong { color: var(--ink); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { .sentimentBar { animation: none; } }
+
+/* CSS modülü animasyon adını yerelleştirir; büyüme kareleri modülde de tanımlı. */
+@keyframes ql-grow-x { from { transform: scaleX(0); } }

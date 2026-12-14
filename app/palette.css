@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Qualytiq tonları — marka menekşesiyle yan yana sırıtmayan, aynı doygunluk ve
+   koyulukta seçilmiş yardımcı aile. Gradyan kart/bant (beyaz metin) için 1→2
+   çifti, açık yüzeyde vurgu için ink/soft/line üçlüsü. Kullanım:
+     - Gradyan özet bandı: background: linear-gradient(140deg, var(--tone-X-1), var(--tone-X-2))
+     - Açık yüzeyde ikon karosu, çip, grafik serisi: --tone-X-ink / --tone-X-soft / --tone-X-line
+   Sayfa eşlemesi: Ana sayfa karışık · Yorumlar okyanus · AI Yanıtlar menekşe ·
+   AI İçgörüler deniz yeşili · Risk & Kalite gül · Analizler okyanus/arduvaz ·
+   Raporlar arduvaz · Şubeler deniz yeşili · Ayar/abonelik arduvaz.
+   Beyaz metin kontrastı her 1 tonunda ≥ 4.5:1'dir.
+   ========================================================================== */
+
+:root {
+  --tone-violet-1: #5a5dc4; --tone-violet-2: #4b4eae;
+  --tone-ocean-1: #3a6fb8;  --tone-ocean-2: #2f5c9c;
+  --tone-teal-1: #2b7f78;   --tone-teal-2: #22665f;
+  --tone-rose-1: #b5527a;   --tone-rose-2: #9a4366;
+  --tone-slate-1: #46506a;  --tone-slate-2: #363f56;
+  --tone-amber-1: #a8641f;  --tone-amber-2: #8c5218;
+
+  --tone-violet-ink: #5a5dc4; --tone-violet-soft: #f1f1fc; --tone-violet-line: #dcddf7;
+  --tone-ocean-ink: #2f64ab;  --tone-ocean-soft: #eef4fb;  --tone-ocean-line: #d3e2f4;
+  --tone-teal-ink: #23736b;   --tone-teal-soft: #ebf6f4;   --tone-teal-line: #cbe7e2;
+  --tone-rose-ink: #a6476e;   --tone-rose-soft: #fbf0f4;   --tone-rose-line: #f1d3df;
+  --tone-slate-ink: #46506a;  --tone-slate-soft: #f1f3f7;  --tone-slate-line: #dde1ea;
+  --tone-amber-ink: #95581a;  --tone-amber-soft: #fbf3ea;  --tone-amber-line: #f0dcc4;
+}
+
+:is(html[data-theme="dark"], html.dark) {
+  --tone-violet-1: #4a4da8; --tone-violet-2: #3b3e8d;
+  --tone-ocean-1: #2f5d9b;  --tone-ocean-2: #254c82;
+  --tone-teal-1: #236a64;   --tone-teal-2: #1b5550;
+  --tone-rose-1: #964466;   --tone-rose-2: #7d3755;
+  --tone-slate-1: #364058;  --tone-slate-2: #2a3246;
+  --tone-amber-1: #8c531a;  --tone-amber-2: #734314;
+
+  --tone-violet-ink: #b4b6f0; --tone-violet-soft: #1f2238; --tone-violet-line: #343a66;
+  --tone-ocean-ink: #9cc2ef;  --tone-ocean-soft: #172536;  --tone-ocean-line: #2a4466;
+  --tone-teal-ink: #8fd3c9;   --tone-teal-soft: #142a29;   --tone-teal-line: #22504b;
+  --tone-rose-ink: #eba6c2;   --tone-rose-soft: #2c1a23;   --tone-rose-line: #5a3044;
+  --tone-slate-ink: #c3c9d8;  --tone-slate-soft: #1b2130;  --tone-slate-line: #343d52;
+  --tone-amber-ink: #e7b87f;  --tone-amber-soft: #2b2015;  --tone-amber-line: #574126;
+}
+
+/*
+ * Tanıtım sitesi sabit renkleri (2026-12-06, plan 4.2). Site CSS modülleri bu tokenları aynı değerde yedekle kullanır:
+ * var(--st-surface, #fff). Panel bunları kullanmaz; tema değişse de site görünümü aynı kalır. Koyu site teması gelirse
+ * yalnız bu blok yeniden tanımlanır. Çizim paleti illustrations.module.css › .art (--ill-*), sahne mürekkebi site.module.css (--hx-*).
+ */
+:root {
+  --st-surface: #fff;
+  --st-on-dark: #fff;
+  --st-subtle: #fafafb;
+  --st-canvas: #f5f5f6;
+  --st-ink-deep: #16172b;
+  /* Enterprise kartı (GradientCard tone="midnight"): koyu lacivert zemin + sol altta mavi ışık. */
+  --st-midnight: #0b1626;
+  --st-midnight-2: #101f35;
+  --st-midnight-glow: rgb(64 120 214 / 0.42);
+  --st-violet: #5a5dc4;
+  --st-violet-line: #b9bbf3;
+  --st-violet-wash: #f5f5ff;
+  --st-violet-bright: #7c7ff2;
+  --st-ink-muted: #6e6f86;
+  --st-line-cool: #c9c9d3;
+  --st-line: #e4e4ea;
+  --st-mark-teal: #d9f5ee;
+  --st-mark-rose: #fde2eb;
+  --st-mark-ocean: #e0eefc;
+  --st-ocean-bright: #3d8fd8;
+  --st-violet-pale: #c9cbfc;
+  --st-ocean-pale: #bcdcfb;
+  --st-teal-ink: #08221d;
+  --st-rose-pale: #ffd6e3;
+  --st-violet-mist: #dcdcff;
+  --st-teal-mist: #c9f5ea;
+  --st-violet-glow: #b8baff;
+  --st-rose-glow: #f7a8c4;
+  --st-violet-white: #e9e9ff;
+  --st-teal-ink-deep: #062a23;
+  --st-teal-soft: #a9e3da;
+  --st-ocean-soft: #c3dbf6;
+  --st-violet-soft: #d4d5fa;
+  --st-rose-soft: #f4c6d8;
+}
+
+/* Paket renkleri (2026-12-10, kullanıcı kararı): her paketin kendi koyu → başka tona geçen gradyanı vardır; geçişlerin açısı ve
+   hedef rengi farklıdır. Starter yeşil (koyu orman → zümrüt → deniz yeşili), Growth mavi (gece lacivert → kobalt → camgöbeği),
+   Pro mor (koyu mürdüm → menekşe → orkide), Enterprise eski gece mavisi-siyah. Beyaz metin kontrastı koyu uçta ≥ 7:1, açık uçta ≥ 4.5:1.
+   Kullanım: panel Planlar ve abonelik bandı, site fiyat sayfası. */
+:root {
+  --plan-starter: linear-gradient(150deg, #052419 0%, #0a4734 55%, #0c5e55 100%);
+  --plan-growth: linear-gradient(135deg, #06142f 0%, #123487 58%, #0a5468 100%);
+  --plan-pro: linear-gradient(160deg, #170a35 0%, #36238a 52%, #5e2676 100%);
+  --plan-enterprise: linear-gradient(140deg, color-mix(in srgb, #5a5dc4 42%, #121230) 0%, #121230 100%);
+  --plan-trial: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+}

@@ -1,0 +1,78 @@
+/*
+ * Sayfa çizimleri (illustrations.tsx): Qualytiq paletinde düz vektör sahneler. Beyaz kartlar hem açık hero çerçevesinde hem
+ * koyu kartta okunur. Sahne önce bitmiş hâliyle görünür; ekrana girdikten 2 sn sonra (data-play) en baştan oynar. Her sahne tek bir hikâyeyi sırayla anlatır (gelir → yazılır → onaylanır) ve 10 sn'lik döngüde bir
+ * bekleyişten sonra yumuşakça söner. Öğeler ortak döngüyü `--d` gecikmesiyle paylaşır. Hareketi azalt tercihinde animasyon
+ * yoktur; temel stil son hâldir (her şey görünür). Ekran dışındaki bölümlerde OffscreenPause animasyonu durdurur.
+ */
+.art { display: block; width: 100%; height: 100%; overflow: visible; --cycle: 10s; --ease: cubic-bezier(0.23, 1, 0.32, 1); /*
+  Çizim paleti (DESIGN.md: belgelenmiş istisna) — sahnelerdeki her renk buradan gelir 
+ */ --ill-white: #fff; --ill-violet-line: #b9bbf3; --ill-violet-2: #6b6ed8; --ill-amber: #f2b84b; --ill-rose: #f0708a; --ill-teal-deep: #3fbfa6; --ill-ink: #1d1d40; --ill-teal-ink: #0b3b31; --ill-amber-pale: #fdf0d5; --ill-rose-pale: #fde4ea; --ill-violet-pale: #ececfb; --ill-slate-pale: #ececf4; --ill-card-line: #e3e3ee; --ill-bar: #dedeed; --ill-violet-mist: #d7d8f5; --ill-bar-strong: #c3c4e4; --ill-slate: #9aa0b8; --ill-teal: #66d8c1; --ill-violet: #5a5dc4; }
+
+/* Palet */
+.card { fill: var(--ill-white); stroke: var(--ill-card-line); stroke-width: 2; }
+.cardActive { fill: var(--ill-white); stroke: var(--ill-violet-2); stroke-width: 3; }
+.bar { fill: var(--ill-bar); }
+.barStrong { fill: var(--ill-bar-strong); }
+.white { fill: var(--ill-white); }
+.whiteSoft { fill: rgb(255 255 255 / 0.72); }
+.v { fill: var(--ill-violet); }
+.v2 { fill: var(--ill-violet-2); }
+.vPale { fill: var(--ill-violet-pale); }
+.vLine { fill: var(--ill-violet-line); }
+.teal { fill: var(--ill-teal); }
+.tealDeep { fill: var(--ill-teal-deep); }
+.tealInk { fill: var(--ill-teal-ink); }
+.rose { fill: var(--ill-rose); }
+.rosePale { fill: var(--ill-rose-pale); }
+.amber { fill: var(--ill-amber); }
+.amberPale { fill: var(--ill-amber-pale); }
+.ink { fill: var(--ill-ink); }
+.skin { fill: var(--ill-violet-mist); }
+.checkPath { fill: none; stroke: var(--ill-teal-ink); stroke-linecap: round; stroke-linejoin: round; }
+.whiteStroke { fill: none; stroke: var(--ill-white); stroke-linecap: round; stroke-linejoin: round; }
+.inkStroke { fill: none; stroke: var(--ill-ink); stroke-linecap: round; stroke-linejoin: round; }
+.grid { fill: none; stroke: var(--ill-slate-pale); stroke-width: 2; }
+.line { fill: none; stroke: var(--ill-violet-line); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.lineV { stroke: var(--ill-violet-2); stroke-width: 4; }
+.lineTeal { stroke: var(--ill-teal-deep); }
+.lineAmber { stroke: var(--ill-amber); }
+.lineRose { stroke: var(--ill-rose); }
+.lineSlate { stroke: var(--ill-slate); }
+.dashed { fill: none; stroke: var(--ill-violet-line); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; }
+
+/* Hareket sınıfları (temel stil = son hâl) */
+.in, .slide, .pop, .write, .grow, .draw, .think, .rise, .press, .cursor, .travel, .fill { animation-delay: var(--d, 0s); animation-duration: var(--cycle); animation-iteration-count: infinite; animation-fill-mode: both; animation-timing-function: var(--ease); }
+.in { animation-name: aIn; }
+.slide { animation-name: aSlide; }
+.rise { animation-name: aRise; }
+.pop { transform-box: fill-box; transform-origin: center; animation-name: aPop; }
+.fill { transform-box: fill-box; transform-origin: center; animation-name: aFill; }
+.write { transform-box: fill-box; transform-origin: left center; animation-name: aWrite; }
+.grow { transform-box: fill-box; transform-origin: center bottom; animation-name: aGrow; }
+.draw { animation-name: aDraw; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+.think { opacity: 0; animation-name: aThink; animation-timing-function: ease-in-out; }
+.press { transform-box: fill-box; transform-origin: center; animation-name: aPress; }
+.cursor { animation-name: aCursor; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+.travel { opacity: 0; animation-name: aTravel; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+.spin { transform-box: view-box; animation: aSpin 6s linear infinite; }
+
+@keyframes aIn { 0% { opacity: 0; transform: translateY(14px); } 7%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aSlide { 0% { opacity: 0; transform: translateX(-48px); } 8%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aRise { 0% { transform: translateY(70px); } 10%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aPop { 0% { opacity: 0; transform: scale(0.6); } 6%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aFill { 0% { opacity: 0; transform: scale(0.4); } 4%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aWrite { 0% { transform: scaleX(0); } 8%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aGrow { 0% { transform: scaleY(0); } 8%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes aDraw { 0% { stroke-dashoffset: 1; } 12%, 86% { opacity: 1; stroke-dashoffset: 0; } 94%, 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes aThink { 0%, 100% { opacity: 0; } 3%, 9%, 15% { opacity: 1; } 6%, 12% { opacity: 0.35; } 18% { opacity: 0; } }
+@keyframes aPress { 0%, 100% { transform: none; } 3% { transform: scale(0.94); } 7% { transform: none; } }
+@keyframes aCursor { 0% { opacity: 0; transform: translate(90px, 110px); } 6% { opacity: 1; } 14%, 80% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: none; } }
+@keyframes aTravel { 0% { opacity: 0; offset-distance: 0%; } 4% { opacity: 1; } 22% { opacity: 1; offset-distance: 100%; } 26%, 100% { opacity: 0; offset-distance: 100%; } }
+@keyframes aSpin { to { transform: rotate(360deg); } }
+
+/* Oynatma başlamadan: animasyon yok, temel stil = bitmiş hâl. */
+.art:not([data-play]) * { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .art * { animation: none !important; }
+}

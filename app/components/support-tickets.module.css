@@ -1,0 +1,67 @@
+/* Hesabım > Destek taleplerim. Tipografi --at-* rollerinde; ikon karosu okyanus tonu (app/palette.css),
+   talep durumu semantik zemin/metin çiftlerinde ve her zaman metinle birlikte. */
+
+.muted { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font: var(--at-body); }
+.error { margin: 0; color: var(--danger-text); font: var(--at-body); }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+.form { display: grid; gap: 16px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); padding: 20px; background: var(--surface-subtle); }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.actions > .muted { margin-right: auto; }
+
+.empty { display: grid; justify-items: center; gap: 8px; padding: 32px 16px; text-align: center; }
+.empty > span { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--tone-ocean-line); border-radius: 12px; background: var(--tone-ocean-soft); color: var(--tone-ocean-ink); }
+.empty strong { color: var(--ink); font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+.empty p { max-width: 48ch; margin: 0 0 6px; color: var(--muted); font: var(--at-body); }
+
+.list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ticket { border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); background: var(--paper); transition: border-color 180ms var(--ease-out); }
+.ticketOpen { border-color: var(--tone-ocean-line); }
+.ticketHead { display: grid; width: 100%; min-height: 64px; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; border: 0; border-radius: var(--radius-inner, 14px); padding: 12px 16px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ticketHead:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ticketIcon { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--tone-ocean-line); border-radius: 10px; background: var(--tone-ocean-soft); color: var(--tone-ocean-ink); }
+.ticketTitle { display: grid; min-width: 0; gap: 2px; }
+.ticketTitle strong { overflow: hidden; color: var(--ink); font: var(--at-row); text-overflow: ellipsis; white-space: nowrap; }
+.ticketTitle small { color: var(--muted); font: var(--at-meta); }
+.chevron { color: var(--muted); transition: transform 160ms var(--ease-out); }
+.ticketOpen .chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .chevron, .ticket { transition: none; } }
+
+.status { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface-subtle); color: var(--ink-soft); font: var(--at-meta-strong); white-space: nowrap; }
+.status-open { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning-text); }
+.status-pending { border-color: var(--info-border); background: var(--info-bg); color: var(--info-text); }
+.status-resolved,
+.status-closed { border-color: var(--success-border); background: var(--success-bg); color: var(--success-text); }
+
+.thread { display: grid; gap: 16px; border-top: 1px solid var(--line-soft); padding: 16px; }
+.messages { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.messages li { display: grid; gap: 6px; max-width: 86%; border-radius: var(--radius-inner, 14px); padding: 12px 16px; }
+.messages header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.messages strong { color: var(--ink); font: var(--at-meta-strong); }
+.messages time { color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.messages p { margin: 0; color: var(--ink-soft); font: var(--at-body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fromMe { justify-self: end; border: 1px solid var(--line-soft); background: var(--surface-subtle); }
+.fromTeam { justify-self: start; border: 1px solid var(--tone-ocean-line); background: var(--tone-ocean-soft); }
+.replyForm { display: grid; gap: 12px; }
+
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .ticketHead { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .chevron { display: none; }
+  .messages li { max-width: 100%; }
+}
+
+/* Yükleme hatası: boş durum yerine hata ve "Tekrar dene". */
+.loadError { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; border: 1px solid var(--danger-border); border-radius: var(--radius-inner, 14px); padding: 12px 16px; background: var(--danger-bg); }
+
+/* Hesabım yeniden düzeni (2026-12-10): talepler kart içinde ayrı çerçeveli kutular değil, 1 px çizgiyle ayrılmış satırlardır. */
+.list { gap: 0; }
+.ticket { border: 0; border-radius: 0; background: transparent; }
+.ticket + .ticket { border-top: 1px solid var(--line-soft); }
+.ticketOpen { background: color-mix(in srgb, var(--surface-subtle) 60%, transparent); border-radius: var(--radius-inner, 14px); }
+.ticketOpen + .ticket { border-top-color: transparent; }
+.ticketHead { padding: 12px 10px; }

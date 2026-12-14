@@ -1,0 +1,289 @@
+/* Analizler — yeni tema.
+   Sayfanın başında tek gradyan özet bandı (okyanus / arduvaz, beyaz metin, cam karolar, filigran);
+   altında gölgesiz beyaz çalışma panelleri. Grafik ve vurgu renkleri palette.css "ink" tonlarındandır:
+   puan okyanus, hacim deniz yeşili, yanıt menekşe, risk gül, dikkat kehribar. */
+
+.stack { display: grid; gap: 18px; min-width: 0; }
+
+/* ------------------------------------------------------------- Özet bandı */
+
+.band {
+  --g1: var(--tone-ocean-1);
+  --g2: var(--tone-ocean-2);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  overflow: hidden;
+  border-radius: var(--radius-card, 22px);
+  padding: clamp(22px, 2.6vw, 32px);
+  background: linear-gradient(140deg, var(--g1) 0%, var(--g2) 100%);
+  color: #fff;
+}
+.band[data-tone="slate"] { --g1: var(--tone-slate-1); --g2: var(--tone-slate-2); }
+
+.watermark {
+  position: absolute;
+  z-index: -1;
+  right: -24px;
+  bottom: -40px;
+  color: rgb(255 255 255 / 0.08);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.watermark svg { stroke-width: 1.1; }
+
+.copy { display: grid; justify-items: start; align-content: start; gap: 10px; min-width: 0; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: rgb(255 255 255 / 0.12);
+  font: var(--at-meta-strong);
+}
+.copy h2 { margin: 0; max-width: 30ch; color: #fff; font: var(--at-title); letter-spacing: var(--at-title-tracking); text-wrap: balance; }
+.stamp { color: #fff; font: var(--at-meta); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.primary { background: #fff !important; color: var(--g2) !important; }
+.primary:hover { background: rgb(255 255 255 / 0.9) !important; }
+.secondary { color: #fff !important; }
+.secondary:hover { background: rgb(255 255 255 / 0.14) !important; color: #fff !important; }
+.primary:focus-visible, .secondary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Cam karolar: sayı yalnız burada görünür, sayfanın başka yerinde tekrar edilmez. */
+/* Bant istatistikleri kutusuzdur; ince dikey ayraçla ayrılır (summary-band ile aynı, 2026-12-07). */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px 0; margin: 0; }
+.tiles > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.26);
+  padding: 2px 16px;
+}
+.tiles dt { color: #fff; font: var(--at-meta-strong); }
+.tiles dd { margin: 0; color: #fff; font: var(--at-band-metric); letter-spacing: var(--at-metric-tracking); font-variant-numeric: tabular-nums; }
+.tiles small { color: #fff; font: var(--at-meta); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------- Izgaralar
+   Satırdaki paneller eşit yüksekliktedir; tek kalan panel tam genişliğe yayılır. */
+
+.trendRow { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 18px; align-items: stretch; min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; min-width: 0; }
+.trendRow > *, .pair > * { min-width: 0; }
+
+/* Alt sayfalarda Reveal sarmalayıcısı da paneli satır yüksekliğine taşır. */
+.stretch { align-items: stretch !important; }
+.stretch > * { display: flex; min-width: 0; flex-direction: column; }
+.stretch > * > section { flex: 1; }
+
+/* ------------------------------------------------------------- Puan trendi */
+
+.chart { min-height: 240px; }
+.chart :global(.qov-echart) { height: 260px; min-height: 260px; }
+.chartLoading { height: 260px; border-radius: 14px; background: var(--surface-subtle); }
+
+/* ------------------------------------------------------------- Son 7 hafta */
+
+.weeks { display: grid; gap: 18px; align-content: start; }
+.week { display: grid; gap: 10px; }
+.week + .week { padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.weekHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.weekHead h3 { margin: 0; color: var(--ink-soft); font: var(--at-row); }
+
+.columns { display: flex; height: 84px; align-items: flex-end; gap: 6px; padding-top: 22px; box-sizing: content-box; }
+.column { position: relative; display: flex; flex: 1; height: 100%; align-items: flex-end; padding: 0; border: 0; border-radius: 6px; background: transparent; outline: none; cursor: default; }
+.columns i {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  min-height: 4px;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--tone-teal-line);
+  transform-origin: bottom;
+  animation: an-grow 600ms var(--ease-out) both;
+}
+.column:last-child i { background: var(--tone-teal-ink); }
+.columns i { transition: background-color 160ms var(--ease-out), filter 160ms var(--ease-out); }
+.column:hover i, .column:focus-visible i { background: var(--tone-teal-ink); filter: brightness(0.92); }
+.column:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
+/* Sütunun hemen üstünde yorum sayısı: yalnız üzerine gelince veya odakta. */
+.columnTip { position: absolute; bottom: calc(var(--h) + 6px); left: 50%; z-index: 2; padding: 3px 8px; border-radius: 8px; background: var(--ink); color: var(--paper); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 4px); transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out); }
+.column:hover .columnTip, .column:focus-visible .columnTip { opacity: 1; transform: translate(-50%, 0); }
+
+.spark { display: block; width: 100%; height: 84px; overflow: visible; }
+.sparkArea { fill: var(--tone-violet-soft); }
+.sparkLine { fill: none; stroke: var(--tone-violet-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sparkTarget { stroke: var(--tone-slate-ink); stroke-dasharray: 4 4; stroke-width: 1; opacity: 0.55; vector-effect: non-scaling-stroke; }
+
+.axis { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font: var(--at-meta); }
+
+.state { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font: var(--at-meta-strong); }
+.state::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+.stateGood { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.stateWarn { background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+
+/* ------------------------------------------------------------- Platform dağılımı */
+
+.platforms { display: grid; margin: 0; padding: 0; list-style: none; }
+.platforms li {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(70px, 1.1fr) 44px 76px;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 0;
+}
+.platforms li + li { border-top: 1px solid var(--line-soft); }
+.platformName { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.platformName > span:last-child { display: grid; min-width: 0; }
+.platformName strong { overflow: hidden; color: var(--ink-soft); font: var(--at-row); text-overflow: ellipsis; white-space: nowrap; }
+.platformName small { color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.logo { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+
+.share { position: relative; display: block; height: 8px; overflow: hidden; border-radius: 999px; background: var(--tone-ocean-soft); }
+.share i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--tone-ocean-ink); transform-origin: left; animation: an-grow-x 700ms var(--ease-out) both; }
+.shareValue { color: var(--ink-soft); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; text-align: right; }
+.score { display: grid; justify-items: end; gap: 2px; }
+.score strong { color: var(--ink); font: var(--at-row); font-variant-numeric: tabular-nums; }
+
+.up, .down { font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.up { color: var(--tone-teal-ink); }
+.down { color: var(--tone-rose-ink); }
+
+/* ------------------------------------------------------------- Konular */
+
+.segment { width: min(100%, 320px); }
+
+.topics { display: grid; margin: 0; padding: 0; list-style: none; }
+.topics li + li { border-top: 1px solid var(--line-soft); }
+.topicRow {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  grid-template-columns: minmax(120px, 1fr) minmax(60px, 1fr) 60px 16px;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out);
+}
+.topicRow:hover { background: var(--surface-hover); }
+.topicRow:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.topicRow > svg { color: var(--muted); }
+.topicName { display: grid; min-width: 0; gap: 2px; }
+.topicName strong { overflow: hidden; color: var(--ink-soft); font: var(--at-row); text-overflow: ellipsis; white-space: nowrap; }
+.topicName small { color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.topicRow > :nth-child(3) { justify-self: end; }
+
+.bar { position: relative; display: block; height: 8px; overflow: hidden; border-radius: 999px; background: var(--surface-subtle); }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--bar, var(--tone-ocean-ink)); transform-origin: left; animation: an-grow-x 700ms var(--ease-out) both; }
+.bar[data-tone="positive"] { --bar: var(--tone-teal-ink); }
+.bar[data-tone="neutral"] { --bar: var(--tone-amber-ink); }
+.bar[data-tone="negative"] { --bar: var(--tone-rose-ink); }
+
+.empty { margin: 0; padding: 16px 4px; color: var(--muted); font: var(--at-body); }
+
+/* ------------------------------------------------------------- Şube tablosu */
+
+.initial {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--tone-slate-soft);
+  color: var(--tone-slate-ink);
+  font: var(--at-meta-strong);
+}
+.scoreCell { display: inline-flex; align-items: baseline; gap: 8px; }
+.scoreCell strong { color: var(--ink); font: var(--at-row); font-variant-numeric: tabular-nums; }
+.risk { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); font: var(--at-row); font-variant-numeric: tabular-nums; }
+.risk::before { width: 8px; height: 8px; border-radius: 50%; background: var(--tone-amber-ink); content: ""; }
+.riskHigh::before { background: var(--tone-rose-ink); }
+.meterCell { display: grid; width: 100%; grid-template-columns: minmax(40px, 1fr) auto; align-items: center; gap: 10px; }
+.meterCell b { color: var(--ink-soft); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.issue { overflow: hidden; color: var(--ink-soft); font: var(--at-body); text-overflow: ellipsis; white-space: nowrap; }
+
+/* ------------------------------------------------------------- Ortak Meter/Sparkline için palet tonları
+   (workspace-kit tonlarının üstüne; çift sınıf, kit sınıfından önce gelmeyi garanti eder). */
+
+.inkOcean.inkOcean { --meter-fill: var(--tone-ocean-ink); --spark: var(--tone-ocean-ink); }
+.inkTeal.inkTeal { --meter-fill: var(--tone-teal-ink); --spark: var(--tone-teal-ink); }
+.inkAmber.inkAmber { --meter-fill: var(--tone-amber-ink); --spark: var(--tone-amber-ink); }
+.inkRose.inkRose { --meter-fill: var(--tone-rose-ink); --spark: var(--tone-rose-ink); }
+.inkSlate.inkSlate { --meter-fill: var(--tone-slate-ink); --spark: var(--tone-slate-ink); }
+
+/* ------------------------------------------------------------- Hareket */
+
+@keyframes an-grow { from { transform: scaleY(0); } }
+@keyframes an-grow-x { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .columns i, .share i, .bar i { animation: none; }
+  .columnTip { transition: none; }
+  .topicRow { transition: none; }
+}
+
+/* ------------------------------------------------------------- Dar ekran */
+
+@media (max-width: 1180px) {
+  .trendRow, .pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .band { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .platforms li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 14px; }
+  .platforms .share { grid-column: 1 / -1; grid-row: 2; }
+  .topicRow { grid-template-columns: minmax(0, 1fr) auto 16px; }
+  .topicRow .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles dd { font: var(--at-metric); }
+}
+.flat { color: var(--muted); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; } /* değişim yok: nötr ton (2026-12-10) */
+.weeksEmpty { display: grid; min-height: 180px; place-items: center; margin: 0; padding: 12px; color: var(--muted); font: var(--at-body); text-align: center; }
+/* Bant tonu duruma bağlıdır (denetim #15): iyi → teal, dikkat → amber, risk → rose, nötr → violet. */
+.band[data-tone="violet"] { --g1: var(--tone-violet-1); --g2: var(--tone-violet-2); }
+.band[data-tone="teal"] { --g1: var(--tone-teal-1); --g2: var(--tone-teal-2); }
+.band[data-tone="amber"] { --g1: var(--tone-amber-1); --g2: var(--tone-amber-2); }
+.band[data-tone="rose"] { --g1: var(--tone-rose-1); --g2: var(--tone-rose-2); }
+
+/* AI izi temizliği (2026-12-10): renkli yüzeyler düz tek tema rengidir; gradyan, ışık lekesi ve filigran yok. Renk yalnız tema moru ya da durum tonudur. */
+.band { background: var(--g1); }
+.band:not([data-tone]), .band[data-tone="ocean"], .band[data-tone="slate"] { --g1: var(--tone-violet-1); }
+.watermark { display: none; }
+
+/* Renksiz bant (2026-12-10, kullanıcı referansı): renk yalnız dikkat (amber) ve risk (rose) durumunda kalır; nötr ve iyi durum beyaz karttır. */
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) { border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .eyebrow { border-color: var(--line); background: var(--surface-subtle); color: var(--ink-soft, var(--ink)); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .copy h2 { color: var(--ink); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .stamp { color: var(--muted); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .primary { background: var(--primary) !important; color: var(--primary-foreground, #fff) !important; }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .primary:hover { background: var(--primary-hover) !important; }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .secondary { color: var(--ink) !important; }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .secondary:hover { background: var(--surface-subtle) !important; color: var(--ink) !important; }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) :is(.primary, .secondary):focus-visible { outline-color: var(--ring); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles > div { border-left-color: var(--line); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles dt, .band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles small { color: var(--muted); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles dd { color: var(--ink); }
+
+.weekHead strong { color: var(--ink); font: var(--at-section); font-variant-numeric: tabular-nums; }
+.column[data-empty] i { background: var(--line); }

@@ -1,0 +1,126 @@
+/* Bakım ekranı: giriş ekranının bölünmüş düzeni; solda beyaz metin alanı, sağda koyu marka kartı (bitiş zamanı). */
+
+.screen {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--at-body);
+}
+
+.textSide {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding: 20px clamp(20px, 5vw, 72px) 24px;
+}
+
+.top { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; }
+
+.brand { display: inline-flex; min-height: 44px; align-items: center; }
+:global(html[data-theme="dark"]) .brand :global(.brand-logo-light) { display: none; }
+:global(html[data-theme="dark"]) .brand :global(.brand-logo-dark) { display: block; }
+
+.preview {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--warning-bg, #fff4dc);
+  color: var(--warning-text, #8a5a00);
+  font: var(--at-meta-strong);
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+  width: min(100%, 560px);
+  padding: 40px 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font: var(--at-meta-strong);
+}
+
+.title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.reason { margin: 0; max-width: 52ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
+
+.facts { display: grid; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+.facts li { display: flex; align-items: flex-start; gap: 10px; color: var(--ink); font: var(--at-body); }
+.facts svg { flex: none; margin-top: 3px; color: var(--success-text, #157f3b); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.footer { color: var(--muted); font: var(--at-meta); }
+.footer a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.footer a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+.cardSide {
+  display: grid;
+  width: min(44%, 560px);
+  flex: none;
+  place-items: center;
+  margin: 12px 12px 12px 0;
+  padding: 24px;
+  border-radius: 32px;
+  background: var(--canvas);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  width: min(100%, 400px);
+  gap: 28px;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--shell-frame, #121230);
+  color: var(--st-on-dark, #fff);
+  isolation: isolate;
+}
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  content: "";
+}
+
+.live { display: inline-flex; align-items: center; gap: 8px; color: rgb(255 255 255 / 0.78); font: var(--at-meta-strong); }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #f5b83d; box-shadow: 0 0 0 4px rgb(245 184 61 / 0.18); }
+
+.endBlock { display: grid; gap: 6px; }
+.label { display: inline-flex; align-items: center; gap: 6px; color: rgb(255 255 255 / 0.62); font: var(--at-meta); }
+.endTime { font-size: clamp(40px, 5vw, 56px); font-weight: 650; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.endDay { color: rgb(255 255 255 / 0.72); font: var(--at-body); }
+
+.meta { display: grid; gap: 10px; margin: 0; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.meta div { display: flex; justify-content: space-between; gap: 12px; }
+.meta dt { color: rgb(255 255 255 / 0.56); font: var(--at-meta); }
+.meta dd { margin: 0; color: rgb(255 255 255 / 0.9); font: var(--at-meta-strong); text-align: right; }
+
+@media (max-width: 900px) {
+  .screen { flex-direction: column; }
+  .main { padding: 28px 0; }
+  .cardSide { width: auto; margin: 0 12px 12px; padding: 16px; border-radius: 24px; }
+  .card { width: 100%; padding: 24px; }
+}

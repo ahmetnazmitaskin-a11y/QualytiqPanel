@@ -1,0 +1,103 @@
+/* Çözümler ve Şirket sayfaları (sektörler, hakkımızda, iletişim, SSS, yardım merkezi): ana sayfa / Qualytiq AI dili.
+   Renkli kartlar GradientCard'dır; burada yalnız yerleşim, fotoğraf ve beyaz kart yüzeyleri vardır. */
+
+/* ---------- Sektör kısayolları */
+
+/* ---------- Sektör bölümü: fotoğraf | dikkat (renkli kart) | kazanç (beyaz kart) */
+.cell { display: grid; }
+
+/* ---------- Hakkımızda */
+.story { display: grid; gap: 14px; }
+.story p { margin: 0; color: var(--ink-soft); font: var(--st-body); }
+.story strong { color: var(--ink); font-weight: 600; }
+.principles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.principles > li { grid-column: span 2; }
+.principles > li:nth-child(n + 4) { grid-column: span 3; }
+
+/* ---------- İletişim */
+.contact { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+.contact > * { min-width: 0; }
+/* Form kendi kartını taşır (pages.module.css › .form); beyaz kartın içinde ikinci çerçeve çizilmez. */
+.formCard > form { padding: 0; border: 0; border-radius: 0; }
+.ways { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ways > li { display: grid; }
+
+/* ---------- Yardım merkezi */
+/* Yardım hero'su: arama sonuç katmanı hero'nun dışına taşabilir ve altındaki pencerenin üstünde kalır. */
+:global(section):has(.search) { z-index: 5; overflow: visible; }
+.search { position: relative; display: grid; gap: 12px; width: min(100%, 640px); margin-top: 8px; }
+.searchRow { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); box-shadow: 0 1px 2px rgb(16 24 40 / 0.04); }
+.searchRow:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+.searchRow > svg { flex: none; color: var(--muted); }
+.searchRow input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-soft); font: var(--at-meta-strong); cursor: pointer; }
+.chips button:hover { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 40%, var(--line)); }
+.chips button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.results { position: absolute; z-index: 30; top: 62px; right: 0; left: 0; display: grid; gap: 4px; max-height: min(60vh, 460px); overflow-y: auto; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); box-shadow: 0 16px 40px rgb(16 24 40 / 0.12); overscroll-behavior: contain; }
+.results ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.resultLink, .askRow { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 12px; padding: 8px 12px; border: 0; border-radius: 12px; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.resultLink:hover, .askRow:hover { background: var(--surface-subtle, #fafafb); }
+.resultLink:focus-visible, .askRow:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.resultLink > svg:first-child { color: var(--primary); }
+.resultLink span, .askRow span { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.resultLink strong, .askRow strong { font: var(--at-row); }
+.resultLink small, .askRow small { color: var(--muted); font: var(--at-meta); }
+.askRow { border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.noResult { margin: 0; padding: 12px; color: var(--ink-soft); font: var(--st-body-sm); }
+
+.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.topics > li { display: grid; position: relative; scroll-margin-top: 96px; }
+.anchor { position: absolute; top: 0; scroll-margin-top: 96px; }
+.topicHead { display: flex; align-items: flex-start; gap: 12px; }
+.topicHead h3 { margin: 0; color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.topicHead p { margin: 4px 0 0; color: var(--ink-soft); font: var(--st-body-sm); }
+.links { display: grid; margin: 0; padding: 0; list-style: none; }
+.links a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); color: var(--ink); font: var(--st-body-sm); text-decoration: none; }
+.links li:last-child a { border-bottom: 0; }
+.links a svg { flex: none; color: var(--muted); transition: transform 160ms ease, color 160ms ease; }
+.links a:hover { color: var(--primary); }
+.links a:hover svg { color: var(--primary); transform: translateX(2px); }
+.links a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+.more { width: fit-content; min-height: 40px; padding: 0; border: 0; background: none; color: var(--primary); font: var(--at-control); cursor: pointer; }
+.more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.more:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+.popular { display: block; columns: 2; column-gap: 32px; }
+.popular li:last-child a { border-bottom: 1px solid var(--line); }
+.popular li { break-inside: avoid; }
+.suggest { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggest button { min-height: 40px; padding: 0 14px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 999px; background: rgb(255 255 255 / 0.14); color: var(--st-on-dark, #fff); font: var(--at-meta-strong); text-align: left; cursor: pointer; }
+.suggest button:hover { background: rgb(255 255 255 / 0.24); }
+.suggest button:focus-visible { outline: 2px solid var(--st-surface, #fff); outline-offset: 2px; }
+.times { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.times div { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-subtle, #fafafb); }
+.times dt { color: var(--muted); font: var(--at-meta-strong); }
+.times dd { display: inline-flex; align-items: center; gap: 4px; margin: 0; color: var(--ink); font: var(--at-row); }
+.teamActions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 1000px) {
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles > li, .principles > li:nth-child(n + 4) { grid-column: auto; }
+}
+@media (max-width: 900px) {
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .topics, .principles { grid-template-columns: minmax(0, 1fr); }
+  .popular { columns: 1; }
+  .times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links a svg { transition: none; }
+}
+
+/* Yardım merkezi renkleri: konu kartı kendi tonunda açık zemin + dolu ikon; sık sorulanlar menekşe zeminde. */
+.helpTopic { --t-soft: var(--tone-violet-soft); --t-line: var(--tone-violet-line); --t-1: var(--tone-violet-1); background: color-mix(in srgb, var(--t-soft) 62%, var(--paper)) !important; border-color: var(--t-line) !important; }
+.helpTopic[data-tone="teal"] { --t-soft: var(--tone-teal-soft); --t-line: var(--tone-teal-line); --t-1: var(--tone-teal-1); }
+.helpTopic[data-tone="ocean"] { --t-soft: var(--tone-ocean-soft); --t-line: var(--tone-ocean-line); --t-1: var(--tone-ocean-1); }
+.helpTopic[data-tone="amber"] { --t-soft: var(--tone-amber-soft); --t-line: var(--tone-amber-line); --t-1: var(--tone-amber-1); }
+.helpTopic[data-tone="rose"] { --t-soft: var(--tone-rose-soft); --t-line: var(--tone-rose-line); --t-1: var(--tone-rose-1); }
+.helpTopic[data-tone="slate"] { --t-soft: var(--tone-slate-soft); --t-line: var(--tone-slate-line); --t-1: var(--tone-slate-1); }
+.helpIcon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 12px; background: var(--t-1); color: var(--st-on-dark, #fff); }
+.popularCard { border-color: var(--tone-violet-line) !important; background: color-mix(in srgb, var(--tone-violet-soft) 70%, var(--paper)) !important; }

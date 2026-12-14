@@ -1,0 +1,67 @@
+/* Sistem durumu (app/status/page.tsx): durum kartı (nabız atan küre), bileşen listesi + 30 günlük olay çubukları, olay
+   zaman çizelgesi. Renk durumu taşır: çalışıyor deniz yeşili, küçük etki amber, önemli/kritik gül, bilinmiyor gri. */
+
+.checked { margin: 4px 0 0; color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+
+/* Nabız atan küre: durum renginde iki halka dışa yayılır. */
+.orb { position: relative; display: grid; width: clamp(84px, 9vw, 112px); aspect-ratio: 1; flex: none; place-items: center; border-radius: 50%; background: var(--s1); color: var(--st-on-dark, #fff); box-shadow: 0 18px 40px -16px var(--s1); }
+.orb > svg { position: relative; z-index: 1; }
+.orb i { position: absolute; inset: 0; border: 2px solid var(--s1); border-radius: 50%; animation: pulse 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.orb i + i { animation-delay: 1.4s; }
+@keyframes pulse { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+
+/* Bileşenler */
+.components { display: grid; margin: 0; padding: 8px clamp(16px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); list-style: none; }
+.component { display: grid; gap: 12px; padding: 22px 0; }
+.component + .component { border-top: 1px solid var(--line); }
+.componentHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.componentHead > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.componentHead strong { color: var(--ink); font: var(--at-control); }
+.componentHead small { color: var(--muted); font: var(--at-meta); }
+.chip { display: inline-flex; flex: none; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: var(--tone-teal-soft); color: var(--tone-teal-ink); font: var(--at-meta-strong); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip[data-tone="amber"] { background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+.chip[data-tone="rose"] { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.chip[data-tone="muted"] { background: var(--surface-subtle, #fafafb); color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 3px; height: 34px; }
+.days span { border-radius: 4px; background: color-mix(in srgb, var(--tone-teal-1) 55%, var(--paper)); transition: transform 160ms ease; }
+.days span:hover { transform: scaleY(1.12); }
+.days span[data-impact="minor"] { background: var(--tone-amber-1); }
+.days span[data-impact="major"], .days span[data-impact="critical"] { background: var(--tone-rose-1); }
+.days[data-unknown] span { background: var(--line); }
+.daysScale { display: flex; justify-content: space-between; color: var(--muted); font: var(--at-meta); }
+
+/* Olay geçmişi */
+.timeline { position: relative; display: grid; gap: 14px; margin: 0; padding: 0 0 0 28px; list-style: none; }
+.timeline::before { position: absolute; top: 8px; bottom: 8px; left: 8px; width: 2px; border-radius: 2px; background: var(--line); content: ""; }
+.event { position: relative; display: grid; gap: 8px; padding: clamp(18px, 2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.event::before { position: absolute; top: 26px; left: -26px; width: 14px; height: 14px; border: 3px solid var(--canvas, #f5f5f6); border-radius: 50%; background: var(--tone-teal-1); content: ""; }
+.event[data-open][data-impact="minor"]::before { background: var(--tone-amber-1); }
+.event[data-open]:not([data-impact="minor"])::before { background: var(--tone-rose-1); }
+.eventHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.eventHead strong { color: var(--ink); font: var(--at-control); }
+.meta { margin: 0; color: var(--muted); font: var(--at-meta); }
+.updates { display: grid; gap: 10px; margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.updates li { display: grid; gap: 2px; }
+.updates p { margin: 0; color: var(--ink-soft); font: var(--st-body-sm); }
+.calm { display: flex; align-items: center; gap: 14px; padding: 22px 24px; border: 1px solid var(--tone-teal-line); border-radius: var(--radius-card, 22px); background: color-mix(in srgb, var(--tone-teal-soft) 60%, var(--paper)); color: var(--tone-teal-ink); }
+.calm span { display: grid; gap: 2px; }
+.calm strong { color: var(--ink); font: var(--at-control); }
+.calm small { color: var(--ink-soft); font: var(--at-meta); }
+
+/* Yardım */
+.helpCard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(20px, 2.6vw, 32px); border: 1px solid var(--tone-violet-line); border-radius: var(--radius-card, 22px); background: color-mix(in srgb, var(--tone-violet-soft) 70%, var(--paper)); }
+.helpCard > span { display: grid; gap: 4px; }
+.helpCard strong { color: var(--ink); font: var(--st-h3); }
+.helpCard small { color: var(--ink-soft); font: var(--st-body-sm); }
+.helpActions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 640px) {
+  .days { gap: 2px; height: 28px; }
+  .componentHead { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb i { animation: none; opacity: 0; }
+  .days span { transition: none; }
+}
+.calm[data-unknown] { border-color: var(--line); background: var(--paper); color: var(--muted); }

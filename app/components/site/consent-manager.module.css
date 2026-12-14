@@ -1,0 +1,78 @@
+/* Çerez bandı: sol altta yüzen kart (site kartı yüzeyi, 22px köşe). Mobilde altta tam genişlik. */
+.card {
+  position: fixed;
+  z-index: 94;
+  left: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--st-line, #e4e4ea);
+  border-radius: var(--radius-card, 22px);
+  background: var(--st-surface, #fff);
+  box-shadow: 0 24px 60px -24px rgb(22 23 43 / 0.32), 0 2px 8px rgb(22 23 43 / 0.06);
+  color: var(--st-ink-deep, #16172b);
+  transform-origin: 0 100%;
+  overscroll-behavior: contain;
+}
+.card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+.head { display: flex; align-items: center; gap: 10px; }
+.icon { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 12px; background: var(--st-violet-wash, #f5f5ff); color: var(--st-violet, #5a5dc4); }
+.title { margin: 0; font: var(--at-section); letter-spacing: var(--at-section-tracking, -0.01em); }
+.text { margin: 0; color: var(--st-ink-muted, #6e6f86); font: var(--at-body); }
+.text a { color: var(--st-violet, #5a5dc4); font-weight: 600; text-underline-offset: 3px; }
+
+.list { display: grid; margin: 0; padding: 0; overflow: hidden; list-style: none; }
+.item { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--st-line, #e4e4ea); }
+.itemText { display: grid; min-width: 0; gap: 3px; cursor: pointer; }
+.itemText strong { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--at-row); }
+.itemText small { color: var(--st-ink-muted, #6e6f86); font: var(--at-meta); }
+.always { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--st-canvas, #f5f5f6); color: var(--st-ink-muted, #6e6f86); font: var(--at-meta-strong); }
+
+/* Anahtar: yerel onay kutusu (klavye ve ekran okuyucu davranışı tarayıcıdan); görünümü 40×24 ray + düğme. */
+.switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  flex: none;
+  margin: 2px 0 0;
+  border-radius: 999px;
+  background: var(--st-line-cool, #c9c9d3);
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(22 23 43 / 0.24);
+  content: "";
+  transition: transform 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.switch:checked { background: var(--primary, #5b5ee0); }
+.switch:checked::after { transform: translateX(16px); }
+.switch:disabled { cursor: not-allowed; opacity: 0.55; }
+.switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.actions { display: grid; justify-items: center; gap: 6px; }
+.action { width: 100%; min-width: 0; }
+.more { min-height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--st-ink-muted, #6e6f86); font: var(--at-meta-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color 160ms var(--ease-out, ease); }
+.more:hover { color: var(--st-ink-deep, #16172b); }
+.more:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .card { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch, .switch::after { transition: none; }
+}

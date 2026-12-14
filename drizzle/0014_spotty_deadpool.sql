@@ -1,0 +1,1 @@
+ALTER TABLE `coupons` ADD `provider_ref` text;

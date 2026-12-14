@@ -1,0 +1,165 @@
+/* Özellikler ve Analiz ve raporlar bölümleri (product-sections.tsx): ana sayfa / Qualytiq AI dili — beyaz pencere ve kart,
+   panel tipografi rolleri, semantik tonlar. Yeni renk ya da yazı boyutu yazılmaz. */
+
+.sample { width: fit-content; color: var(--muted); font: var(--at-meta); }
+.dataNote { margin: 16px 0 0; color: var(--muted); font: var(--at-meta); }
+small.dataNote { margin: 0; }
+
+/* ---------- Sekmeli tanıtım kartı (pencere) */
+.explorer { display: grid; gap: clamp(20px, 2.4vw, 28px); padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.explorerTabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.explorerTabs button { white-space: nowrap; }
+.explorerStack { display: grid; }
+.explorerStack > .explorerBody { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 260ms; }
+.explorerStack > .explorerBody[data-on] { visibility: visible; opacity: 1; transform: none; transition: opacity 260ms ease 40ms, transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, visibility 0s; }
+.explorerBody { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(24px, 4vw, 56px); }
+.explorerCopy { display: grid; align-content: start; gap: 10px; }
+.explorerVisual { min-width: 0; }
+
+/* ---------- Ürün kesiti paneli (sahte panel parçası: panel rolleri) */
+.panel { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface-subtle, #fafafb); }
+.panelHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.panelHead b { color: var(--ink); font: var(--at-row); }
+.queue, .risks, .rules { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.queue li, .risks li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); background: var(--paper); }
+.queueText { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.queueText b { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font: var(--at-row); }
+.queueText small { display: -webkit-box; overflow: hidden; color: var(--ink-soft); font: var(--at-meta); -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.status { flex: none; padding: 4px 10px; border-radius: 999px; font: var(--at-meta-strong); white-space: nowrap; }
+.status[data-tone="rose"], .tags span[data-tone="rose"] { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.status[data-tone="violet"] { background: var(--tone-violet-soft); color: var(--tone-violet-ink); }
+.status[data-tone="amber"] { background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+.status[data-tone="teal"], .tags span[data-tone="teal"] { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.status[data-tone="slate"] { background: var(--tone-slate-soft); color: var(--tone-slate-ink); }
+.quote { margin: 0; padding: 12px 14px; border-radius: var(--radius-inner, 14px); background: var(--paper); color: var(--ink); font: var(--st-body-sm); }
+.draft { margin: 0; padding: 14px; border: 1px solid var(--tone-violet-line); border-radius: var(--radius-inner, 14px); background: color-mix(in srgb, var(--tone-violet-soft) 45%, var(--paper)); color: var(--ink); font: var(--st-body-sm); }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.actions span { display: inline-flex; min-height: 36px; align-items: center; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: var(--at-row); }
+.actions span[data-primary] { border-color: var(--primary); background: var(--primary); color: var(--st-on-dark, #fff); }
+.history { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); font: var(--at-meta); }
+.undo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; padding: 16px; border-radius: var(--radius-inner, 14px); background: var(--paper); }
+.undo > span { display: grid; gap: 2px; }
+.undo b { color: var(--ink); font: var(--at-row); }
+.undo small { color: var(--muted); font: var(--at-meta); }
+.undo strong { color: var(--ink); font: var(--st-metric); font-variant-numeric: tabular-nums; }
+.bar { position: relative; display: block; height: 6px; overflow: hidden; border-radius: 999px; background: var(--line); }
+.bar[data-wide] { grid-column: 1 / -1; }
+.bar em { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--primary); }
+.rules li { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font: var(--st-body-sm); }
+.rules li svg { flex: none; padding: 3px; border-radius: 50%; background: var(--tone-teal-soft); color: var(--tone-teal-ink); box-sizing: content-box; }
+.rules li[data-locked] svg { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.crisis { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: var(--radius-inner, 14px); background: var(--tone-rose-soft); color: var(--tone-rose-ink); font: var(--at-meta-strong); }
+
+/* ---------- Neden · kanıt · öneri */
+.insight { display: grid; gap: 20px; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.insightCols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.insightCol { display: grid; align-content: start; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface-subtle, #fafafb); }
+.insightCol small { color: var(--primary); font: var(--at-meta-strong); }
+.insightCol b { color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.insightCol q { display: block; padding: 10px 12px; border-radius: var(--radius-inner, 14px); background: var(--paper); color: var(--ink-soft); font: var(--st-body-sm); }
+.insightFoot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 16px 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.insightFoot ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.change { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 4px 10px; border-radius: 999px; font: var(--at-meta-strong); }
+.change[data-dir="up"] { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.change[data-dir="down"] { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.owner { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 4px 10px; border-radius: 999px; background: var(--tone-violet-soft); color: var(--tone-violet-ink); font: var(--at-meta-strong); }
+
+/* ---------- Paket matrisi */
+
+/* ---------- Analiz: KPI, platform çubukları */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.kpis > div { display: grid; gap: 4px; padding: 0 20px; border-left: 1px solid var(--line); }
+.kpis > div:first-child { padding-left: 0; border-left: 0; }
+.kpis dt { color: var(--muted); font: var(--at-meta-strong); }
+.kpis dd { margin: 0; color: var(--ink); font: var(--st-metric); font-variant-numeric: tabular-nums; animation: kpi-in 320ms ease both; }
+@keyframes kpi-in { from { opacity: 0; transform: translateY(4px); } }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--line); }
+.platformBars { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.platformBars li { display: grid; grid-template-columns: auto 110px minmax(0, 1fr) 36px; align-items: center; gap: 12px; color: var(--ink-soft); font: var(--at-row); }
+.platformBars li b { color: var(--ink); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ---------- Konu ve duygu */
+.topic { display: grid; gap: 24px; padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.topicScene { position: relative; display: grid; gap: 8px; }
+.rising { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rising li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); color: var(--ink); font: var(--at-row); }
+
+/* ---------- Şube karşılaştırması */
+.branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.branch, .branchCopy { display: grid; align-content: start; gap: 14px; padding: clamp(20px, 2vw, 26px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.branch header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.branch header b { color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.health { display: inline-flex; align-items: center; gap: 6px; color: var(--tone-amber-ink); font: var(--at-meta-strong); }
+.health::before { width: 8px; height: 8px; border-radius: 50%; background: currentColor; content: ""; }
+.health[data-ok] { color: var(--tone-teal-ink); }
+.branchStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 14px 0; border-block: 1px solid var(--line); }
+.branchStats dt { color: var(--muted); font: var(--at-meta-strong); }
+.branchStats dd { margin: 0; color: var(--ink); font: var(--at-band-metric); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.tags small { min-width: 62px; color: var(--muted); font: var(--at-meta-strong); }
+.tags span { padding: 4px 10px; border-radius: 999px; font: var(--at-meta-strong); }
+
+/* ---------- Rakip analizi */
+.rival { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 56px); padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.rivalTable { width: 100%; border-collapse: collapse; }
+.rivalTable th, .rivalTable td { padding: 12px 10px; border-bottom: 1px solid var(--line); color: var(--ink); font: var(--at-row); text-align: left; font-variant-numeric: tabular-nums; }
+.rivalTable thead th { color: var(--muted); font: var(--at-table-head); }
+.rivalTable tr[data-you] th, .rivalTable tr[data-you] td { background: color-mix(in srgb, var(--tone-violet-soft) 55%, var(--paper)); color: var(--tone-violet-ink); }
+.rivalTable tr[data-you] th { border-radius: 12px 0 0 12px; }
+.rivalTable tr[data-you] td:last-child { border-radius: 0 12px 12px 0; }
+.pace { display: grid; grid-template-columns: minmax(0, 1fr) 28px; align-items: center; gap: 10px; }
+.pace i { display: block; height: 6px; border-radius: 999px; background: var(--primary); }
+.weekly { display: grid; gap: 4px; margin: 0; padding: 14px 16px; border-radius: var(--radius-inner, 14px); background: var(--tone-violet-soft); color: var(--ink); font: var(--st-body-sm); }
+.weekly b { color: var(--tone-violet-ink); font: var(--at-meta-strong); }
+
+/* ---------- Raporlar */
+/* Renkli kart ızgarası (GradientCard) ve kart içi cam önizlemeler: beyaz yarı saydam yüzeyler, metin beyaz. */
+.colorGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.colorGrid > li { display: grid; min-width: 0; }
+.colorGrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.a4 { grid-template-rows: auto auto 88px; gap: 10px; padding: 14px; }
+.a4Cover { display: flex; align-items: center; gap: 8px; color: var(--st-on-dark, #fff); font: var(--at-meta-strong); }
+.a4Cover i { width: 20px; height: 20px; border-radius: 8px; background: var(--st-surface, #fff); }
+.a4Kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.a4Kpis b { padding: 6px 8px; border-radius: 8px; background: rgb(255 255 255 / 0.16); color: var(--st-on-dark, #fff); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.a4Bars { display: flex; align-items: flex-end; gap: 8px; min-height: 0; }
+.a4Bars em { flex: 1; border-radius: 4px 4px 0 0; background: rgb(255 255 255 / 0.7); }
+.schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; }
+.schedule > span { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-control, 12px); background: rgb(255 255 255 / 0.14); color: var(--st-on-dark, #fff); font: var(--at-meta-strong); }
+.schedule small { color: rgb(255 255 255 / 0.76); font: var(--at-meta); }
+
+@media (max-width: 1080px) {
+  .branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branchCopy { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .explorerBody, .split, .rival, .colorGrid, .colorGrid.two { grid-template-columns: minmax(0, 1fr); }
+  .insightCols { grid-template-columns: minmax(0, 1fr); }
+  .insightFoot { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 0; }
+  .kpis > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 640px) {
+  .branches, .insightFoot ul { grid-template-columns: minmax(0, 1fr); }
+  .platformBars li { grid-template-columns: auto minmax(0, 1fr) 36px; }
+  .platformBars li > span:not(.bar) { display: none; }
+  .queue li { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .kpis dd { animation: none; } .explorerStack > .explorerBody { transition: none; transform: none; } }
+
+/* 600 px altında sekmeler eşit sütun yerine yatay kaydırılan hap şerididir (2026-12-06): etiket kırılmaz/kesilmez, sağ
+   kenardaki solma devamı olduğunu gösterir; ←/→ ve Home/End ortak bileşende aynen çalışır. Ortak SegmentedControl
+   değişmez (panel aynı kalır); kayan gösterge yerine etkin hap kendi zeminini taşır. */
+@media (max-width: 600px) {
+  .explorer { grid-template-columns: minmax(0, 1fr); }
+  .explorerTabs { min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow: visible; }
+  .explorerTabs > :global([data-slot="segmented-control"]) {
+    display: flex; width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .explorerTabs > :global([data-slot="segmented-control"])::-webkit-scrollbar { display: none; }
+  .explorerTabs > :global([data-slot="segmented-control"]) > span[aria-hidden="true"] { display: none; }
+  .explorerTabs > :global([data-slot="segmented-control"]) > button { flex: none; padding-inline: 14px; scroll-snap-align: start; }
+  .explorerTabs > :global([data-slot="segmented-control"]) > button[aria-selected="true"] { background: var(--segment-selected-bg, var(--surface, var(--card, #fff))); box-shadow: 0 1px 4px oklch(0.2 0.02 252 / 0.07); }
+  .explorerTabs > :global([data-slot="segmented-control"]) > button:last-child { margin-right: 24px; }
+}

@@ -1,0 +1,44 @@
+/* Site 404 (site-not-found.tsx): ekranın ortasında tek vektör sahne. Renkler marka menekşesi ve mürekkep; hareket yavaş
+   ve döngüsel (büyüteç salınır, kopuk yolun noktaları sırayla yanar), azaltılmış harekette tamamen durur. */
+
+.stage {
+  display: grid; min-height: 100svh; align-items: center; padding: calc(var(--hx-hdr, 76px) + 24px) 0 64px;
+  background: var(--canvas, #f5f5f6); box-sizing: border-box;
+}
+.inner { display: grid; justify-items: center; gap: 20px; text-align: center; }
+.title { margin: 0; color: var(--ink); font: var(--st-h2); letter-spacing: var(--st-h2-tracking); text-wrap: balance; }
+
+.scene { width: min(520px, 100%); height: auto; overflow: visible; }
+.shadow { fill: color-mix(in srgb, var(--primary) 10%, transparent); animation: shadow 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.road { fill: none; stroke: var(--line-strong, #d6d6de); stroke-width: 6; stroke-linecap: round; }
+.gap circle { fill: var(--primary); opacity: 0.18; animation: dot 1.8s ease-in-out infinite; }
+.gap circle:nth-child(2) { animation-delay: 0.3s; }
+.gap circle:nth-child(3) { animation-delay: 0.6s; }
+.four { fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+
+.lens { animation: search 4.8s ease-in-out infinite; transform-box: view-box; transform-origin: 240px 150px; }
+.lensGlass { fill: color-mix(in srgb, var(--tone-violet-soft, #efeafe) 80%, var(--paper, #fff)); }
+.lensRim { fill: none; stroke: var(--primary); stroke-width: 14; }
+.lensShine { fill: none; stroke: var(--paper, #fff); stroke-width: 6; stroke-linecap: round; opacity: 0.9; }
+.lensHandle { stroke: var(--primary); stroke-width: 18; stroke-linecap: round; }
+.lensMark { fill: var(--primary); font: 700 44px/1 var(--font-sans, "DM Sans Variable", sans-serif); animation: mark 4.8s ease-in-out infinite; }
+
+.spark { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; animation: spark 3.2s ease-in-out infinite; }
+.sparkB { animation-delay: 1.6s; }
+
+@keyframes search {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-22px, -6px) rotate(-8deg); }
+  50% { transform: translate(0, -12px) rotate(0deg); }
+  75% { transform: translate(22px, -6px) rotate(8deg); }
+}
+@keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.86); opacity: 0.7; } }
+@keyframes dot { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.8; } }
+@keyframes mark { 0%, 60%, 100% { opacity: 1; } 70%, 90% { opacity: 0.35; } }
+@keyframes spark { 0%, 100% { opacity: 0; transform: scale(0.6); } 40%, 60% { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shadow, .gap circle, .lens, .lensMark, .spark { animation: none; }
+  .gap circle { opacity: 0.5; }
+  .spark { opacity: 1; }
+}

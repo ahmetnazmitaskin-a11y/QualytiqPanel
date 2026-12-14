@@ -1,0 +1,27 @@
+/* Ortalama puan grafiği — gradyan kartın üstünde beyaz çizim. Değerler HTML ile konumlanır; böylece
+   preserveAspectRatio="none" olan SVG'de nokta ve yazılar bozulmaz. */
+
+.chart { display: grid; gap: 4px; min-height: 0; }
+
+.plot { position: relative; height: clamp(64px, 9vh, 96px); touch-action: none; cursor: crosshair; }
+.plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.line { fill: none; stroke: #fff; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+
+.guide { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(255 255 255 / 0.4); transform: translateX(-0.5px); pointer-events: none; }
+
+.dot { position: absolute; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: var(--g2, var(--primary)); box-shadow: 0 0 0 4px rgb(255 255 255 / 0.22); transform: translate(-50%, -50%); transition: left 140ms var(--ease-out), top 140ms var(--ease-out); pointer-events: none; }
+
+.bubble { position: absolute; display: inline-flex; align-items: baseline; gap: 6px; border-radius: 999px; padding: 2px 8px; background: #fff; color: var(--g2, var(--primary)); white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); transition: left 140ms var(--ease-out), top 140ms var(--ease-out); pointer-events: none; }
+.bubble[data-edge="end"] { transform: translate(calc(-100% + 10px), calc(-100% - 10px)); }
+.bubble[data-edge="start"] { transform: translate(-10px, calc(-100% - 10px)); }
+.bubble b { font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+/* Beyaz balon gradyan üzerinde iki temada da beyazdır; metin bandın tonunu taşır. */
+.bubble small { color: color-mix(in srgb, var(--g2, var(--primary)) 72%, #fff); font: var(--at-meta); }
+
+.axis { display: flex; justify-content: space-between; color: rgb(255 255 255 / 0.74); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .bubble { transition: none; }
+}

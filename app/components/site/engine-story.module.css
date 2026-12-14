@@ -1,0 +1,46 @@
+/* Motor panelinin sade anlatım görseli (engine-story.tsx): mürekkep panelde beyaz yorum ve yanıt kartları. */
+
+.story { display: grid; gap: 12px; }
+.reviewCard, .replyCard { display: grid; gap: 12px; padding: 18px 20px; border-radius: var(--radius-card, 22px); background: var(--paper); color: var(--ink); }
+.reviewCard header, .replyCard header { display: flex; align-items: center; gap: 10px; }
+.avatar { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 50%; background: var(--tone-amber-soft); color: var(--tone-amber-ink); font: var(--at-control); }
+.who { display: grid; flex: 1; min-width: 0; }
+.who b { color: var(--ink); font: var(--at-row); }
+.who small { color: var(--muted); font: var(--at-meta); }
+.stars { display: inline-flex; gap: 2px; }
+.stars i { width: 13px; height: 13px; background: var(--line-strong, #c9c9d3); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.stars i[data-on] { background: #e0a13a; }
+.reviewText { align-self: center; margin: 0; padding: 4px 8px 6px; color: var(--ink); font: var(--st-body); text-align: center; text-wrap: balance; }
+.reviewText mark { padding: 0 2px; border-radius: 3px; background: transparent; color: inherit; transition: background-color 400ms ease, box-shadow 400ms ease; }
+.reviewText mark[data-on] { background: var(--tone-amber-soft); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--tone-amber-ink) 45%, transparent); }
+
+/* İçeriğe göre boy: dış kap ölçülen iç yüksekliğe yavaşça geçer (büyürken kırpar). */
+.autoHeight { overflow: hidden; transition: height 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+.autoInner { display: grid; gap: 12px; }
+.replyCard header b { flex: 1; color: var(--ink); font: var(--at-row); }
+.status { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: var(--tone-violet-soft); color: var(--primary); font: var(--at-meta-strong); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.2s ease-in-out infinite; }
+.status[data-ready] { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+@keyframes pulse { 50% { opacity: 0.35; } }
+.progress { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.progress span { height: 4px; border-radius: 4px; background: var(--line); transition: background-color 300ms ease; }
+.progress span[data-on] { background: var(--primary); }
+.replyCard[data-ready] .progress span { background: var(--tone-teal-ink); }
+.draft { margin: 0; color: var(--ink); font: var(--st-body-sm); }
+.skeleton { display: grid; gap: 8px; padding-block: 4px; }
+.skeleton span { height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--line) 0%, var(--surface-subtle, #fafafb) 50%, var(--line) 100%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+.skeleton span:nth-child(2) { width: 88%; }
+.skeleton span:nth-child(3) { width: 62%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.checks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checks li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--surface-subtle, #f6f6f9); color: var(--ink-soft); font: var(--at-meta); }
+.checks li svg { color: var(--tone-teal-ink); }
+.checks li b { color: var(--ink); font: var(--at-meta-strong); }
+.actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.actions span { display: inline-flex; min-height: 36px; align-items: center; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font: var(--at-row); }
+.actions span[data-primary] { border-color: var(--primary); background: var(--primary); color: var(--st-on-dark, #fff); }
+
+@media (prefers-reduced-motion: reduce) {
+  .status i, .skeleton span { animation: none; }
+  .reviewText mark, .progress span, .autoHeight { transition: none; }
+}

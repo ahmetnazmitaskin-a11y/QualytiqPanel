@@ -1,0 +1,161 @@
+/* Yardım merkezi rehber sayfası — site kabuğu (SiteShell) içinde okuma sayfası; ortak tokenlar, gölgesiz yüzeyler. Genişlik site kabının genişliğiyle (--st-width) aynıdır. */
+
+/* Alt boşluk: sabit AI destek başlatıcısı (52 px + 24 px) son bağlantıların üstüne binmez. */
+.page { background: var(--canvas, #f5f5f6); }
+.main { width: min(100% - var(--st-gutter, 20px) * 2, var(--st-width, 1200px)); margin: 0 auto; padding: calc(var(--hx-hdr, 68px) + clamp(24px, 4vw, 48px)) 0 112px; color: var(--ink); font: var(--at-body); }
+.main:focus { outline: none; }
+
+/* ------------------------------------------------------------------ Makale */
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 18px; padding: 0; color: var(--muted); font: var(--at-meta); list-style: none; }
+.crumbs a { color: var(--primary); text-decoration: none; position: relative; }
+.crumbs a::after { content: ""; position: absolute; inset: -14px -4px; }
+.crumbs a:hover { text-decoration: underline; }
+
+.articleLayout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: 24px; }
+.article { padding: clamp(22px, 4vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.article h1 { margin: 0; font: var(--at-title); letter-spacing: var(--at-title-tracking); }
+.lead { max-width: 68ch; margin: 8px 0 0; color: var(--ink-soft); font: var(--at-input); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.meta li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: var(--surface-subtle); color: var(--ink-soft); font: var(--at-meta-strong); }
+
+/* Bağlantıyla inilen başlık yapışkan üst bilginin (68 px) altında kalmaz. */
+.prose { max-width: 70ch; margin-top: 26px; }
+.prose h2 { margin: 28px 0 10px; font: var(--at-section); letter-spacing: var(--at-section-tracking); scroll-margin-top: 92px; }
+.prose > h2:first-child { margin-top: 0; }
+.prose p { margin: 0 0 12px; color: var(--ink-soft); line-height: 24px; }
+.prose ul { display: grid; gap: 6px; margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); line-height: 22px; list-style: disc; }
+.steps { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 12px 14px 12px 48px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); background: var(--surface-subtle); color: var(--ink-soft); line-height: 22px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; top: 11px; left: 12px; display: grid; width: 24px; height: 24px; place-items: center; border-radius: 999px; background: var(--primary); color: var(--primary-foreground, #fff); font: var(--at-meta-strong); }
+.note { display: flex; gap: 10px; margin: 0 0 16px; padding: 12px 14px; border-radius: var(--radius-inner, 14px); line-height: 22px; }
+.note svg { flex: none; margin-top: 2px; }
+.tip { background: var(--primary-soft); color: var(--ink-soft); }
+.tip svg { color: var(--primary); }
+.warning { background: var(--warning-bg, #fffbeb); color: var(--warning-ink, #92400e); }
+.tableWrap { margin: 0 0 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); }
+.table { width: 100%; border-collapse: collapse; font: var(--at-body); }
+.table th { padding: 10px 14px; background: var(--surface-subtle); color: var(--ink-soft); font: var(--at-table-head); text-align: left; white-space: nowrap; }
+.table td { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; font-variant-numeric: tabular-nums; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+.feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding: 14px 16px; border-radius: var(--radius-inner, 14px); background: var(--surface-subtle); color: var(--ink-soft); }
+.feedback > span { flex: 1; font: var(--at-row); }
+.feedbackDone { display: inline-flex; align-items: center; gap: 6px; color: var(--success-text); font: var(--at-row); }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.pager a { display: grid; gap: 2px; min-height: 64px; align-content: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); color: var(--ink); text-decoration: none; }
+.pager a:hover, .pager a:focus-visible { border-color: color-mix(in srgb, var(--primary) 40%, var(--line)); outline: none; }
+.pager small { color: var(--muted); font: var(--at-meta); }
+.pager strong { font: var(--at-row); }
+.pager a:last-child { text-align: right; }
+
+.aside { position: sticky; top: 92px; display: grid; gap: 14px; }
+.aside .askCard { display: grid; gap: 8px; border-color: color-mix(in srgb, var(--primary) 22%, var(--line)); background: color-mix(in srgb, var(--primary) 6%, var(--paper)); }
+.aside .askCard h2 { margin: 0; color: var(--ink); font: var(--at-row); letter-spacing: 0; text-transform: none; }
+.aside .askCard p { margin: 0; color: var(--ink-soft); font: var(--at-meta); }
+.askCardButton { width: 100%; }
+.aside section { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.aside h2 { margin: 0 0 8px; color: var(--muted); font: var(--at-meta-strong); }
+.aside ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.aside a { display: flex; min-height: 44px; align-items: center; padding: 6px 10px; border-radius: 12px; color: var(--ink-soft); font: var(--at-meta-strong); text-decoration: none; }
+.aside a:hover { background: var(--surface-subtle); color: var(--ink); }
+.aside a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.aside a[aria-current="page"] { background: var(--primary-soft); color: var(--primary); }
+
+/* ---------------------------------------------------------- Canlı destek penceresi */
+
+/*
+ * Qubi düğmesi (2026-12-06): sol alt, site birincil rengi; ikon beyaz dairede. Tek düğme iki yüz taşır: kapalıyken
+ * "Qubi'ye sor", açıkken "Kapat" (mürekkep zemin). Geçişte yüzler dikey kayar; genişlik iki yüzün büyüğüdür, sıçramaz.
+ * İlk görünüşte alttan gelir, ardından üç kez yumuşak halka atar ve Qubi zaman zaman başını sallar (müsait durumu).
+ * Hareket azaltıldığında yalnız saydamlık geçişi kalır.
+ */
+.chatLauncher {
+  --launcher-shadow: 0 18px 40px -16px color-mix(in srgb, var(--primary) 70%, transparent), 0 2px 6px rgb(29 29 64 / 0.12);
+  position: fixed; z-index: 92; left: 24px; bottom: 24px; display: inline-grid; min-height: 52px; overflow: hidden; padding: 0;
+  border: 0; border-radius: 999px; background: var(--primary); color: var(--st-on-dark, #fff); font: var(--at-control); cursor: pointer;
+  box-shadow: var(--launcher-shadow);
+  transition: background-color 240ms var(--ease-out), transform 200ms var(--ease-out);
+  animation: launcherIn 480ms var(--ease-out) backwards 400ms, launcherPulse 2400ms var(--ease-out) 1400ms 3;
+}
+.launcherTrack { display: grid; }
+.launcherFace {
+  display: inline-flex; grid-area: 1 / 1; min-height: 52px; align-items: center; gap: 10px; padding: 0 20px 0 6px;
+  transition: transform 340ms cubic-bezier(0.23, 1, 0.32, 1), opacity 220ms var(--ease-out);
+}
+.launcherFace[data-face="close"] { transform: translateY(110%); opacity: 0; }
+.chatLauncher[data-open] .launcherFace[data-face="ask"] { transform: translateY(-110%); opacity: 0; }
+.chatLauncher[data-open] .launcherFace[data-face="close"] { transform: none; opacity: 1; }
+.launcherIcon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--st-surface, #fff); color: var(--primary); }
+.launcherFace[data-face="ask"] .launcherIcon svg { transform-origin: 50% 85%; animation: qubiNod 7s var(--ease-out) 2.4s infinite; }
+.launcherFace[data-face="close"] .launcherIcon { color: var(--ink); }
+.chatLauncher:hover { background: var(--primary-hover, var(--primary)); transform: translateY(-2px); }
+.chatLauncher:hover .launcherFace[data-face="ask"] .launcherIcon svg { animation: qubiNod 900ms var(--ease-out) 1; }
+.chatLauncher:active { transform: translateY(0) scale(0.98); }
+.chatLauncher:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.chatLauncher[data-open] { background: var(--ink); animation: none; }
+.chatLauncher[data-open] .launcherIcon svg { animation: none; }
+.launcherLabel { max-width: 9rem; overflow: hidden; white-space: nowrap; transition: max-width 240ms var(--ease-out), opacity 160ms var(--ease-out); }
+/* Mobilde aşağı kaydırırken: yalnız Qubi ikonu (52 px daire). */
+.chatLauncher[data-compact] .launcherFace { gap: 0; padding: 0 6px; }
+.chatLauncher[data-compact] .launcherLabel { max-width: 0; opacity: 0; }
+/* Mobil çekmece ya da mega menü açıkken düğme menünün üstünde kalmaz. */
+:global(html[data-site-menu]) .chatLauncher { visibility: hidden; opacity: 0; pointer-events: none; }
+/* Çerez bandı sol altta açıkken Qubi düğmesi bandın altında kalmasın; karar verilince geri gelir. */
+:global(html[data-consent-open]) .chatLauncher { visibility: hidden; opacity: 0; pointer-events: none; }
+@keyframes launcherIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes launcherPulse {
+  0% { box-shadow: var(--launcher-shadow), 0 0 0 0 color-mix(in srgb, var(--primary) 42%, transparent); }
+  70%, 100% { box-shadow: var(--launcher-shadow), 0 0 0 14px color-mix(in srgb, var(--primary) 0%, transparent); }
+}
+/* 7 sn'lik döngünün ilk %14'ünde kısa bir baş sallama; geri kalanında Qubi durur (göz kırpması qubi.module.css'te). */
+@keyframes qubiNod {
+  0%, 14%, 100% { transform: none; }
+  3% { transform: translateY(-2px) rotate(-10deg); }
+  7% { transform: translateY(-1px) rotate(8deg); }
+  10% { transform: rotate(-4deg); }
+}
+
+/* Pencere: kanvas zemin, menekşe başlık bandı (beyaz metin), beyaz yazma kutusu; sol alttan açılır. */
+.chatPanel {
+  position: fixed; z-index: 91; left: 24px; bottom: 88px; display: flex; width: min(420px, calc(100vw - 32px)); height: min(660px, calc(100dvh - 120px)); overflow: hidden;
+  border: 1px solid var(--tone-violet-line); border-radius: var(--radius-window, 28px); background: var(--canvas, #f5f5f6); transform-origin: bottom left;
+  box-shadow: 0 40px 80px -30px rgb(29 29 64 / 0.38), 0 8px 24px -12px rgb(29 29 64 / 0.18);
+}
+.chatPanel > section { flex: 1; min-width: 0; }
+.chatPanel:focus { outline: none; }
+.chatLoading { display: grid; flex: 1; place-content: center; justify-items: center; gap: 12px; color: var(--muted-foreground); font-size: var(--type-body); font-weight: 500; }
+.chatPanel section[data-variant="widget"] > header { border-bottom: 0; background: var(--primary); color: var(--st-on-dark, #fff); }
+.chatPanel section[data-variant="widget"] > header p { color: var(--st-on-dark, #fff); }
+.chatPanel section[data-variant="widget"] > header div > span { color: rgb(255 255 255 / 0.8); }
+.chatPanel section[data-variant="widget"] > header button { color: var(--st-on-dark, #fff); }
+.chatPanel section[data-variant="widget"] > header button:hover { background: rgb(255 255 255 / 0.16); color: var(--st-on-dark, #fff); }
+.chatPanel section[data-variant="widget"] > header button:focus-visible { outline: 2px solid var(--st-surface, #fff); outline-offset: 2px; }
+.chatPanel section[data-variant="widget"] > header > div:first-child > span:first-child { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--st-surface, #fff); color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .chatLauncher, .launcherLabel, .launcherIcon svg { transition: none; animation: none !important; }
+  .chatLauncher:active, .chatLauncher:hover { transform: none; }
+  /* Kayma yerine yalnız saydamlık. */
+  .launcherFace, .launcherFace[data-face="close"], .chatLauncher[data-open] .launcherFace[data-face="ask"] { transform: none; transition: opacity 120ms linear; }
+}
+
+@media (max-width: 900px) {
+  .articleLayout { grid-template-columns: minmax(0, 1fr); }
+  .aside { position: static; }
+}
+@media (max-width: 760px) {
+  /* Tam ekran sayfa: kapatma alttaki "Kapat" düğmesidir; panel altında düğmeye yer bırakılır, güvenli alan korunur. */
+  .chatPanel { inset: 0; width: auto; height: auto; padding-bottom: calc(84px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; }
+  .chatLauncher { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 640px) {
+  .main { width: min(100% - 32px, 1200px); }
+}
+@media (max-width: 560px) {
+  .main { padding-top: 20px; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .pager a:last-child { text-align: left; }
+}

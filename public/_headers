@@ -1,0 +1,29 @@
+# Cloudflare statik varlık başlıkları (Workers Static Assets _headers). Sunucu yanıtlarının güvenlik başlıkları
+# next.config.ts › lib/security/headers.ts içindedir; burası yalnız önbellek süresi ve temel koruma ekler.
+# Hash'li derleme çıktısı değişmez; marka/görsel dosyaları adları değişmeden güncellenebileceği için süreli önbellekte.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# SVG logolar doğrudan açılsa bile içlerinde betik çalışamaz.
+/brand/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'
+
+/wallpaper/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+
+/flags/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+
+/site/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff

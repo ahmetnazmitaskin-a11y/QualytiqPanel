@@ -1,0 +1,48 @@
+/* Alt sayfalara özgü düzenler. Ortak roller site.module.css'tedir. */
+
+/* Özellik satırı: metin + vitrin, sırayla yer değiştirir. */
+
+/* Sorun bölümü (Qualytiq AI) */
+
+/* Yayın durumları ve standart */
+
+/* Entegrasyon birleşme sahnesi */
+
+/* Sektörler */
+
+/* Hakkımızda */
+
+/* İletişim */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.form { display: grid; gap: 16px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.formRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: grid; gap: 8px; }
+.field label, .fieldLabel { color: var(--ink-soft); font: var(--at-row); }
+.field small { color: var(--muted); font: var(--at-meta); }
+.formNote { margin: 0; color: var(--muted); font: var(--at-meta); }
+.formError { margin: 0; color: var(--tone-rose-ink); font: var(--at-body); }
+.formDone { display: grid; justify-items: start; gap: 10px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--tone-teal-line); border-radius: var(--radius-card, 22px); background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.formDone h2 { margin: 0; color: var(--ink); font: var(--st-h3); }
+.formDone p { margin: 0; color: var(--ink-soft); font: var(--at-body); }
+@media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .formRow { grid-template-columns: minmax(0, 1fr); } }
+
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* SSS gezinme */
+.consent { display: flex; align-items: flex-start; gap: 10px; color: var(--ink-soft); font: var(--at-body); }
+.consent label a, .formDone a { color: var(--primary); font-weight: 600; }
+.consent button { margin-top: 2px; }
+/* Onay satırı: etiketin tamamı tıklanır; kutu ile metin arasında boşluk kalmaz, hedef satırın kendisidir. */
+.consent { position: relative; min-height: 44px; }
+.consent label { flex: 1; cursor: pointer; }
+.consent button { position: relative; }
+.consent button::after { position: absolute; inset: -13px; content: ""; }
+
+/* Gradyan kart ızgaraları */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+/* Gradyan kart ızgaraları */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }

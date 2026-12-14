@@ -1,0 +1,119 @@
+/*
+ * Yardım merkezi kartları (2026-12-06, yeniden): ana sayfada altı konu kartı (GradientCard), hızlı başlangıç adımları,
+ * sık sorulan rehber kartları; konu sayfasında alt konu bölümleri ve rehber kartları. Renkler palette.css ton tokenlarından,
+ * yazı rolleri --st-* / --at-* tokenlarından gelir. Hareket yalnız üzerine gelme geri bildirimidir.
+ */
+
+/* ------------------------------------------------------------ Ton karoları (beyaz kartlarda ikon) */
+.tile { display: grid; flex: none; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--tone-violet-soft); color: var(--tone-violet-ink); }
+.tile[data-tone="teal"] { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.tile[data-tone="ocean"] { background: var(--tone-ocean-soft); color: var(--tone-ocean-ink); }
+.tile[data-tone="amber"] { background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+.tile[data-tone="rose"] { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.tile[data-tone="slate"] { background: var(--tone-slate-soft); color: var(--tone-slate-ink); }
+
+/* Kartın tamamı bağlantıdır: odak halkası kartın köşesini izler, üzerine gelince 2 px yükselir. */
+.cardLink { display: grid; height: 100%; border-radius: var(--radius-card, 22px); color: inherit; text-decoration: none; transition: transform 200ms var(--ease-out, ease); }
+.cardLink:focus-visible { outline: 2px solid var(--ring, var(--primary)); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover { transform: translateY(-2px); }
+}
+
+/* ------------------------------------------------------------ Ana konu kartları */
+.topicGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.topicGrid > li { position: relative; display: grid; min-width: 0; scroll-margin-top: 96px; }
+.anchor { position: absolute; top: 0; scroll-margin-top: 96px; }
+.topicCard { height: 100%; min-height: 300px; grid-template-rows: auto auto 1fr auto; }
+.topicTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topicIcon { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: rgb(255 255 255 / 0.16); color: var(--st-on-dark, #fff); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+.topicCount { padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.14); color: var(--st-on-dark, #fff); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.topicCard p { margin: 0; color: rgb(255 255 255 / 0.86); font: var(--st-body-sm); }
+.topicText { display: grid; gap: 6px; }
+.topicTitle { margin: 4px 0 0; color: var(--st-on-dark, #fff); font: var(--st-h3); font-size: clamp(20px, 1.6vw, 22px); letter-spacing: -0.02em; }
+.sublist { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sublist li { display: flex; min-height: 34px; align-items: center; justify-content: space-between; gap: 10px; color: var(--st-on-dark, #fff); font: var(--at-meta-strong); }
+.sublist li + li { border-top: 1px solid rgb(255 255 255 / 0.14); }
+.sublist li span:last-child { flex: none; color: rgb(255 255 255 / 0.74); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.sublist li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topicMore { display: inline-flex; align-items: center; gap: 6px; color: var(--st-on-dark, #fff); font: var(--at-control); }
+.topicMore svg { transition: transform 200ms var(--ease-out, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover .topicMore svg { transform: translateX(3px); }
+}
+
+/* ------------------------------------------------------------ Hızlı başlangıç (numaralı adım kartları) */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { display: grid; min-width: 0; }
+.stepCard { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; height: 100%; padding: clamp(18px, 2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); box-sizing: border-box; }
+.stepNum { color: var(--primary); font: var(--at-metric); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stepCard strong { color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.stepMeta { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: var(--at-meta); }
+
+/* ------------------------------------------------------------ Rehber kartları (sık sorulanlar, konu sayfası) */
+.articleGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.articleGrid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.articleGrid > li { display: grid; min-width: 0; }
+.articleCard { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; height: 100%; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); box-sizing: border-box; transition: border-color 160ms var(--ease-out, ease); }
+.articleTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.minutes { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.articleCard h3 { margin: 0; color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.articleCard p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--ink-soft); font: var(--st-body-sm); -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.articleFoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font: var(--at-meta); }
+.articleFoot b { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font: var(--at-control); }
+.articleFoot b svg { transition: transform 200ms var(--ease-out, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover .articleCard, .cardLink:hover .stepCard { border-color: color-mix(in srgb, var(--primary) 36%, var(--line)); }
+  .cardLink:hover .articleFoot b svg { transform: translateX(3px); }
+}
+
+/* ------------------------------------------------------------ Konu sayfası */
+.heroMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.heroMeta li { display: inline-flex; min-height: 32px; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-soft); font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.back { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; margin-top: 12px; color: var(--primary); font: var(--at-control); text-decoration: none; }
+.back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.back:focus-visible { outline: 2px solid var(--ring, var(--primary)); outline-offset: 2px; border-radius: 8px; }
+.toc { width: 100%; }
+.tocList { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.tocList a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; color: var(--st-on-dark, #fff); font: var(--at-meta-strong); text-decoration: none; }
+.tocList li + li a { border-top: 1px solid rgb(255 255 255 / 0.14); }
+.tocList a span:last-child { color: rgb(255 255 255 / 0.74); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.tocList a:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.tocList a:focus-visible { outline: 2px solid var(--st-surface, #fff); outline-offset: 2px; border-radius: 8px; }
+
+.filter { display: grid; gap: 8px; margin-bottom: clamp(24px, 3vw, 36px); }
+.filterRow { max-width: 560px; }
+.filterNote { margin: 0; color: var(--muted); font: var(--at-meta); }
+.subtopics { display: grid; gap: clamp(36px, 4vw, 56px); }
+.subtopic { display: grid; gap: 18px; scroll-margin-top: 96px; }
+.subHead { display: flex; align-items: flex-start; gap: 14px; }
+.subHead h2 { margin: 0; color: var(--ink); font: var(--st-h3); font-size: clamp(20px, 1.6vw, 24px); letter-spacing: -0.02em; }
+.subHead p { margin: 4px 0 0; color: var(--ink-soft); font: var(--st-body-sm); }
+.empty { display: grid; justify-items: start; gap: 12px; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); color: var(--ink-soft); font: var(--st-body-sm); }
+
+.otherGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.otherGrid > li { display: grid; min-width: 0; }
+.otherCard { display: grid; align-content: start; gap: 10px; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); background: var(--paper); box-sizing: border-box; transition: border-color 160ms var(--ease-out, ease); }
+.otherCard strong { color: var(--ink); font: var(--at-row); }
+.otherCard small { color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover .otherCard { border-color: color-mix(in srgb, var(--primary) 36%, var(--line)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardLink, .cardLink *, .articleCard, .otherCard { transition: none !important; }
+  .cardLink:hover { transform: none; }
+}
+
+@media (max-width: 1100px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .otherGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .articleGrid[data-cols="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .topicGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .topicGrid, .articleGrid, .articleGrid[data-cols="3"], .steps { grid-template-columns: minmax(0, 1fr); }
+  .otherGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topicCard { min-height: 0; }
+}

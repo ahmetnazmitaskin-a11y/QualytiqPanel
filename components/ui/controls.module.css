@@ -1,0 +1,52 @@
+/* Ortak seçim kontrolleri (components/ui/controls.tsx). Tetikleyici geometrisi global .ql-select-trigger'dan gelir. */
+
+.multiTrigger { display: inline-flex; width: 100%; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
+.multiTrigger:disabled { cursor: not-allowed; opacity: 0.55; }
+.multiSummary { min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.placeholder { color: var(--muted); }
+.chevron { flex: none; color: var(--muted); transition: transform 160ms var(--ease-out); }
+.multiTrigger[data-state="open"] .chevron { transform: rotate(180deg); }
+
+.multiContent { z-index: 300; display: grid; width: max(var(--radix-popover-trigger-width), 300px); max-width: calc(100vw - 24px); gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface, var(--paper)); box-shadow: var(--shadow-floating, 0 24px 64px rgba(15, 23, 42, 0.14)); }
+.multiSearch { display: flex; min-height: 40px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+.multiSearch:focus-within { border-color: var(--ink-soft); }
+.multiSearch input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 16px/24px var(--at-font, inherit); }
+.multiActions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; color: var(--muted); font: var(--at-meta); font-variant-numeric: tabular-nums; }
+.multiActions button { min-height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--primary); font: var(--at-meta-strong); cursor: pointer; }
+.multiActions button:hover:not(:disabled) { background: var(--primary-soft); }
+.multiActions button:disabled { color: var(--muted); cursor: default; opacity: 0.6; }
+.multiActions button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.multiList { display: grid; max-height: min(320px, 50vh); margin: 0; padding: 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.multiOption { display: flex; width: 100%; min-height: 40px; align-items: center; gap: 10px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); font: var(--at-body); text-align: left; cursor: pointer; }
+.multiOption:hover:not(:disabled), .multiOption:focus-visible { background: var(--surface-subtle, var(--canvas)); color: var(--ink); outline: none; }
+.multiOption:disabled { cursor: default; opacity: 0.7; }
+.multiOption small { margin-left: auto; color: var(--muted); font: var(--at-meta); }
+.multiOptionOn { color: var(--ink); }
+.optionLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.checkbox { display: grid; width: 18px; height: 18px; flex: none; place-items: center; border: 1.5px solid var(--line-strong, var(--line)); border-radius: 5px; color: #fff; }
+.multiOptionOn .checkbox { border-color: var(--primary); background: var(--primary); }
+.multiEmpty { padding: 12px 8px; color: var(--muted); font: var(--at-meta); }
+
+.chipGroup { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface, var(--paper)); color: var(--ink-soft); font: var(--at-row); white-space: nowrap; cursor: pointer; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.chip:hover:not(:disabled) { border-color: var(--line-strong, var(--line)); color: var(--ink); }
+.chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.chip:disabled { cursor: not-allowed; opacity: 0.55; }
+.chipOn, .chipOn:hover:not(:disabled) { border-color: var(--primary-line, var(--feature-violet-border)); background: var(--primary-soft); color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron, .chip { transition: none; }
+}
+
+/* Tekli seçim (UnifiedSelect): seçili değer simgesiyle aynı satırda, menü tetikleyici genişliğinde. */
+.selectTrigger { justify-content: space-between; text-align: left; }
+.selectTrigger > [data-slot="select-value"] { display: flex !important; min-width: 0; align-items: center; gap: 10px; overflow: hidden; }
+.selectOption { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.selectOptionIcon { display: inline-flex; flex: none; align-items: center; color: var(--muted); }
+.selectContent { width: var(--radix-select-trigger-width); max-height: min(340px, var(--radix-select-content-available-height)); }
+.selectContent [data-slot="select-item"][data-state="checked"] { background: var(--primary-soft); color: var(--ink); }
+.selectContent [data-slot="select-item"][data-state="checked"] .optionLabel { font-weight: 600; }
+
+/* Kapsayan kutu (cover-popup): başlığın altında arama, eylemler ve liste; liste kalan yükseklikte kayar. */
+.multiBody { display: grid; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); gap: 6px; padding: 8px; }
+.multiBody .multiList { max-height: 320px; }

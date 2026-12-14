@@ -1,0 +1,67 @@
+/* Site bölümleri. Yapışkan sahneler üst barın (68 px) altına oturur; mobilde yapışkanlık kalkar ve görsel adımın içine iner. */
+
+/* --------------------------------------------------------------- Hero */
+
+/* --------------------------------------------------------- Motor anlatımı */
+
+/* --------------------------------------------------------- Entegrasyonlar */
+.platforms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.platform { display: grid; align-content: start; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.platform strong { color: var(--ink); font: var(--at-row); }
+.platform small { width: fit-content; padding: 3px 9px; border-radius: 999px; font: var(--at-meta-strong); }
+.platform small[data-mode="api"] { background: var(--tone-teal-soft); color: var(--tone-teal-ink); }
+.platform small[data-mode="moderated"] { background: var(--tone-ocean-soft); color: var(--tone-ocean-ink); }
+.platform small[data-mode="manual"] { background: var(--tone-amber-soft); color: var(--tone-amber-ink); }
+.platformLogo { display: inline-grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.platformLogo b { color: var(--ink); font: 700 var(--type-18)/1 var(--at-font); }
+/* Tek kart içinde platform kartları (Entegrasyonlar). */
+.platformBoard { padding: clamp(14px, 1.8vw, 22px); border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper); }
+.platformTiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.platformTiles li { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 148px; padding: 20px 12px; border-radius: var(--radius-card, 22px); background: var(--surface-subtle, #fafafb); text-align: center; }
+.platformTiles .platformLogo { width: 56px; height: 56px; border-radius: var(--radius-inner, 14px); }
+.platformTiles strong { color: var(--ink); font: var(--at-row); }
+@media (max-width: 1080px) { .platformTiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .platformTiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .platformTiles li { min-height: 120px; } }
+@media (max-width: 1080px) { .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --------------------------------------------------------------- Fiyatlar */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.plan { display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: 10px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+@media (max-width: 1080px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+
+.compareWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--paper); }
+.compare { width: 100%; min-width: 860px; border-collapse: collapse; font: var(--at-body); }
+.compare th, .compare td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare thead th { position: sticky; top: 0; background: var(--paper); color: var(--ink); font: var(--at-row); }
+.compare tbody th { color: var(--ink); font: 500 var(--type-14)/1.45 var(--at-font); }
+.compare tbody th small { display: block; color: var(--muted); font: var(--at-meta); }
+.compare td { color: var(--ink-soft); }
+.compare th:first-child { position: sticky; left: 0; z-index: 1; width: 28%; background: var(--paper); }
+.compareGroup th { padding-top: 22px; background: var(--surface-subtle, var(--canvas)) !important; color: var(--tone-violet-ink) !important; font: var(--at-meta-strong) !important; }
+.compare tr:last-child td, .compare tr:last-child th { border-bottom: 0; }
+.yes { color: var(--tone-teal-ink); }
+.no { color: var(--line-strong); }
+.anchor { scroll-margin-top: 40px; }
+
+/* Hero: solda kısa metin, sağda 3D kuyruk sahnesi. */
+
+/* Platform şeridi */
+
+/* Sekmeli ürün turu */
+
+/* Motor anlatımı (koyu bant içinde) */
+
+/* Risk kilidi + kanıt */
+.gateGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.cardLink { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; width: fit-content; border-radius: 8px; color: var(--st-on-dark, #fff); font: var(--at-control); text-decoration: none; }
+.cardLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cardLink:focus-visible { outline: 2px solid var(--st-surface, #fff); outline-offset: 2px; }
+.evidence { gap: 18px; }
+.evidenceMain { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.evidenceList { flex: 1; min-width: 220px; gap: 10px; padding: 14px 16px; }
+.evidenceList span { display: flex; align-items: baseline; gap: 10px; color: rgb(255 255 255 / 0.9); font: 400 var(--type-14)/1.4 var(--at-font); }
+.evidenceList b { min-width: 40px; color: var(--st-on-dark, #fff); font: 600 var(--type-18)/1 var(--at-font); font-variant-numeric: tabular-nums; }
+.evidenceMethod { color: rgb(255 255 255 / 0.75) !important; font: var(--at-meta) !important; }
+@media (max-width: 900px) { .gateGrid { grid-template-columns: minmax(0, 1fr); } }

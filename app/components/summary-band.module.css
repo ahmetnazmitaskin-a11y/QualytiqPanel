@@ -1,0 +1,121 @@
+/* Sayfa özet bandı — ana sayfa kartlarıyla aynı dil: palet tonunda gradyan (app/palette.css), beyaz metin,
+   cam istatistik karoları ve filigran ikon. Gölgesiz. Tonlar koyu temada palette.css'teki karşılıklarına geçer. */
+
+.band {
+  --g1: var(--tone-violet-1);
+  --g2: var(--tone-violet-2);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  border-radius: var(--radius-card, 22px);
+  padding: 24px;
+  background: linear-gradient(140deg, var(--g1) 0%, var(--g2) 100%);
+  color: #fff;
+}
+.band[data-tone="ocean"] { --g1: var(--tone-ocean-1); --g2: var(--tone-ocean-2); }
+.band[data-tone="teal"] { --g1: var(--tone-teal-1); --g2: var(--tone-teal-2); }
+.band[data-tone="rose"] { --g1: var(--tone-rose-1); --g2: var(--tone-rose-2); }
+.band[data-tone="slate"] { --g1: var(--tone-slate-1); --g2: var(--tone-slate-2); }
+.band[data-tone="amber"] { --g1: var(--tone-amber-1); --g2: var(--tone-amber-2); }
+
+/* Sıkı bant: başlık bir satır, karolar daha küçük sayı; tek ekrana sığan çalışma yüzeyleri için. */
+.band[data-density="compact"] { padding: 16px 20px; gap: 16px 24px; }
+.band[data-density="compact"] .copy { gap: 8px; }
+.band[data-density="compact"] .copy h2 { font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+.band[data-density="compact"] .tiles dd { font: var(--at-metric); letter-spacing: var(--at-metric-tracking); }
+.band[data-density="compact"] .tiles > div { gap: 2px; }
+
+/* Başlıksız bant: üstte etiket, altta karolar tam genişlikte. */
+.band[data-layout="tiles"] { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+.watermark {
+  position: absolute;
+  z-index: -1;
+  right: -24px;
+  bottom: -40px;
+  color: rgb(255 255 255 / 0.08);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.watermark svg { stroke-width: 1.1; }
+
+.copy { display: grid; justify-items: start; align-content: start; gap: 10px; min-width: 0; }
+
+.eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: rgb(255 255 255 / 0.12);
+  font: var(--at-meta-strong);
+}
+
+.copy h2 { margin: 0; max-width: 30ch; color: #fff; font: var(--at-title); letter-spacing: var(--at-title-tracking); text-wrap: balance; }
+.copy p { margin: 0; max-width: 60ch; color: rgb(255 255 255 / 0.86); font: var(--at-body); }
+.copy small { color: #fff; font: var(--at-meta); }
+.copy > div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+.primary { background: #fff !important; color: var(--g2) !important; }
+.primary:hover { background: rgb(255 255 255 / 0.9) !important; }
+.primary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* İstatistikler: kutusuz, ince dikey ayraçla ayrılan düz sütunlar (2026-12-07: bant içinde kart içinde kart kaldırıldı).
+   Sayı yalnız burada görünür (bantta büyük kahraman rakamı). */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px 0; margin: 0; }
+.band[data-layout="tiles"] .tiles { grid-template-columns: repeat(var(--tile-count, 4), minmax(0, 1fr)); }
+/* Başlıklı bantta dört istatistik 3 + 1 kırılmaz, 2 × 2 durur. */
+.band[data-layout="split"] .tiles[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tiles > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.26);
+  padding: 2px 16px;
+}
+.tiles dt { color: #fff; font: var(--at-meta-strong); }
+.tiles dd { margin: 0; color: #fff; font: var(--at-band-metric); letter-spacing: var(--at-metric-tracking); font-variant-numeric: tabular-nums; }
+.tiles small { overflow: hidden; color: #fff; font: var(--at-meta); text-overflow: ellipsis; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .primary { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .band[data-layout="tiles"] .tiles { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .band { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .tiles,
+  .band[data-layout="tiles"] .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles dd { font: var(--at-metric); letter-spacing: var(--at-metric-tracking); }
+}
+
+/* AI izi temizliği (2026-12-10): renkli yüzeyler düz tek tema rengidir; gradyan, ışık lekesi ve filigran yok. Renk yalnız tema moru ya da durum tonudur. */
+.band { background: var(--g1); }
+.band[data-tone="ocean"], .band[data-tone="slate"] { --g1: var(--tone-violet-1); }
+.watermark { display: none; }
+
+/* Renksiz bant (2026-12-10, kullanıcı referansı): renk yalnız dikkat (amber) ve risk (rose) durumunda kalır; nötr ve iyi durum beyaz karttır. */
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) { border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .eyebrow { border-color: var(--line); background: var(--surface-subtle); color: var(--ink-soft, var(--ink)); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .copy h2, .band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .copy small { color: var(--ink); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .copy p { color: var(--muted); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .primary { background: var(--primary) !important; color: var(--primary-foreground, #fff) !important; }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .primary:hover { background: var(--primary-hover) !important; }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .primary:focus-visible { outline-color: var(--ring); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles > div { border-left-color: var(--line); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles dt, .band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles small { color: var(--muted); }
+.band:is([data-tone="violet"],[data-tone="teal"],[data-tone="ocean"],[data-tone="slate"],[data-tone="midnight"]) .tiles dd { color: var(--ink); }

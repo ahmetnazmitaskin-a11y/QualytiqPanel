@@ -1,0 +1,64 @@
+/* Ana sayfa fırsat şeridi (2026-12-11): sabit yükseklikte koyu gradyan kart; her slayt kendi tonunu taşır ve yana
+   kayarak değişir. Tonlar yalnız mor ve siyah aileden. Solda metin ve düğme, sağda kartın tam ortasında büyük rakam;
+   altta ortada düşük kontrastlı sayfa göstergesi. */
+.offers {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(168px, 24vh, 220px);
+  margin: 0 auto clamp(16px, 2.4vh, 24px);
+  border-radius: var(--radius-card, 22px);
+  background: #121230;
+  color: #fff;
+  isolation: isolate;
+}
+.slide {
+  --offer-bg: linear-gradient(105deg, #121230 0%, #1c1b2b 45%, #3b2a7a 100%);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.42fr);
+  align-items: stretch;
+  background: var(--offer-bg);
+}
+.slide[data-tone="violet"] { --offer-bg: linear-gradient(120deg, #120d2c 0%, #2a2170 55%, #4b3fb0 100%); }
+.slide[data-tone="pro"] { --offer-bg: var(--plan-pro); }
+.slide[data-tone="ink"] { --offer-bg: linear-gradient(135deg, #0b0b14 0%, #1b1838 60%, #2d2463 100%); }
+.slide[data-tone="enterprise"] { --offer-bg: var(--plan-enterprise); }
+.copy { display: grid; align-content: center; gap: 12px; min-width: 0; padding: 24px 24px 44px 30px; }
+.badge { display: inline-flex; width: fit-content; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 8px; background: rgb(255 255 255 / 0.14); color: #fff; font: var(--at-meta-strong); }
+.text { max-width: 56ch; margin: 0; color: rgb(255 255 255 / 0.92); font: var(--at-body-strong, 500 16px/1.45 var(--font-ui)); text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.cta.cta { height: 38px; min-height: 38px; border-color: transparent; border-radius: 10px; padding-inline: 16px; background: #fff; color: #18181b; }
+.cta.cta:hover { background: rgb(255 255 255 / 0.9); }
+.cta.cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.price { display: block; margin: 0; color: rgb(255 255 255 / 0.74); font: var(--at-meta); }
+.price s { display: block; color: rgb(255 255 255 / 0.55); }
+.price b { color: #fff; font: var(--at-control); font-size: 17px; font-variant-numeric: tabular-nums; }
+/* Büyük rakam kartın tam dikey ortasında; sayfa göstergesi bunu kaydırmaz. */
+.figure { display: grid; align-content: center; justify-items: center; padding-right: 24px; text-align: center; }
+.figure span { color: rgb(255 255 255 / 0.86); font: 600 20px/1.2 var(--font-ui); }
+.figure b { color: #fff; font: 700 clamp(48px, 6vw, 76px)/1 var(--font-ui); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.pager { position: absolute; z-index: 1; bottom: 10px; left: 50%; display: inline-flex; align-items: center; gap: 0; padding: 2px; border-radius: 10px; background: rgb(255 255 255 / 0.08); color: rgb(255 255 255 / 0.8); font: var(--at-meta-strong); transform: translateX(-50%); }
+.pager span { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.pager button { width: 28px; min-width: 28px; height: 28px; min-height: 28px; border-radius: 8px; color: rgb(255 255 255 / 0.8); }
+.pager button:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.pager button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+@media (max-width: 760px) {
+  .offers { height: 236px; }
+  .slide { grid-template-columns: minmax(0, 1fr); }
+  .copy { padding: 20px 20px 52px; }
+  .text { -webkit-line-clamp: 3; }
+  .figure { display: none; }
+}
+/* Qubi paneli açıkken kart daralır: rakam sütunu küçülür, çok darda gizlenir. */
+.offers { container-type: inline-size; }
+@container (max-width: 820px) {
+  .slide { grid-template-columns: minmax(0, 1fr) minmax(150px, 0.36fr); }
+  .figure b { font-size: 48px; }
+  .figure span { font-size: 16px; }
+}
+@container (max-width: 600px) {
+  .slide { grid-template-columns: minmax(0, 1fr); }
+  .figure { display: none; }
+}

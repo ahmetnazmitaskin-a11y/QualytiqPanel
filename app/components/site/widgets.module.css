@@ -1,0 +1,29 @@
+/* Sitenin etkileşimli parçaları. Kaydırıcı ve sekmeler ortak odak halkasını kullanır; hareketler reduced-motion'da kapanır. */
+
+/* ----------------------------------------------------------- Kaydırıcı */
+
+/* -------------------------------------------------------------- ROI */
+
+/* --------------------------------------------------------- Karar gezgini */
+
+/* ----------------------------------------------------------- Motor şeması */
+@keyframes dash { to { stroke-dashoffset: -22; } }
+
+/* --------------------------------------------------------------- Halka */
+.ring { position: relative; width: 168px; height: 168px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ringTrack { fill: none; stroke: rgb(255 255 255 / 0.18); stroke-width: 9; }
+.ringValue { fill: none; stroke: var(--st-on-dark, #fff); stroke-linecap: round; stroke-width: 9; }
+.ringLabel { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ringLabel strong { color: var(--st-on-dark, #fff); font: var(--st-metric); letter-spacing: var(--st-metric-tracking); }
+.ringLabel small { color: rgb(255 255 255 / 0.8); font: var(--at-meta); }
+
+/* ---------------------------------------------------------- Sektör sekmeleri */
+
+/* --------------------------------------------------------- Birikme grafiği */
+
+/* --------------------------------------------------------- Platform birleşmesi */
+
+.never { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.never li { display: flex; align-items: center; gap: 10px; color: var(--st-on-dark, #fff); font: var(--st-body-sm); }
+.never svg { flex: none; color: rgb(255 255 255 / 0.8); }

@@ -1,0 +1,76 @@
+/* Risk kapısı (risk-gate.tsx): fiyat kartıyla aynı dil — tek beyaz kart, 1 px çizgi, pencere köşesi; solda metin ve konu
+   listesi, sağda tek yorumun kilitlenişi (düz yüzeyler, ton çipleri). Altında kanıt satırı. */
+
+.card {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 1.8vw, 24px); padding: clamp(24px, 3.6vw, 60px);
+  border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper);
+}
+.intro { display: grid; justify-items: start; gap: 22px; padding-right: clamp(0px, 2.4vw, 40px); }
+.intro > :first-child { margin-bottom: 0; }
+.never { display: grid; gap: 10px; }
+.never p { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font: var(--at-row); }
+.never p svg { color: var(--tone-rose-ink); }
+.never ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.never li { position: relative; padding-left: 18px; color: var(--ink-soft); font: var(--st-body-sm); }
+.never li::before { position: absolute; top: 0.6em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--tone-rose-line); content: ""; }
+.more { display: grid; }
+.moreButton { display: inline-flex; width: fit-content; min-height: 44px; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--tone-rose-ink); font: var(--at-meta-strong); cursor: pointer; }
+.moreButton::after { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; content: ""; transform: translateY(-2px) rotate(45deg); transition: transform 240ms var(--hx-ease); }
+.moreButton[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.moreButton:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.never .moreList { overflow: hidden; padding-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .moreButton::after { transition: none; } }
+
+/* Örnek */
+.demo { display: grid; gap: 14px; padding: clamp(18px, 2.2vw, 28px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface-subtle, #fafafb); }
+.demoHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font: var(--at-meta-strong); }
+.demoHead > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.demoHead svg { color: var(--primary); }
+.pager { display: inline-flex; gap: 5px; }
+.pager i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background-color 250ms ease, width 250ms ease; }
+.pager i[data-on] { width: 16px; border-radius: 999px; background: var(--primary); }
+
+.review { display: grid; gap: 10px; min-height: 148px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); background: var(--paper); }
+.reviewHead { display: flex; align-items: center; gap: 8px; }
+.reviewHead b { font: var(--at-row); }
+.review p { margin: 0; color: var(--ink); font: var(--st-body); }
+.review mark { padding: 0 2px; border-radius: 2px; background: transparent; color: inherit; transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease; }
+.review mark[data-on] { background: var(--tone-rose-soft); color: var(--tone-rose-ink); box-shadow: inset 0 -2px 0 var(--tone-rose-ink); }
+.status {
+  display: inline-flex; width: fit-content; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font: var(--at-meta-strong); transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+.status[data-locked] { border-color: var(--tone-rose-line); background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+
+.decision {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-inner, 14px); background: var(--paper);
+  transition: border-color 300ms ease;
+}
+.decision > i { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 12px; background: var(--tone-violet-soft); color: var(--primary); transition: background-color 300ms ease, color 300ms ease; }
+.decision span { display: grid; gap: 2px; min-width: 0; }
+.decision b { color: var(--ink); font: var(--at-row); }
+.decision small { color: var(--muted); font: var(--at-meta); }
+.decision[data-locked] { border-color: var(--tone-rose-line); }
+.decision[data-locked] > i { background: var(--tone-rose-soft); color: var(--tone-rose-ink); }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Kanıt */
+/* Kanıt: Qualytiq AI sayfasındaki "Sentetik iç test" kartıyla aynı deniz yeşili gradyan kart (halka + cam satırlar). */
+.none { display: inline-flex; align-items: center; gap: 8px; color: var(--st-on-dark, #fff); }
+/* Alt sıra iki kart: soldaki halka + yöntem, sağdaki üç sonuç. Sağ kart üstteki risk kapısı örneğiyle aynı sütunda, aynı genişliktedir. */
+.proof { align-self: stretch; align-content: stretch !important; gap: 18px; }
+.proofMain { display: flex; flex: 1; align-items: center; justify-content: center; }
+.stats { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 10px; height: 100%; margin: 0; }
+.stat { display: flex !important; align-items: center; justify-content: space-between; gap: 16px !important; padding: 14px 18px !important; }
+.stat dt { text-align: right; }
+.stats dd { margin: 0; color: var(--st-on-dark, #fff); font: var(--st-metric); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.stats dt { color: rgb(255 255 255 / 0.86); font: var(--st-body-sm); }
+.method { max-width: 90ch; margin: 0; color: rgb(255 255 255 / 0.78) !important; font: var(--at-meta) !important; }
+
+@media (max-width: 960px) { .card { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .card { border-radius: var(--radius-card, 22px); } }
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+  .pager i, .review mark, .status, .decision, .decision > i { transition: none; }
+}

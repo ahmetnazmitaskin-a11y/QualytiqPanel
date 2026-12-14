@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Çerçeveli kabuk: koyu menekşe-mürekkep üst bar sayfanın tamamını sarar;
+   kenar çubuğu ve çalışma alanı bu çerçevenin içinde yuvarlatılmış tek bir
+   pencere gibi durur. Belge kaydırması korunur: pencere köşeleri ve alt/sağ
+   kenar, sabit ve tıklamayı geçiren bir maske (gölge halkası) ile çizilir.
+   Bu dosya en son yüklenir; eski kabuk katmanlarının üstüne yazar.
+   ========================================================================== */
+
+:root {
+  /* Marka menekşesinin çok koyu mürekkep tonu: üst bar, kartlar ve kanvas tek paletten gelir. */
+  --shell-frame: #121230;
+  --shell-frame-raise: color-mix(in srgb, #ffffff 9%, var(--shell-frame));
+  --shell-frame-line: color-mix(in srgb, #ffffff 14%, var(--shell-frame));
+  --shell-frame-ink: #f4f4fb;
+  --shell-frame-muted: #c3c4e6;
+  --shell-gap: 8px;
+  --shell-radius: 20px;
+  --shell-side: color-mix(in srgb, var(--canvas) 84%, var(--tone-violet-line));
+}
+
+:is(html[data-theme="dark"], html.dark) {
+  /* Koyu tema nötr siyahtır (lacivert/mor değil): çerçeve saf siyah, kenar çubuğu #1e1e1e, kanvas #121212. */
+  --shell-frame: #000000;
+  --shell-frame-raise: #1a1a1a;
+  --shell-frame-line: #2a2a2a;
+  --shell-side: #1e1e1e;
+}
+
+/* ------------------------------------------------------------- Çerçeve */
+
+:root .dashboard-shell { background: var(--shell-frame); }
+:root .dashboard-shell .app-workspace { background: var(--canvas); }
+
+/* Pencere maskesi: içi saydam, dışı çerçeve rengi. Popover/menü (z 50) ve
+   kenar çubuğunun (z 60) altında, sayfa içeriğinin üstünde kalır. */
+:root .dashboard-shell::after {
+  position: fixed;
+  z-index: 48;
+  inset: var(--ql-header-height) var(--shell-gap) var(--shell-gap) calc(var(--shell-gap) + var(--ql-sidebar-width));
+  border-radius: 0 var(--shell-radius) var(--shell-radius) 0;
+  box-shadow: 0 0 0 100vmax var(--shell-frame);
+  content: "";
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- Üst bar */
+
+:root .dashboard-shell:is(.theme-light, .theme-dark) .app-header {
+  /* Çubuğun içindeki ortak bileşenler koyu zemine göre okunur. */
+  --ink: var(--shell-frame-ink);
+  --ink-2: var(--shell-frame-ink);
+  --text-secondary: var(--shell-frame-muted);
+  --muted: var(--shell-frame-muted);
+  --text-muted: var(--shell-frame-muted);
+  --line: var(--shell-frame-line);
+  --line-soft: var(--shell-frame-line);
+  --paper: var(--shell-frame-raise);
+  --canvas: var(--shell-frame-raise);
+  --surface: var(--shell-frame-raise);
+  --surface-hover: var(--shell-frame-raise);
+  --ring: #c4c5f0;
+  border-bottom: 0;
+  /* Sağdaki profil öğesinin görünen ucu (ok ikonu) pencere kenarından logo ile aynı 12 px içeride durur;
+     butonun kendi iç dolgusu (~5 px) bu yüzden sağ dolgudan düşülür. */
+  padding-inline-end: 13px;
+  background: var(--shell-frame);
+  color: var(--shell-frame-ink);
+}
+
+:root .dashboard-shell .app-header .brand-logo-crop .brand-logo-light { display: none; }
+:root .dashboard-shell .app-header .brand-logo-crop .brand-logo-dark { display: block; }
+
+:root .dashboard-shell .app-header :is(.help-button, .header-search-trigger, .notification-button, .header-profile-trigger, .mobile-menu) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--shell-frame-ink);
+}
+
+:root .dashboard-shell .app-header :is(.help-button, .header-search-trigger, .notification-button, .header-profile-trigger, .mobile-menu):hover,
+:root .dashboard-shell .app-header :is(.header-profile-trigger, .header-search-trigger)[aria-expanded="true"] {
+  background: var(--shell-frame-raise);
+  color: #ffffff;
+}
+
+:root .dashboard-shell .app-header :is(button, a):focus-visible { outline: 2px solid #c4c5f0; outline-offset: 2px; }
+:root .dashboard-shell .app-header :is(svg, .header-profile-trigger strong) { color: inherit; }
+:root .dashboard-shell .app-header .header-profile-trigger small { color: var(--shell-frame-muted); }
+:root .dashboard-shell .app-header .notification-count { box-shadow: 0 0 0 2px var(--shell-frame); }
+
+/* ------------------------------------------------------------- Kenar çubuğu */
+
+:root .dashboard-shell .sidebar {
+  inset: var(--ql-header-height) auto var(--shell-gap) var(--shell-gap);
+  height: auto;
+  border: 0;
+  border-radius: var(--shell-radius) 0 0 var(--shell-radius);
+  background: var(--shell-side);
+}
+
+:root .dashboard-shell .app-workspace {
+  min-height: calc(100dvh - var(--ql-header-height) - var(--shell-gap));
+  margin: 0 var(--shell-gap) var(--shell-gap) calc(var(--ql-sidebar-width) + var(--shell-gap));
+}
+
+/* Menü ögeleri: app/sidebar.css */
+
+/* ------------------------------------------------------------- Dar ekran */
+
+@media (max-width: 1050px) {
+  :root .dashboard-shell::after { left: var(--shell-gap); border-radius: var(--shell-radius); }
+  :root .dashboard-shell .app-workspace { margin-left: var(--shell-gap); }
+}
+
+@media (max-width: 760px) {
+  :root { --shell-gap: 0px; --shell-radius: 16px; }
+  :root .dashboard-shell::after { border-radius: var(--shell-radius) var(--shell-radius) 0 0; }
+}
+
+/* Pencere içi boşluk her kenarda eşittir: üst dolgu yan gutter ile aynıdır (--dashboard-gutter).
+   Ana sayfa tek ekrana sığar; alt dolgu da aynıdır (home-overview.module.css yüksekliği buna göre hesaplar). */
+:root .dashboard-shell .page-frame { padding-top: var(--dashboard-gutter); }
+:root .dashboard-shell .page-frame[data-page="overview"] { padding-block: var(--dashboard-gutter); }
+@media (max-width: 760px) { :root .dashboard-shell .page-frame[data-page="overview"] { padding-block: 16px 32px; } }
+
+
+/* Ferah içerik alanı (2026-12-10, kullanıcı referansı): içerik kenar çubuğuna ve pencere kenarına yapışmaz.
+   Yan boşluk ekranla büyür, içerik okunur bir en geniş ölçüde ortalanır. */
+:root { --dashboard-gutter: clamp(24px, 4.6vw, 80px); --dashboard-max-width: 1320px; }
+@media (max-width: 1180px) { :root { --dashboard-gutter: 28px; } }
+@media (max-width: 760px) { :root { --dashboard-gutter: 16px; } }
+:root .dashboard-shell .page-frame { width: min(100%, calc(var(--dashboard-max-width) + 2 * var(--dashboard-gutter))); padding-top: clamp(28px, 3.2vw, 48px); }
+/* Şirket ayarları: kendi menüsü ana kenar çubuğuna yaslanır; çerçeve dolgusu ve ortalama sayfanın içindedir. */
+@media (min-width: 1051px) {
+  :root .dashboard-shell .page-frame[data-page="settings"] { width: 100%; max-width: none; margin: 0; padding: 0; }
+}
+
+/* ------------------------------------------------------------- Simge şeridi (Şirket ayarları, 2026-12-10)
+   Ayarlar açıkken ana menü 72 px simge şeridine küçülür: etiketler, kategori adları, alt sayfalar ve sayaç gizlenir,
+   kategoriler ince çizgiyle ayrılır; ikonun adı fare üzerindeyken başlık ipucunda, ekran okuyucuda erişilebilir adda kalır. */
+@media (min-width: 1051px) {
+  :root .dashboard-shell[data-rail] { --ql-sidebar-width: 72px; }
+  :root .dashboard-shell[data-rail] .sidebar { width: var(--ql-sidebar-width); overflow: hidden auto; }
+  :root .dashboard-shell[data-rail] .sidebar .sidebar-navigation { padding: 12px 10px; }
+  :root .dashboard-shell[data-rail] .sidebar .sidebar-category + .sidebar-category { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  :root .dashboard-shell[data-rail] .sidebar .sidebar-category > p,
+  :root .dashboard-shell[data-rail] .sidebar .ql-nav-children-motion,
+  :root .dashboard-shell[data-rail] .sidebar .ql-nav-button b,
+  :root .dashboard-shell[data-rail] .sidebar .ql-nav-button .ql-nav-lock-wrap { display: none; }
+  :root .dashboard-shell[data-rail] .sidebar .ql-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root .dashboard-shell[data-rail] .sidebar :is(.sidebar-navigation, .sidebar-bottom) .ql-nav-button > a,
+  :root .dashboard-shell[data-rail] .sidebar :is(.sidebar-navigation, .sidebar-bottom) .ql-nav-button { justify-content: center; width: 52px; min-height: 44px; margin-inline: auto; padding: 0; }
+  :root .dashboard-shell[data-rail] .sidebar .sidebar-bottom { padding: 10px; }
+}
+@media (min-width: 1051px) {
+  :root .dashboard-shell[data-rail] .sidebar .sidebar-bottom .ql-nav-button.ql-nav-help { min-height: 44px; border: 0; background: transparent; }
+}
+
+/* ------------------------------------------------------------- Qubi paneli (2026-12-11)
+   Kenar çubuğundaki Qubi düğmesiyle sağdan açılır: masaüstünde çalışma penceresi sola kayarak yer açar ve panel
+   çerçevenin içinde ayrı, yuvarlak bir pencere olur; dar ekranda pencerenin üstüne biner. Esc kapatır. */
+/* --qubi-w kayıtlı uzunluktur ve kendisi canlandırılır: çalışma alanı, çerçeve maskesi ve bandın boşluğa inen uzantısı
+   aynı değeri okuduğu için kare kare birlikte kayar (2026-12-14). */
+@property --qubi-w { syntax: "<length>"; inherits: true; initial-value: 0px; }
+:root .dashboard-shell { --qubi-w: 0px; }
+@media (min-width: 1051px) {
+  :root .dashboard-shell { transition: --qubi-w 360ms cubic-bezier(0.32, 0.72, 0, 1); }
+  :root .dashboard-shell[data-qubi] { --qubi-w: calc(min(420px, 34vw) + var(--shell-gap)); }
+  :root .dashboard-shell .app-workspace { margin-right: calc(var(--shell-gap) + var(--qubi-w)); }
+  :root .dashboard-shell::after { right: calc(var(--shell-gap) + var(--qubi-w)); }
+}
+:root .dashboard-shell .qubi-panel {
+  position: fixed;
+  z-index: 55;
+  top: var(--ql-header-height);
+  right: var(--shell-gap);
+  bottom: var(--shell-gap);
+  display: flex;
+  width: min(420px, 34vw);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--shell-radius);
+  background: var(--canvas);
+}
+:root .dashboard-shell .qubi-panel > section { flex: 1; }
+@media (max-width: 1050px) {
+  :root .dashboard-shell .qubi-panel { left: var(--shell-gap); width: auto; box-shadow: 0 24px 64px rgb(15 23 42 / 0.24); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .dashboard-shell { transition: none; }
+}
+
+/* Kenar çubuğundaki Qubi kartı (2026-12-11, kullanıcı referansı): beyaz, yumuşak kenarlı geniş kapsül; solda maskot, yanında "Qubi'ye sor". */
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-qubi { padding: 12px 12px 0; }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-qubi-button {
+  display: flex;
+  width: 100%;
+  height: 54px;
+  min-height: 54px;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(16 16 40 / 0.04);
+  color: var(--ink);
+  font: var(--at-control);
+  text-align: left;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-qubi-button:hover,
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-qubi-button[aria-expanded="true"] { border-color: color-mix(in srgb, var(--primary) 30%, var(--line)); background: var(--paper); color: var(--ink); box-shadow: 0 4px 14px -8px rgb(76 47 176 / 0.45); }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-qubi-button .ql-nav-label { font: var(--at-control); }
+:root :is(.sidebar, .ql-sidebar-drawer) .ql-qubi-mark { display: grid; width: 32px; height: 32px; flex: none; place-items: center; }
+:root :is(.sidebar, .ql-sidebar-drawer) .sidebar-qubi + .sidebar-navigation { padding-top: 10px; }
+@media (min-width: 1051px) {
+  :root .dashboard-shell[data-rail] .sidebar .sidebar-qubi { padding: 12px 10px 0; }
+  :root .dashboard-shell[data-rail] .sidebar .ql-qubi-button { justify-content: center; width: 52px; margin-inline: auto; padding: 0; border-radius: 16px; }
+}
+
+/* ------------------------------------------------------------- Kampanya bandı (2026-12-11)
+   Logonun yanından hesap alanına kadar: mor gradyan şerit; solda davet çipi, ortada indirim kapsülü ve geri sayım. */
+:root .dashboard-shell .app-header .header-promo {
+  /* Kart değil: üst barla birleşik şerit; barın tam yüksekliğini kaplar, iki ucu bar rengine solar. */
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: var(--ql-header-height);
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  gap: 12px;
+  margin: 0;
+  padding: 0 clamp(32px, 5%, 80px);
+  border-radius: 0;
+  background: linear-gradient(90deg, #2a2170 0%, #4b3fb0 38%, #6a4fd0 62%, #3b2a7a 100%);
+  color: #fff;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  /* Maske kutunun dışına da uygulanır (yatay döşenir): Qubi boşluğuna inen ::after bandın kenar solmasını paylaşır. */
+  mask-clip: no-clip;
+  /* Tek parça, uzantıyı da kapsayan maske: döşeme birleşiminde ince koyu çizgi oluşmaz. */
+  -webkit-mask-size: 100% 320px;
+  mask-size: 100% 320px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+:root .dashboard-shell .app-header .header-promo a { color: #fff; text-decoration: none; }
+:root .dashboard-shell .app-header .header-promo a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Davet çipi: logonun hemen yanında, siyah → mor premium gradyan; ince parlak kenar. */
+:root .dashboard-shell .app-header .header-promo-invite {
+  display: inline-flex;
+  height: 34px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 0 14px 0 12px;
+  border: 1px solid rgb(167 139 250 / 0.35);
+  border-radius: 10px;
+  background: linear-gradient(120deg, #0b0b14 0%, #1d1440 45%, #4c2fb0 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 4px 14px -6px rgb(76 47 176 / 0.6);
+  color: #fff;
+  font: var(--at-meta-strong);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 160ms var(--ease-out);
+}
+:root .dashboard-shell .app-header .header-promo-invite svg { color: #c4b5fd; }
+:root .dashboard-shell .app-header .header-promo-invite:hover { filter: brightness(1.15); }
+:root .dashboard-shell .app-header .header-promo-invite:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+:root .dashboard-shell .app-header .header-brand-group { display: flex; align-items: center; }
+@media (max-width: 1050px) { :root .dashboard-shell .app-header .header-promo-invite { display: none; } }
+:root .dashboard-shell .app-header .header-promo-offer {
+  position: absolute;
+  left: 50%;
+  display: inline-flex;
+  max-width: calc(100% - 420px);
+  height: 34px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 4px;
+  border-radius: 10px;
+  background: rgb(10 8 30 / 0.32);
+  font: var(--at-meta);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background-color 160ms var(--ease-out);
+}
+:root .dashboard-shell .app-header .header-promo-offer:hover { background: rgb(10 8 30 / 0.46); }
+:root .dashboard-shell .app-header .header-promo-offer b { padding: 3px 8px; border-radius: 7px; background: #fff; color: #2a2170; font: var(--at-meta-strong); letter-spacing: 0.02em; }
+:root .dashboard-shell .app-header .header-promo-offer span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:root .dashboard-shell .app-header .header-promo-offer time { font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+:root .dashboard-shell .app-header .header-promo svg { flex: none; color: currentColor; }
+@media (max-width: 1280px) { :root .dashboard-shell .app-header .header-promo-offer span { display: none; } }
+@media (max-width: 1050px) { :root .dashboard-shell .app-header .header-promo { display: none; } }
+@media (prefers-reduced-motion: reduce) { :root .dashboard-shell .app-header .header-promo :is(a) { transition: none; } }
+
+/* ------------------------------------------------------------- Arama paleti — site teması (2026-12-11)
+   Arama satırı beyaz (mor bant yok, 2026-12-11); arka plan çok bulanık; seçili satır marka menekşesinde (mavi yok); kart köşesi ve kısayol tuşları ortak. */
+:root .command-palette .command-palette-content > .fixed.inset-0 { background: rgb(18 18 30 / 0.08); -webkit-backdrop-filter: blur(0.75px); backdrop-filter: blur(0.75px); }
+:root .command-palette .max-w-xl { overflow: hidden; border: 1px solid color-mix(in srgb, var(--shell-frame) 16%, var(--line)); border-radius: var(--radius-card, 22px); }
+:root .command-palette #command-palette-search-input { background: transparent; font: var(--at-input, var(--at-body)); }
+:root .command-palette h4 { color: var(--muted); }
+:root .command-palette .command-palette-list-item { border-radius: var(--radius-inner, 14px); }
+:root .command-palette .command-palette-list-item.bg-gray-200\/50,
+:root .command-palette .command-palette-list-item:focus,
+:root .command-palette .command-palette-list-item:hover { background: var(--primary-soft); color: var(--primary); }
+:root .command-palette .command-palette-list-item.bg-gray-200\/50 svg,
+:root .command-palette .command-palette-list-item:focus svg,
+:root .command-palette .command-palette-list-item:hover svg { color: var(--primary); }
+:root .command-palette .ql-command-footer { padding-inline: 18px; background: var(--canvas); color: var(--muted); }
+:root .command-palette .ql-command-footer kbd { min-width: 22px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink-soft); font: var(--at-meta-strong); text-align: center; }
+@media (min-width: 1051px) {
+  :root .dashboard-shell .app-header { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0; }
+  :root .dashboard-shell .app-header .header-promo { grid-column: 2; grid-row: 1; margin-inline: 0; align-self: stretch; }
+  :root .dashboard-shell .app-header .header-actions { grid-column: 3; grid-row: 1; }
+}
+
+/* Kaydırılmaz ana sayfa (2026-12-11): masaüstünde sayfa çerçevesi görünüm yüksekliğine sabitlenir; uyarı bandı (deneme bitti vb.)
+   varsa ana sayfa kalan yüksekliği alır. Dar/kısa ekranda normal kaydırmalı akış. */
+@media (min-width: 1051px) and (min-height: 640px) {
+  :root .dashboard-shell .page-frame:has(> [data-home-page]) {
+    display: flex;
+    height: calc(100dvh - var(--ql-header-height, 64px) - 8px);
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+    padding-block: clamp(16px, 2.6vh, 28px);
+  }
+  :root .dashboard-shell .page-frame:has(> [data-home-page]) > * { margin-block: 0; }
+  :root .dashboard-shell .page-frame:has(> [data-home-page]) > [data-home-page] { height: auto; flex: 1; min-height: 0; }
+}
+
+/* Panel buton köşesi (2026-12-11): site-base.css kökteki tokenı yeniden tanımladığı için panel kapsamında sabitlenir. */
+:root .dashboard-shell, :root .ql-sidebar-drawer, :root [data-radix-popper-content-wrapper], :root .command-palette { --radius-button: 10px; }
+
+/* Qubi açıkken mor bandın devamı (2026-12-14, kullanıcı kararı): ayrı renk değil, bandın KENDİSİ aşağı uzar.
+   Bandın ::after'ı aynı kutu genişliğinde, aynı yatay gradyanla çizilir ve bandın kenar maskesini (yatay, döşenir) paylaşır;
+   bu yüzden renk dikişsiz devam eder. Kendi maskesi onu yalnız çalışma alanı ile Qubi paneli arasındaki boşluğa ve iki kartın
+   yuvarlak üst köşelerinin dışındaki kamalara indirger; üstüne binen dikey katman aşağı doğru çerçeve rengine soldurur.
+   --qubi-seam-x (boşluk kamasının banda göre solu) header-promo.tsx'te ölçülür. Panelle birlikte 360 ms'de belirir. */
+@media (min-width: 1051px) {
+  :root .dashboard-shell .app-header .header-promo::after {
+    --r: var(--shell-radius);
+    /* Kamanın solu = çalışma alanının (o anki) sağ kenarı − yarıçap; --qubi-w ile birlikte kayar. */
+    --qubi-seam-x: calc(var(--qubi-band-end, 0px) - var(--shell-gap) - var(--qubi-w) - var(--r));
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: 221px;
+    background:
+      linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--shell-frame) 55%, transparent) 45%, var(--shell-frame) 100%),
+      linear-gradient(90deg, #2a2170 0%, #4b3fb0 38%, #6a4fd0 62%, #3b2a7a 100%);
+    -webkit-mask:
+      linear-gradient(#000, #000) calc(var(--qubi-seam-x, -999px) + var(--r)) 0 / var(--shell-gap) 100% no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)) var(--qubi-seam-x, -999px) 0 / var(--r) var(--r) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)) calc(var(--qubi-seam-x, -999px) + var(--r) + var(--shell-gap)) 0 / var(--r) var(--r) no-repeat;
+    mask:
+      linear-gradient(#000, #000) calc(var(--qubi-seam-x, -999px) + var(--r)) 0 / var(--shell-gap) 100% no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)) var(--qubi-seam-x, -999px) 0 / var(--r) var(--r) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)) calc(var(--qubi-seam-x, -999px) + var(--r) + var(--shell-gap)) 0 / var(--r) var(--r) no-repeat;
+    /* Solma yok: açılışta hemen görünür ve kenarla birlikte kayar; kapanışta kenarla sağa kayar, kayma bitince gizlenir. */
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 360ms;
+  }
+  :root .dashboard-shell[data-qubi] .app-header .header-promo::after { visibility: visible; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .dashboard-shell .app-header .header-promo::after { transition: none; }
+}

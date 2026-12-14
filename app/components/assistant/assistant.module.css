@@ -1,0 +1,346 @@
+/* Qualytiq AI — tek sütun, minimal sohbet yüzeyi. Ortak tokenlar; yalnız yazma alanı yüzeydir. */
+
+.page {
+  --column: min(760px, 100%);
+  display: flex;
+  height: calc(100dvh - var(--ql-header-height, 76px) - 40px);
+  min-height: 480px;
+  flex-direction: column;
+}
+
+.header,
+.welcome,
+.message,
+.dock { width: var(--column); margin-inline: auto; }
+
+/* ---------- Başlık ---------- */
+
+.header {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.identity { display: flex; align-items: center; gap: 10px; }
+.identityText { display: grid; gap: 1px; }
+.headerActions { display: flex; align-items: center; gap: 2px; }
+.identity .identityName { margin: 0; color: var(--ink); font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+
+.botMark,
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.botMark { width: 32px; height: 32px; background: transparent; } /* Qubi maskotu kendi zeminini taşır. */
+
+.live { color: var(--muted); font: var(--at-meta); }
+
+/* ---------- Mesaj akışı ---------- */
+
+.thread {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px 4px 28px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.page[data-empty] .thread { flex: 0 0 auto; margin-top: auto; overflow: visible; }
+.page[data-empty] .dock { margin-bottom: auto; }
+
+.welcome { display: grid; gap: 8px; text-align: center; }
+.welcome h1,
+.welcome h2 { margin: 0; color: var(--ink); font: var(--at-title); letter-spacing: var(--at-title-tracking); }
+.welcome p { max-width: 52ch; margin: 0 auto; color: var(--muted); font: var(--at-body); }
+
+.message { display: flex; gap: 12px; }
+.message[data-role="user"] { justify-content: flex-end; }
+.avatar { width: 28px; height: 28px; margin-top: 1px; border-radius: 8px; }
+.message[data-error] .avatar { background: var(--danger-bg); color: var(--danger-text); }
+
+.bubbleWrap { display: grid; min-width: 0; gap: 4px; }
+.message[data-role="user"] .bubbleWrap { max-width: 78%; justify-items: end; }
+
+.bubble { color: var(--ink); font: 400 15px/24px var(--at-font); overflow-wrap: anywhere; }
+.message[data-role="user"] .bubble {
+  padding: 10px 16px;
+  border-radius: 14px 14px 4px 14px;
+  background: color-mix(in srgb, var(--primary) 9%, var(--paper));
+  white-space: pre-wrap;
+}
+.message[data-role="user"] .bubble p { margin: 0; }
+.message[data-role="assistant"] .bubble { padding-top: 2px; }
+.message[data-error] .bubble { color: var(--danger-text); }
+
+.rich { display: grid; gap: 10px; }
+.rich p { margin: 0; }
+.rich ul,
+.rich ol { display: grid; gap: 4px; margin: 0; padding-left: 20px; list-style: disc; }
+.rich ol { list-style: decimal; }
+.rich li::marker { color: var(--muted); }
+.rich li[data-depth] { margin-left: 18px; list-style: circle; }
+.rich strong { font-weight: 600; }
+.rich code { padding: 1px 5px; border-radius: 6px; background: var(--surface-subtle); font: var(--at-body); }
+.richHeading { font-weight: 600; }
+
+.actions { display: grid; justify-items: start; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.actions li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.actionResult {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font: var(--at-meta-strong);
+}
+.actions li[data-done] .actionResult { background: var(--success-bg); color: var(--success-text); }
+.undo { color: var(--primary); }
+
+/* Yanıt altındaki yönlendirme butonları (suggest_links): ortak Button, 44 px hedef ve kontrol tipografisi. */
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.links button svg { color: var(--primary); }
+
+/* Kopyala / Tekrar dene satırı: ortak Button, 44 px hedef; metin rengi tam okunur. */
+.meta { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -12px; }
+.usage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0;
+  color: var(--muted);
+  font: var(--at-meta);
+  font-variant-numeric: tabular-nums;
+}
+.usage span:first-child { color: var(--ink-soft); font-weight: 600; }
+.copy { color: var(--ink-soft); }
+.copy[data-failed] { color: var(--danger-text); }
+
+.typing { display: flex; align-items: center; gap: 5px; height: 28px; }
+.typing span { width: 7px; height: 7px; border-radius: 999px; background: var(--primary); opacity: 0.35; animation: typingDot 1.1s ease-in-out infinite; }
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typingDot { 40% { opacity: 1; transform: translateY(-3px); } }
+
+.spin { animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Alt yazma alanı ---------- */
+
+.dock { display: grid; gap: 10px; padding-bottom: 4px; }
+
+.suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* Öneriler ortak Button'dır (44 px, kontrol tipografisi); yalnız uzun metin satıra kırılır. */
+.suggestions button { height: auto; padding-block: 10px; white-space: normal; text-align: center; }
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner, 14px);
+  background: var(--paper);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.composer:focus-within { border-color: color-mix(in srgb, var(--primary) 55%, var(--line)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent); }
+.composer textarea {
+  min-height: 28px;
+  max-height: 200px;
+  flex: 1;
+  align-self: center;
+  padding: 8px 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: var(--at-body);
+  resize: none;
+  field-sizing: content;
+}
+.composer textarea:focus-visible { outline: none !important; }
+.composer button { flex: none; }
+.composerIcon { flex: none; align-self: center; color: var(--primary); }
+
+.disclaimer { margin: 0; color: var(--muted); font: var(--at-meta); text-align: center; }
+.disclaimer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Yardım merkezi canlı destek penceresi ---------- */
+.page[data-variant="widget"] { --column: 100%; height: 100%; min-height: 0; }
+.page[data-variant="widget"] .header { min-height: 64px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line-soft); }
+.page[data-variant="widget"] .thread { gap: 18px; padding: 16px 16px 20px; }
+.page[data-variant="widget"] .dock { padding: 12px 14px 12px; border-top: 1px solid var(--line-soft); }
+.page[data-variant="widget"][data-empty] .thread { margin-top: 0; }
+.page[data-variant="widget"][data-empty] .dock { margin-bottom: 0; margin-top: auto; }
+.page[data-variant="widget"] .welcome { padding: 18px 4px 0; text-align: left; }
+.page[data-variant="widget"] .welcome h2 { font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+.page[data-variant="widget"] .welcome p { margin: 0; }
+.page[data-variant="widget"] .suggestions { justify-content: flex-start; }
+.page[data-variant="widget"] .bubble { font: var(--at-body); }
+.page[data-variant="widget"] .usage { display: none; }
+.page[data-variant="widget"] .message[data-role="user"] .bubbleWrap { max-width: 86%; }
+
+@media (max-width: 760px) {
+  .page { height: calc(100dvh - var(--ql-header-height, 68px) - 24px); }
+  .message[data-role="user"] .bubbleWrap { max-width: 88%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing span,
+  .spin { animation: none; }
+  .typing span { opacity: 0.7; }
+  .composer { transition: none; }
+}
+
+/* Sohbet başlığı: panelden ana sayfaya dönüş. */
+.homeButton { margin-inline-start: -12px; color: var(--ink-soft); }
+
+/* İzin ekranı: ilk sohbetten önce iki zorunlu onay. */
+.consent { display: grid; width: min(100%, 560px); gap: 14px; margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface); }
+.consent h2 { margin: 0; color: var(--ink); font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+.consent > p { margin: 0; color: var(--ink-soft); font: var(--at-body); }
+.consentIcon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--primary-soft); color: var(--primary); }
+.consent > p.consentQueued { padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); font: var(--at-meta); }
+.consentRow { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 10px; min-height: 44px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink-soft); font: var(--at-body); }
+.consentRow label { color: var(--ink-soft); font: var(--at-body); cursor: pointer; }
+.consentRow a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.consentRow a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.consent > button { justify-self: start; }
+.page[data-variant="widget"] .consent { width: 100%; padding: 16px; border: 0; }
+
+/* Sade sohbet: sayfa ve ana sayfa içi görünümde kimlik bloğu ve mesaj simgesi yok; bekleme sırasında
+   tek nötr "Yanıt hazırlanıyor…" satırı gösterilir. */
+.headerSpacer { flex: 1; }
+.page:not([data-variant="widget"]) .avatar,
+.page[data-inline] .avatar { display: none; }
+.page[data-inline] .header { min-height: 56px; padding: 8px 8px 0 16px; border-bottom: 0; }
+.page[data-inline] .thread { padding-inline: clamp(16px, 4vw, 48px); }
+.page[data-inline] .dock { padding: 12px clamp(16px, 4vw, 48px) 16px; border-top: 0; }
+
+.thinking { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; color: var(--ink-soft); font: var(--at-body); }
+.thinkingStars { position: relative; width: 34px; height: 16px; flex: none; }
+.thinkingStar { position: absolute; top: 1px; left: 0; width: 14px; height: 14px; fill: var(--primary); opacity: 0; animation: thinkingStar 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.thinkingStar + .thinkingStar { animation-delay: 0.8s; }
+@keyframes thinkingStar {
+  0% { opacity: 0; transform: translateX(0) scale(0.4) rotate(0deg); }
+  30% { opacity: 1; transform: translateX(7px) scale(1) rotate(45deg); }
+  70% { opacity: 1; transform: translateX(14px) scale(0.9) rotate(90deg); }
+  100% { opacity: 0; transform: translateX(20px) scale(0.4) rotate(135deg); }
+}
+.thinkingText { display: inline-grid; overflow: hidden; }
+.thinkingText > span { grid-area: 1 / 1; white-space: nowrap; }
+@keyframes thinkingPulse { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .thinkingStar { animation: none; opacity: 0.85; }
+  .thinkingStar + .thinkingStar { left: 16px; opacity: 0.5; }
+}
+
+/* Onay bekleyen eylem (2026-12-08): Qubi hesabı değiştiren işlemi kendiliğinden yapmaz; kart içinde Onayla / Vazgeç. */
+.actions li.actionConfirm { display: grid; gap: 10px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.actionAsk { display: inline-flex; align-items: flex-start; gap: 8px; color: var(--ink); font: var(--at-meta-strong); }
+.actionAsk svg { flex: none; margin-top: 2px; color: var(--primary); }
+.actionButtons { display: flex; flex-wrap: wrap; gap: 6px; }
+.actions li[data-declined] .actionResult { background: var(--surface-subtle); color: var(--muted); }
+
+/* ---------- Qubi paneli (2026-12-11): kenar çubuğundaki Qubi düğmesiyle sağdan açılır ----------
+   Başlık: solda kapsül içinde Yeni sohbet, ortada maskot ve ad etiketi, sağda kapsül içinde tam ekran ve kapat.
+   Akış panel içinde kayar; yazma alanı altta, yuvarlak ve geniş. */
+.page[data-variant="panel"] { --column: 100%; height: 100%; min-height: 0; }
+.panelHeader { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 12px 8px; border-bottom: 1px solid var(--line-soft, var(--line)); }
+.panelHeader > .pill:last-child { justify-self: end; }
+.pill { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; }
+.pill button { width: 32px; height: 32px; border-radius: 10px; color: var(--ink-soft); }
+.pill button:hover { color: var(--ink); }
+.panelIdentity { display: inline-flex; align-items: center; gap: 8px; }
+.panelMark { display: grid; width: 30px; height: 30px; place-items: center; }
+.panelName { color: var(--ink); font: var(--at-body); }
+.historyMenu { min-width: 240px; max-width: 300px; padding: 6px; border-radius: 12px; }
+.historyLabel { padding: 4px 8px 6px; color: var(--muted); font: var(--at-meta); }
+.historyItem { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; border-radius: 8px; font: var(--at-meta); }
+.historyItem span { overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.historyItem small { color: var(--muted); font: var(--at-meta); }
+.historyItem[data-current] { background: var(--primary-soft); }
+.page[data-variant="panel"] .thread { gap: 18px; padding: 12px 18px 16px; }
+.page[data-variant="panel"][data-empty] .thread { margin-top: auto; }
+.page[data-variant="panel"] .welcome { text-align: left; padding-inline: 2px; }
+.page[data-variant="panel"] .welcome h2 { font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+.page[data-variant="panel"] .suggestions { justify-content: flex-start; }
+.page[data-variant="panel"] .bubble { font: var(--at-body); }
+.page[data-variant="panel"] .avatar { display: none; }
+.page[data-variant="panel"] .message[data-role="user"] .bubbleWrap { max-width: 86%; }
+.page[data-variant="panel"] .message[data-role="user"] .bubble { border-radius: 14px; background: var(--surface-subtle, #f1f1f4); color: var(--ink); }
+.page[data-variant="panel"] .dock { padding: 8px 12px 12px; }
+/* Yazma alanı (2026-12-11): her zaman panelin en altında, ince tek satır; akış üstte kendi içinde kayar. */
+.page[data-variant="panel"] { display: flex; flex-direction: column; }
+.page[data-variant="panel"] .thread { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.page[data-variant="panel"] .dock, .page[data-variant="panel"][data-empty] .dock { flex: none; margin: auto 0 0; position: relative; z-index: 1; background: var(--paper); }
+.page[data-variant="panel"] .composer { min-height: 46px; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; border-radius: 12px; }
+.page[data-variant="panel"] .composer textarea { min-height: 22px; max-height: 120px; flex: 1; align-self: center; padding: 8px 0; line-height: 20px; }
+.page[data-variant="panel"] .composerIcon { align-self: center; margin: 0; }
+.page[data-variant="panel"] .composer button { width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 10px; }
+.panelHeader > .pill:first-child { justify-self: start; }
+
+/* Boş sohbet (2026-12-11 · 4): karşılama ve 4 öneri kartı ekranın ortasında; yazma alanı en altta. Destek balonu (widget) eski düzende. */
+.page:not([data-variant="widget"])[data-empty] .thread { flex: 1 1 auto; justify-content: center; margin-top: 0; overflow-y: auto; }
+.page:not([data-variant="widget"])[data-empty] .dock { margin: auto 0 0; }
+.page:not([data-variant="widget"])[data-empty] .welcome { text-align: center; }
+.suggestionCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 640px; margin: 4px auto 0; }
+.suggestionCard { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 76px; padding: 14px 14px 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper, #fff); color: var(--ink); font: var(--at-control); text-align: left; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.suggestionCard svg { flex: none; margin-top: 2px; color: var(--muted); transition: color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.suggestionCard:hover:not(:disabled) { border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); background: var(--primary-soft); }
+.suggestionCard:hover:not(:disabled) svg { color: var(--primary); transform: translate(1px, -1px); }
+.suggestionCard:active:not(:disabled) { transform: scale(0.98); }
+.suggestionCard:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.suggestionCard:disabled { cursor: not-allowed; opacity: 0.6; }
+.page[data-variant="panel"] .suggestionCard { min-height: 68px; padding: 12px; font: var(--at-meta-strong, var(--at-control)); }
+/* Uyarı satırı tek satır: sığmazsa kısalır. */
+.page:not([data-variant="widget"]) .disclaimer { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .suggestionCard, .suggestionCard svg { transition: none; } .suggestionCard:active:not(:disabled) { transform: none; } }
+
+/* Boş sohbet (2026-12-14, kullanıcı kararı): ortada büyük Qubi ve selam; öneriler yazma alanının üstünde yatay kaydırmalı şerit. */
+.welcomeQubi { display: block; margin: 0 auto 14px; }
+.page:not([data-variant="widget"]) .welcome { text-align: center; }
+.page[data-variant="panel"][data-empty] .thread { flex: 1 1 auto; margin-top: 0; justify-content: center; }
+.page[data-variant="panel"][data-empty] .welcome { text-align: center; padding-inline: 12px; }
+.page[data-variant="panel"][data-empty] .welcome h2 { font: var(--at-title); }
+.suggestionRail {
+  display: flex;
+  gap: 8px;
+  margin: 0 -12px 10px;
+  padding: 2px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent);
+}
+.suggestionRail::-webkit-scrollbar { display: none; }
+.suggestionChip {
+  flex: none;
+  scroll-snap-align: start;
+  max-width: 260px;
+  padding: 8px 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper, #fff);
+  color: var(--ink);
+  font: var(--at-meta-strong, var(--at-control));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.suggestionChip:hover:not(:disabled) { border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); background: var(--primary-soft); }
+.suggestionChip:active:not(:disabled) { transform: scale(0.97); }
+.suggestionChip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.suggestionChip:disabled { cursor: not-allowed; opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .suggestionChip { transition: none; } }

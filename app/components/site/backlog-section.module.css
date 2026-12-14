@@ -1,0 +1,63 @@
+/* Qualytiq AI › "Yanıtsız yorumlar birikir" (backlog-section.tsx): fiyat kartıyla aynı beyaz kart, panel tipografi rolleri. */
+.card {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(24px, 3.6vw, 56px);
+  border: 1px solid var(--line); border-radius: var(--radius-window, 32px); background: var(--paper);
+}
+.intro { display: grid; gap: 24px; }
+.intro > :first-child { margin-bottom: 0; }
+
+.inputs { display: grid; gap: 18px; }
+.slider { display: grid; gap: 10px; }
+.sliderHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sliderHead label { color: var(--ink-soft); font: var(--at-control); }
+.sliderHead output { min-width: 3ch; color: var(--ink); font: var(--at-section); font-variant-numeric: tabular-nums; text-align: right; }
+.slider input { width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; appearance: none; }
+.slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--primary) var(--fill), var(--line) var(--fill)); }
+.slider input::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--primary) var(--fill), var(--line) var(--fill)); }
+.slider input::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; border: 2px solid var(--primary); border-radius: 50%; background: var(--paper); box-shadow: 0 1px 3px rgb(20 20 50 / 0.18); appearance: none; transition: transform 160ms ease; }
+.slider input::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--primary); border-radius: 50%; background: var(--paper); }
+.slider input:active::-webkit-slider-thumb { transform: scale(1.12); }
+.slider input:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 8px; }
+
+.result { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; }
+.metric strong { color: var(--tone-rose-ink); font: var(--st-metric); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.metric span { color: var(--muted); font: var(--at-control); }
+.with { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-soft); font: var(--at-meta-strong); }
+.with svg { flex: none; padding: 3px; border-radius: 50%; background: var(--tone-teal-soft); color: var(--tone-teal-ink); box-sizing: content-box; }
+.with b { color: var(--tone-teal-ink); }
+
+/* Grafik: 12 sütun, üç yatay kılavuz (0 · yarı · üst), sıfırda deniz yeşili Qualytiq çizgisi. */
+.chart { display: grid; gap: 10px; margin: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface-subtle, #fafafb); }
+.plot { position: relative; height: clamp(240px, 26vw, 320px); margin-left: 44px; }
+.gridLine { position: absolute; right: 0; left: 0; bottom: calc(var(--y) * 100%); height: 0; border-top: 1px dashed var(--line); }
+.gridLine em { position: absolute; right: calc(100% + 10px); bottom: -8px; color: var(--muted); font: var(--at-meta); font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: clamp(4px, 0.8vw, 10px); padding-inline: 4px; }
+.bar { position: relative; height: calc(var(--h, 0) * 100%); min-height: 0; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--tone-rose-ink) 22%, transparent); transition: height 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.bar[data-last] { background: var(--tone-rose-ink); }
+.bubble { position: absolute; bottom: 100%; left: 50%; margin-bottom: 8px; padding: 3px 8px; border-radius: 8px; background: var(--ink); color: var(--st-on-dark, #fff); font: var(--at-meta-strong); white-space: nowrap; transform: translateX(-50%); }
+.zero { position: absolute; right: 0; bottom: -1px; left: 0; height: 3px; border-radius: 3px; background: var(--tone-teal-ink); }
+.zero em { position: absolute; right: 0; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: var(--tone-teal-soft); color: var(--tone-teal-ink); font: var(--at-meta-strong); font-style: normal; }
+.axis { display: flex; justify-content: space-between; margin-left: 44px; color: var(--muted); font: var(--at-meta); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; color: var(--muted); font: var(--at-meta); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend span::before { width: 10px; height: 10px; border-radius: 3px; content: ""; }
+.legend span[data-tone="rose"]::before { background: var(--tone-rose-ink); }
+.legend span[data-tone="teal"]::before { background: var(--tone-teal-ink); }
+
+/* Dört sorun: ana sayfa bento karosu dili. */
+/* Sorunlar grafiğin altında aynı kartın son satırıdır (ayrı kart değil): ince ayırıcı, tek ton ikon. */
+.problems { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); margin: 0; padding: clamp(24px, 2.6vw, 36px) 0 0; border-top: 1px solid var(--line); list-style: none; }
+.problem { display: grid; align-content: start; gap: 8px; }
+.problem h3 { margin: 4px 0 0; color: var(--ink); font: var(--st-h3); letter-spacing: var(--st-h3-tracking); }
+.problem p { margin: 0; color: var(--ink-soft); font: var(--st-body-sm); }
+.problemIcon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--tone-violet-soft); color: var(--tone-violet-ink); }
+
+@media (max-width: 1080px) { .problems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .card { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .problems { grid-template-columns: minmax(0, 1fr); }
+  .plot { height: 220px; margin-left: 36px; }
+  .axis { margin-left: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar, .slider input::-webkit-slider-thumb { transition: none; } }

@@ -1,0 +1,23 @@
+/* Duyuru kartları ve özellik bayrakları. */
+
+.cardList { display: grid; gap: 14px; }
+.card { display: grid; gap: 10px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-card, 22px); background: var(--surface); }
+.cardMuted { background: var(--surface-subtle); }
+.card h2 { margin: 0; color: var(--ink); font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+.card > p { margin: 0; color: var(--ink-soft); font: var(--at-body); }
+.cardHead { display: flex; align-items: center; gap: 10px; }
+.cardHead > :last-child { margin-left: auto; }
+.cardFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+
+.flagGrid { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: 18px; }
+.range { width: 100%; accent-color: var(--primary); }
+.range:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+
+@media (max-width: 760px) { .flagGrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bayrak listesi: tek panel, ayraçlı satırlar. */
+.flagList { display: grid; margin: 0; padding: 0; list-style: none; }
+.flagRow { display: grid; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line); }
+.flagRow:first-child { padding-top: 4px; border-top: 0; }
+.flagHead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.flagName { display: grid; gap: 2px; min-width: 0; }

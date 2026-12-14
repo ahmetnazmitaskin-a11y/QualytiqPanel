@@ -1,0 +1,87 @@
+/* Yorum durumu — liste çipi ve ayrıntı kartı. Tek sade cümle; değişince yukarıdan kayarak yenilenir.
+   Renkler yalnız iki temada tanımlı semantik tokenlardan gelir. */
+
+/* ---------------------------------------------------------- Değişen yazı */
+
+.ticker { display: inline-grid; overflow: hidden; vertical-align: bottom; }
+.tickerText { grid-area: 1 / 1; white-space: nowrap; }
+
+/* ------------------------------------------------------------------- Çip */
+
+.chip {
+  --tone: var(--ink-soft);
+  --tone-bg: var(--surface-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  font: var(--at-meta-strong);
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 20%, transparent);
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+
+.tone-active { --tone: var(--primary); --tone-bg: var(--primary-soft); }
+.tone-waiting { --tone: var(--warning-text); --tone-bg: var(--warning-bg); }
+.tone-done { --tone: var(--success-text); --tone-bg: var(--success-bg); }
+.tone-attention { --tone: var(--danger-text); --tone-bg: var(--danger-bg); }
+.tone-muted { --tone: var(--muted); --tone-bg: var(--surface-subtle); }
+
+.spin { animation: pipeline-spin 900ms linear infinite; }
+@keyframes pipeline-spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------ Kart */
+
+.card {
+  --tone: var(--ink-soft);
+  --tone-bg: var(--surface-subtle);
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-inner, 14px);
+  background: color-mix(in srgb, var(--tone-bg) 70%, var(--paper));
+  /* Çerçevesiz: yalnız durum tonunda yumuşak zemin (kart içinde ikinci çerçeve yok, 2026-12-07). */
+  transition: background-color 280ms var(--ease-out);
+}
+
+.head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.icon { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 11px; background: var(--paper); color: var(--tone); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 18%, var(--line)); }
+.headText { flex: 1; min-width: 0; color: var(--ink); font: var(--at-section); letter-spacing: var(--at-section-tracking); }
+
+.note { margin: 0; color: var(--ink-soft); font: var(--at-body); }
+
+.block { display: grid; gap: 4px; }
+.block small { color: var(--muted); font: var(--at-meta-strong); }
+.block ul { display: grid; gap: 4px; margin: 0; padding: 0 0 0 18px; color: var(--ink); font: var(--at-body); }
+.block li::marker { color: var(--tone); }
+.todo { list-style: "→  "; }
+
+.countdown { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink); font: var(--at-control); font-variant-numeric: tabular-nums; }
+.countdown span { display: inline-flex; align-items: center; gap: 6px; }
+
+.urgent { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; background: var(--danger-text); color: var(--surface); font: var(--at-meta-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+  .chip, .card { transition: none; }
+}
+
+/* ------------------------------------------------- Karar çipi (eski yüzeyler) */
+
+.outcome { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font: var(--at-meta-strong); white-space: nowrap; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent); }
+.outcomeAuto { color: var(--success-text); background: var(--success-bg); }
+.outcomeDraft { color: var(--primary); background: var(--primary-soft); }
+.outcomeBlocked { color: var(--danger-text); background: var(--danger-bg); }
+.outcomeNone { color: var(--muted); background: var(--surface-subtle); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* Sıkı yerleşim (AI Yanıtlar editörü): dikey alan dar; "Neden?" ve "Ne yapmalısınız?" geniş ekranda yan yana. */
+.compact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 20px; padding: 10px 14px; }
+.compact > * { grid-column: 1 / -1; }
+.compact > .block { grid-column: auto; align-content: start; }
+.compact > :not(.block) + .block:last-child { grid-column: 1 / -1; }
+.compact .icon { width: 28px; height: 28px; border-radius: 9px; }
+@media (max-width: 860px) { .compact > .block { grid-column: 1 / -1; } }

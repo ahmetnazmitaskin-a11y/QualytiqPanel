@@ -1,0 +1,1 @@
+ALTER TABLE `platform_users` ADD `suspended_by_org` integer DEFAULT 0 NOT NULL;

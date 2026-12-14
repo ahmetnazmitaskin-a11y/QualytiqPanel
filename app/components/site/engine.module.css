@@ -1,0 +1,282 @@
+/* Sekiz katman (engine-stack.tsx): mürekkep panel, yapışkan CSS 3B katman kulesi ve kaydırmayla ilerleyen adımlar. */
+
+/* Pencere içindeki diğer bölümlerle aynı yarım ritim (DESIGN.md: dikey ritim tektir). */
+.engine { padding: calc(var(--st-section) / 2) var(--st-edge); }
+.panel {
+  position: relative; overflow: clip; padding: clamp(32px, 5vw, 80px) clamp(20px, 5vw, 88px) clamp(32px, 4vw, 64px); border-radius: var(--radius-window, 32px); color: var(--hx-text);
+  background: var(--hx-ink-0);
+  isolation: isolate;
+}
+/* Başlık diğer bölümlerle aynı düzendedir: üst etiket, başlık (--st-h2) ve altında açıklama; tek sütun. */
+.head { display: grid; justify-items: start; gap: 14px; margin-bottom: clamp(24px, 3vw, 48px); }
+.headCopy { display: grid; justify-items: start; gap: 18px; }
+.eyebrow { color: var(--hx-violet-text) !important; }
+.head h2 { max-width: 14ch; margin: 0; color: var(--st-on-dark, #fff); font: var(--st-h2); letter-spacing: var(--st-h2-tracking); text-wrap: balance; }
+.lead { max-width: 64ch; margin: 0; color: var(--hx-muted); font: var(--st-lead); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(24px, 4vw, 72px); }
+.vizCol {
+  position: sticky; top: calc(var(--hx-hdr, 76px) + 16px); display: flex; flex-direction: column; gap: 16px; align-self: start;
+  height: clamp(620px, calc(100vh - var(--hx-hdr, 76px) - 32px), 940px);
+}
+
+/* -------------------------------------------------------------- 3B kule */
+/* Ortografik izometrik kamera (perspektif yok; rig: rotateX 60°, rotateZ -45°); kulenin ekseni rig'in Z ekseni. --cam etkin
+   katı ortada tutar. --bb rig dönüşünün tersidir (küre ve taban ışığı kameraya döner). Üst ve alt kenar yumuşak söner. */
+.viz {
+  --bb: rotateZ(45deg) rotateX(-60deg); --move: 1100ms cubic-bezier(0.65, 0, 0.25, 1);
+  position: relative; flex: 1; min-height: 0; overflow: hidden; contain: layout paint;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+}
+.world { position: absolute; top: 50%; left: 30%; scale: var(--fit, 1); transform-style: preserve-3d; }
+.cam { position: absolute; transform: translateY(var(--cam, 0px)); transform-style: preserve-3d; transition: transform var(--move); }
+.rig { position: absolute; transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d; }
+.floor, .base, .token, .stream { position: absolute; transform-style: preserve-3d; }
+
+/* Işık şaftı: kulenin ortasından tabana inen iki kesişen ince düzlem; geçilen kısım (--p) deniz yeşili. */
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.shaft {
+  position: absolute; top: 0; left: -1.5px; width: 3px; height: var(--len); transform: translateZ(200px) rotateX(-90deg); transform-origin: 50% 0;
+  background: linear-gradient(180deg, transparent, rgb(102 216 193 / 0.9) 10%, rgb(102 216 193 / 0.9) var(--p), rgb(156 158 249 / 0.45) var(--p), rgb(156 158 249 / 0.15) 94%, transparent);
+  transition: --p var(--move);
+}
+.shaftCross { transform: translateZ(200px) rotateZ(90deg) rotateX(-90deg); }
+
+/* Şaftta aşağı akan veri parçacıkları */
+.stream i {
+  position: absolute; top: var(--y); left: var(--x); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%;
+  background: var(--st-violet-mist, #dcdcff); box-shadow: 0 0 6px 1px rgb(156 158 249 / 0.8); opacity: 0; animation: stream 3.2s linear infinite; animation-delay: var(--d);
+}
+.stream[data-landed] i { background: var(--st-teal-mist, #c9f5ea); box-shadow: 0 0 6px 1px rgb(102 216 193 / 0.8); }
+@keyframes stream { 0% { opacity: 0; transform: translateZ(200px); } 10% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translateZ(calc(-1 * var(--depth))); } }
+
+/* Kat: 240 px kare cam plaka + 10 px altta kalınlık; --c çizgi, --fill dolgu. Saydamlık çocuklara verilir (preserve-3d düzleşmez). */
+.floor {
+  --c: rgb(255 255 255 / 0.2); --fill: rgb(255 255 255 / 0.03); --glow: transparent;
+  top: -120px; left: -120px; width: 240px; height: 240px; transform: translateZ(var(--z)); transition: transform var(--move);
+}
+.floor > * { transition: opacity 600ms ease; }
+.floor[data-state="done"] { --c: rgb(102 216 193 / 0.55); --fill: rgb(102 216 193 / 0.07); }
+.floor[data-state="active"] { --c: #b8baff; --fill: linear-gradient(135deg, rgb(140 143 250 / 0.5), rgb(124 127 240 / 0.12)); --glow: rgb(124 127 240 / 0.5); }
+.floor[data-state="active"][data-risk] { --c: #f7a8c4; --fill: linear-gradient(135deg, rgb(232 112 158 / 0.5), rgb(214 92 140 / 0.12)); --glow: rgb(214 92 140 / 0.5); }
+.floor[data-fade="far"] > * { opacity: 0.3; }
+.floor[data-fade="gone"] > * { opacity: 0; }
+.plate, .under {
+  position: absolute; inset: 0; border: 1.5px solid var(--c); border-radius: var(--radius-card, 22px);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 24px, #000 25px); mask: radial-gradient(circle at 50% 50%, transparent 24px, #000 25px);
+  transition: border-color 600ms ease, opacity 600ms ease;
+}
+.under { border-color: color-mix(in srgb, var(--c) 40%, transparent); background: rgb(6 6 26 / 0.6); transform: translateZ(-10px); }
+.plate { background: var(--fill); box-shadow: 0 0 70px var(--glow); }
+/* Deliğin çevresindeki halka ve etkin katta ince ızgara. */
+.plate::before { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 50% 50%, transparent 36px, color-mix(in srgb, var(--c) 70%, transparent) 37px 38px, transparent 39px); content: ""; }
+.plate::after {
+  position: absolute; inset: 22px; border-radius: 14px; content: ""; opacity: 0; transition: opacity 600ms ease;
+  background: repeating-linear-gradient(0deg, transparent 0 19px, rgb(255 255 255 / 0.08) 19px 20px), repeating-linear-gradient(90deg, transparent 0 19px, rgb(255 255 255 / 0.08) 19px 20px);
+}
+.floor[data-state="active"] .plate::after { opacity: 1; }
+/* Kontrol hücreleri: ön kenarda üç şerit; etkin katta canlı inceleme kartıyla aynı ritimde (300 ms + 420 ms arayla) yanar. */
+.cells { position: absolute; right: 24px; bottom: 24px; display: flex; gap: 7px; }
+.cells em { position: relative; width: 28px; height: 8px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 0.1); }
+.cells em::after { position: absolute; inset: 0; background: var(--c); content: ""; transform: scaleX(0); transform-origin: 0 50%; }
+.floor[data-state="done"] .cells em::after { transform: scaleX(1); }
+.floor[data-state="active"] .cells em::after { background: var(--st-surface, #fff); animation: fill 420ms var(--hx-ease) forwards; animation-delay: calc(300ms + var(--i) * 420ms); }
+@keyframes fill { to { transform: scaleX(1); } }
+
+/* Karar tabanı: düzlemde dönen üç halka, ortada nabız atan ışık. */
+.base { --cc: #9c9ef9; top: -130px; left: -130px; width: 260px; height: 260px; transform: translateZ(var(--z)); transition: transform var(--move); }
+.base[data-landed] { --cc: #66d8c1; }
+.baseRing {
+  position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--cc) 50%, transparent);
+  background: conic-gradient(transparent 0 62%, color-mix(in srgb, var(--cc) 60%, transparent) 86%, transparent 87%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  animation: spin 14s linear infinite; transition: border-color 800ms ease;
+}
+.baseRing:nth-child(2) { inset: 32px; animation-duration: 9s; animation-direction: reverse; }
+.baseRing:nth-child(3) { inset: 64px; animation-duration: 6s; }
+.baseGlow {
+  position: absolute; inset: 98px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--st-surface, #fff), var(--cc) 46%, color-mix(in srgb, var(--cc) 20%, transparent) 72%);
+  box-shadow: 0 0 60px 12px color-mix(in srgb, var(--cc) 40%, transparent); transform: var(--bb); animation: pulse 2.8s ease-in-out infinite;
+}
+@keyframes pulse { 50% { scale: 1.12; } }
+
+/* Yorum küresi (kameraya döner): şaftta, etkin katın deliğinde durur. */
+.token { top: 0; left: 0; transform: translateZ(var(--z)); transition: transform var(--move); }
+.orb {
+  --oc: #7c7ff2; position: absolute; top: -16px; left: -16px; width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--st-surface, #fff), color-mix(in srgb, var(--oc) 40%, var(--st-surface, #fff)) 42%, var(--oc) 82%);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--oc) 22%, transparent), 0 0 36px 8px color-mix(in srgb, var(--oc) 60%, transparent);
+  transform: var(--bb); transition: background 600ms ease, box-shadow 600ms ease;
+}
+.token[data-risk] .orb { --oc: #e0709a; }
+.token[data-landed] .orb { --oc: #3fbf9f; }
+
+/* 2B etiket katmanı: 3B katmanların önünde (translateZ; perspektif olmadığı için boyut değişmez). Her etiket katın sağ köşesiyle
+   (x = 170 px) aynı yükseklikte, tek düz sütunda; kamera ile aynı eğriyle kayar. */
+.tags { position: absolute; top: 0; left: 0; transform: translateZ(600px); }
+.tag {
+  position: absolute; top: 0; left: 176px; display: flex; align-items: center; white-space: nowrap;
+  transform: translateY(var(--y)) translateY(-50%); transition: transform var(--move), opacity 600ms ease;
+}
+.tag::before { width: 40px; height: 1px; margin-right: 8px; background: linear-gradient(90deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.3)); content: ""; }
+.tag[data-state="done"]::before { background: linear-gradient(90deg, transparent, rgb(102 216 193 / 0.5)); }
+.tag[data-state="active"]::before { background: linear-gradient(90deg, transparent, var(--st-violet-glow, #b8baff)); }
+.tag[data-state="active"][data-risk]::before { background: linear-gradient(90deg, transparent, var(--st-rose-glow, #f7a8c4)); }
+.tag[data-fade="far"] { opacity: 0.3; }
+.tag[data-fade="gone"] { opacity: 0; }
+/* Kule küçüldüğünde (--fit) etiket ve karar yazıları okunur kalır: en az 0,9 ölçekte görünür (zoom yalnız hapa uygulanır,
+   konum hesabı etkilenmez). */
+.tagPill, .baseOut span { zoom: max(1, calc(0.9 / var(--fit, 1))); }
+.tagPill {
+  display: inline-flex; align-items: center; gap: 9px; padding: 5px 12px 5px 5px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 999px;
+  background: rgb(18 18 48 / 0.9); color: rgb(255 255 255 / 0.55); font: var(--at-row); transition: color 500ms ease, border-color 500ms ease, background-color 500ms ease;
+}
+.tagPill i { display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid currentColor; border-radius: 50%; }
+.tagPill b { font-variant-numeric: tabular-nums; opacity: 0.7; }
+.tag[data-state="done"] .tagPill { color: var(--hx-teal-text); }
+.tag[data-state="active"] .tagPill { border-color: var(--st-violet-glow, #b8baff); background: rgb(76 78 190 / 0.55); color: var(--st-on-dark, #fff); }
+.tag[data-state="active"][data-risk] .tagPill { border-color: var(--st-rose-glow, #f7a8c4); background: rgb(160 52 98 / 0.55); }
+
+/* Dört karar: tabanın altında 2 × 2 ızgara (2B katman). */
+.baseOut {
+  position: absolute; top: 0; left: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 8px;
+  transform: translateY(var(--y)) translate(-50%, 104px); transition: transform var(--move), opacity 600ms ease; opacity: 0;
+}
+.baseOut[data-landed] { opacity: 1; }
+.baseOut span {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px dashed rgb(255 255 255 / 0.22); border-radius: 12px;
+  background: rgb(18 18 48 / 0.9); color: rgb(255 255 255 / 0.55); font: var(--at-row); white-space: nowrap; transition: all 600ms var(--hx-ease);
+}
+.baseOut span[data-on] { border-style: solid; border-color: var(--hx-teal, #66d8c1); background: rgb(102 216 193 / 0.22); color: var(--st-on-dark, #fff); box-shadow: 0 0 28px rgb(102 216 193 / 0.35); }
+
+/* Canlı inceleme kartı (2B, 3B bağlamın dışında): yapışkan sütunun en üstünde, akışta; yüksekliği yanındaki adım kartını
+   aşmaz (iki sütunlu gövde). Bulanıklık yok: arkasında hareket eden 3B katman olmadığı için düz mürekkep yüzey yeter. */
+.hud {
+  display: grid; flex: none; gap: 10px; max-height: 200px; padding: 14px 20px; overflow: hidden;
+  border: 1px solid var(--hx-line); border-radius: var(--radius-card, 22px); background: var(--hx-ink-1);
+}
+.hudTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hudLive { display: inline-flex; align-items: center; gap: 8px; color: var(--hx-violet-text); font: var(--at-control); }
+.hudLive small { color: rgb(255 255 255 / 0.4); font: var(--at-meta); }
+.hudLive small::before { margin-right: 8px; content: "·"; }
+.hudLive i { width: 8px; height: 8px; border-radius: 50%; background: var(--hx-violet, #9c9ef9); box-shadow: 0 0 0 3px rgb(156 158 249 / 0.22); animation: blink 1.4s ease-in-out infinite; }
+.hud[data-risk] .hudLive i { background: var(--hx-rose); box-shadow: 0 0 0 3px rgb(245 146 178 / 0.22); }
+.hud[data-landed] .hudLive i { background: var(--hx-teal); box-shadow: 0 0 0 3px rgb(102 216 193 / 0.22); animation: none; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.hudCount { color: var(--hx-muted); font: var(--at-control); font-variant-numeric: tabular-nums; }
+.hudCount b { color: var(--st-on-dark, #fff); }
+.hudBar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.hudBar span { height: 6px; border-radius: 2px; background: rgb(255 255 255 / 0.12); transition: background 400ms ease; }
+.hudBar span[data-state="done"] { background: var(--hx-teal); }
+.hudBar span[data-state="active"] { background: var(--hx-violet, #9c9ef9); }
+.hudBar span[data-state="active"][data-risk] { background: var(--hx-rose); }
+/* Tek satırlık gövde: başlık + rol + karar çipi üstte, kontroller altta yan yana (yığına daha çok yükseklik kalır). */
+.hudBody { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 10px; }
+.hudTitle { color: var(--st-on-dark, #fff); font: var(--st-h3); letter-spacing: -0.02em; }
+.hudRole { overflow: hidden; color: var(--hx-muted); font: var(--st-body-sm); text-overflow: ellipsis; white-space: nowrap; }
+.hudChecks { display: flex; flex-wrap: wrap; grid-column: 1 / -1; grid-row: 2; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+.hudChecks li { display: flex; align-items: center; gap: 10px; color: rgb(255 255 255 / 0.42); font: var(--at-row); transition: color 300ms ease; }
+.hudChecks li i { display: grid; flex: none; width: 22px; height: 22px; place-items: center; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 8px; transition: all 300ms ease; }
+.hudChecks li[data-on] { color: var(--st-violet-white, #e9e9ff); }
+.hudChecks li[data-on] i { border-color: transparent; background: var(--hx-teal); color: var(--st-teal-ink-deep, #062a23); }
+.hudVerdict { display: inline-flex; width: fit-content; align-items: center; gap: 6px; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgb(156 158 249 / 0.14); color: var(--hx-violet-text); font: var(--at-control); }
+.hudVerdict[data-ok] { background: rgb(102 216 193 / 0.16); color: var(--hx-teal-text); }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* -------------------------------------------------------------- Adımlar */
+.steps { position: relative; display: grid; margin: 0; padding: 0; list-style: none; } /* alt boşluk engine-stack'te ölçülür (HUD ↔ son katman hizası) */
+.step { display: grid; min-height: 26vh; align-content: center; padding: 8px 0; opacity: 0.38; transition: opacity 500ms ease; }
+.step[data-state="done"] { opacity: 0.55; }
+.step[data-state="active"] { opacity: 1; }
+.step[data-outcome] { min-height: 38vh; }
+.stepCard {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 18px; padding: 24px; border: 1px solid transparent; border-radius: var(--radius-card, 22px);
+  transition: background-color 500ms ease, border-color 500ms ease, box-shadow 500ms ease, transform 500ms var(--hx-ease);
+}
+.step[data-state="active"] .stepCard { border-color: var(--hx-line); background: rgb(255 255 255 / 0.045); }
+.step[data-state="next"] .stepCard { transform: translateX(10px); }
+.stepNum { display: grid; width: 48px; height: 52px; place-items: center; align-content: center; gap: 4px; border: 1px solid var(--hx-line); border-radius: var(--radius-inner, 14px); color: var(--hx-muted); transition: all 500ms ease; }
+.stepNum b { font: var(--at-meta-strong); font-variant-numeric: tabular-nums; }
+.step[data-state="done"] .stepNum { border-color: rgb(102 216 193 / 0.45); color: var(--hx-teal); }
+.step[data-state="active"] .stepNum { border-color: transparent; background: var(--primary); color: var(--st-on-dark, #fff); }
+.step[data-state="active"][data-risk] .stepNum { background: var(--tone-rose-1); }
+.step[data-state="active"][data-outcome] .stepNum { background: var(--tone-teal-1); }
+.stepBody { display: grid; gap: 10px; }
+.stepRole { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--hx-violet-text); font: var(--at-row); }
+.stepRole em { padding: 3px 9px; border: 1px solid var(--hx-line); border-radius: 999px; color: var(--hx-muted); font: var(--at-meta); font-style: normal; }
+.step[data-risk] .stepRole { color: var(--hx-rose-text); }
+.stepBody h3 { margin: 0; color: var(--st-on-dark, #fff); font: var(--st-h3); letter-spacing: -0.02em; }
+.stepBody p { max-width: 52ch; margin: 0; color: var(--hx-muted); font: var(--st-body); }
+/* "Neden?" bilgisi kapalı ayrıntıdır: adım metni iki cümlede kalır, gerekçe isteyen açar. */
+.why { color: var(--hx-muted); font: var(--at-meta); }
+.deepLink { display: inline-flex; min-height: 32px; align-items: center; gap: 6px; border-radius: 8px; color: var(--hx-teal-text); font: var(--at-meta-strong); text-decoration: none; }
+.deepLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.deepLink:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.why summary { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; border-radius: 8px; color: var(--hx-violet-text); font: var(--at-meta-strong); cursor: pointer; list-style: none; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary::after { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; content: ""; transform: translateY(-2px) rotate(45deg); transition: transform 200ms var(--hx-ease); }
+.why[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.why summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.why p { margin: 6px 0 0; padding-left: 12px; border-left: 2px solid var(--hx-line); color: var(--hx-muted) !important; font: var(--st-body-sm) !important; }
+.step[data-risk] .why summary { color: var(--hx-rose-text); }
+.outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
+.outcomes li { display: grid; gap: 3px; padding: 12px 14px; border: 1px solid var(--hx-line); border-radius: var(--radius-inner, 14px); background: rgb(255 255 255 / 0.03); }
+.outcomes li[data-on] { border-color: rgb(102 216 193 / 0.55); background: rgb(102 216 193 / 0.12); }
+.outcomes b { color: var(--st-on-dark, #fff); font: var(--at-control); }
+.outcomes small { color: var(--hx-muted); font: var(--at-meta); }
+
+/* Sabit sahne (1100 px ve üstü, hareket azaltılmamış): panel ekrana oturunca sabitlenir; başlık ve kule yerinde durur, yalnız
+   sağ sütundaki liste kaydırmayla kayar (transform, engine-stack). Başlık tek satır, panel boşlukları sıkı: kuleye yer kalır. */
+.engine[data-pinned] { height: 440vh; }
+.engine[data-pinned] .panel {
+  position: sticky; top: calc(var(--hx-hdr, 76px) + 8px); display: grid; height: calc(100svh - var(--hx-hdr, 76px) - 16px); min-height: 600px;
+  grid-template-rows: auto minmax(0, 1fr); padding: clamp(24px, 2.6vw, 40px) clamp(28px, 4vw, 64px);
+}
+.engine[data-pinned] .head { gap: 10px; margin-bottom: clamp(16px, 2vw, 28px); }
+.engine[data-pinned] .headCopy { gap: 12px; }
+.engine[data-pinned] .head h2 { max-width: none; }
+.engine[data-pinned] .grid { min-height: 0; }
+.engine[data-pinned] .vizCol { position: relative; top: auto; height: 100%; }
+.engine[data-pinned] .stepsCol {
+  position: relative; height: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+}
+.engine[data-pinned] .steps { will-change: transform; }
+.engine[data-pinned] .step, .engine[data-pinned] .step[data-outcome] { min-height: 0; padding: 6px 0; }
+
+/* 1100–1279 px: adım kartı sıkılaşır, metin satırları kısa kalmaz. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .grid { gap: 32px; }
+  .stepCard { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 20px; }
+}
+@media (max-width: 1099px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .vizCol { z-index: 2; top: calc(var(--hx-hdr, 76px) + 4px); height: 440px; margin-inline: calc(-1 * clamp(20px, 5vw, 88px)); background: linear-gradient(180deg, var(--hx-ink-0) calc(100% - 24px), transparent); }
+  .hud { display: none; }
+  .world { left: calc(50% - 110px); } /* geniş tek sütunda kule + etiketler ortalı */
+  .step { min-height: 0; margin-bottom: 64px; }
+  .step[data-state="next"] .stepCard { transform: none; }
+  .stepCard { padding: 18px; }
+}
+@media (max-width: 559px) { .tagText { display: none; } .world { left: 38%; } }
+@media (max-width: 520px) { .vizCol { height: 380px; } .stepCard { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .viz { --move: 0ms; }
+  .cam, .token, .floor, .floor > *, .base, .plate, .under, .shaft, .tag, .tagPill, .orb, .baseOut, .baseOut span, .step, .stepCard, .stepNum, .hudBar span, .hudChecks li { transition: none; }
+  .baseRing, .baseGlow, .hudLive i, .spin { animation: none; }
+  .stream { display: none; }
+  .floor[data-state="active"] .cells em::after { animation: none; transform: scaleX(1); }
+  .hudBody { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .why summary::after { transition: none; } }
+
+/* Sade anlatım görseli (visual="story", Qualytiq AI sayfası): yorum kartı + yanıt kartı sol sütunda dikeyde ortalı. Dar
+   ekranda görsel gizlenir, adımlar tek sütunda akar. */
+/* Üstten sabitli: yanıt kartı içeriğe göre büyüdükçe yalnız aşağı uzar, hiçbir şey yukarı kaymaz (ortalı hizalama her
+   büyümede bütün görseli oynatırdı). Üst boşluk görseli sütunun optik ortasına yakın başlatır. */
+.story { display: grid; flex: 1; align-content: start; width: min(100%, 560px); margin-inline: auto; padding-top: clamp(0px, 6vh, 72px); }
+@media (max-width: 1099px) { .engine[data-visual="story"] .vizCol { display: none; } }
+/* Dar ekranda anlatım kartı adımların üstünde son hâliyle durur (ürün görseli telefonda da görünür). */
+.storyMobile { display: none; }
+@media (max-width: 1099px) { .storyMobile { display: grid; width: min(100%, 560px); margin-bottom: 24px; } }
